@@ -75,10 +75,14 @@ theorem tendsto_ramseyRoot_two_of_thresholdStability (P : ℕ → ℝ) (C : ℝ)
   have htwo : Tendsto (fun n : ℕ => 2 * n) atTop atTop := by
     apply tendsto_atTop_mono _ tendsto_id
     intro n
+    change n ≤ 2 * n
     omega
   have hsqrt : Tendsto (fun n : ℕ =>
       Real.sqrt (8 * Real.log 2 * thresholdExcessAverage P (2 * n))) atTop (𝓝 0) := by
-    have hscaled := (tendsto_const_nhds (x := 8 * Real.log 2)).mul (havg.comp htwo)
+    have hscaled : Tendsto (fun n : ℕ => 8 * Real.log 2 * thresholdExcessAverage P (2 * n))
+        atTop (𝓝 0) := by
+      simpa [Function.comp_def] using
+        (tendsto_const_nhds (x := 8 * Real.log 2)).mul (havg.comp htwo)
     simpa [Function.comp_def] using (Real.continuous_sqrt.tendsto (0 : ℝ)).comp hscaled
   have hlog : Tendsto (fun n : ℕ => Real.log (n : ℝ) / n) atTop (𝓝 0) := by
     simpa [Function.comp_def] using
