@@ -118,6 +118,34 @@ $$
 $$
 If each color has one edge orbit, choose the denser color, so $e_c\ge\binom N2/2$. For $t=\lfloor1.1k\rfloor$ and $d=o(N)$, every such identification has at least $(10/121-o(1))N^2/(2k)$ disagreements. This applies to any mapping of the smaller coloring's vertices, whether or not the two colorings admit a common induced seed.
 
+## What consecutive thresholds recover about the Ramsey root
+
+Fix any integer error budgets $e_k\ge0$ with $e_k/k\to0$. In every largest $(k+1)$-avoiding coloring, take any inclusion-maximal $k$-avoiding seed. Change at most $e_k$ entries in each exterior signature. Let $Q_k$ be the minimum number of distinct resulting rows over **all** these hosts, seeds and edits, and let $P_n=\max_{2\le k<n}Q_k$. Then
+$$
+                   \ln P_n=\ln M_n+o(n).
+$$
+Thus the running maxima of these neighborhood counts have exactly the same lower and upper exponential growth rates as the diagonal Ramsey numbers. In particular, for every $\epsilon>0$ there are infinitely many **consecutive thresholds** $k,k+1$ at which every extremizer and every maximal seed retain at least $2^{(1/2-\epsilon)k}$ distinct exterior signatures after arbitrary allowed errors. Every edited cut then has binary rank at least $(1/2-\epsilon)k$.
+
+To prove this, every exterior contains at least $M_{k+1}-M_k$ vertices. For large $k$ the maximum multiplicity of any edited row is at most
+$$
+ B_k=\binom{k-1}{2e_k}\big(R(2+2e_k,k+1)-1\big).
+$$
+This is the maximal-seed ball bound at $s=1$. The binomial Ramsey upper bound gives $R(2+2e_k,k+1)\le\binom{k+1+2e_k}{1+2e_k}$. Both binomial factors have logarithm $o(k)$, using $\binom ab\le(ea/b)^b$ for $b>0$. For the finitely many early indices where $2e_k>k-1$ use $B_k=M_{k+1}$. Hence $M_{k+1}-M_k\le B_kQ_k$, and summing gives
+$$
+              M_n\le M_2+P_n\sum_{k=2}^{n-1} B_k,\qquad P_n\le M_n.
+$$
+The sum has logarithm $o(n)$, proving the claim. When $e_k=0$ one has $B_k=k$ exactly as a valid bound, giving the explicit $P_n\ge (M_n-M_2)/(\binom n2-1)$. For the infinite-subsequence statement, $M_n\ge 2^{(n-O(1))/2}$. If all sufficiently large $Q_k$ were less than $2^{(1/2-\epsilon)k}$ for some $0<\epsilon<1/2$, the same upper bound up to a fixed constant would hold for $P_n$, contradicting its growth. Lean checks the finite maximal-seed ball inequality and the telescoping inequality from the one-step bounds. The logarithmic and subsequence deductions above are written proofs. [Maximal-seed ball theorem](MaximalSignature.lean) · [Finite telescoping theorem](CliqueIncidence.lean)
+
+In particular the candidate answer $\sqrt2$ holds if and only if, for each $\epsilon>0$ and all sufficiently large $k$, **some** largest $(k+1)$-avoider has a maximal $k$-avoiding seed with at most $2^{(1/2+\epsilon)k}$ distinct exterior signatures after the chosen edits. The forward implication follows directly from $Q_k\le M_{k+1}$. The converse applies the running-maximum identity and the classical lower bound. This gives an explicit sufficient target on a single extremizer per index. No bound of this strength is established here.
+
+### An exact maximum with two exterior neighborhoods
+
+For $k\ge3$ the largest $(k+1)$-avoiding coloring that admits a maximal $k$-avoiding seed with at most two distinct exterior rows has order exactly $M_k+2k$. This remains sharp under both additional requirements of vertex saturation and raw binary cut rank one. Indeed each nonempty row class has a matched monochromatic $(k-1)$-clique in the seed by maximality. Every edge within the class must have the opposite color and the class has at most $k$ vertices. The two uniform blocks of $k$ vertices in the construction below attain equality.
+
+For saturation, call the red-linked blue $K_k$ block $X$, and the blue-linked red $K_k$ block $Y$. Any attempted new vertex has a matched red or blue $(k-1)$-clique on the original seed, because that seed has order $M_k$. In the red case a red neighbor in $X$ closes a red $(k+1)$-clique; if there is none, all of $X$ closes a blue one. The blue case uses $Y$. At $k=3$ the finite check exhausts all 2,048 attempted extensions of this sharp eleven-vertex example. [Certificate](verify_extension_growth.py)
+
+By the diagonal difference bound $M_{k+1}-M_k\ge 4k-4$, every inclusion-maximal seed in every actual $(k+1)$-extremizer has at least $\lceil(4k-4)/k\rceil$ distinct exterior rows, in particular at least four for $k\ge5$. [Burr, Erdős, Faudree and Schelp, Theorem 1 and corollary](https://users.renyi.hu/~p_erdos/1989-21.pdf)
+
 ## A vertex-saturated example at every index and the exact scale of small rank
 
 Vertex saturation means that every way of adjoining one vertex creates a forbidden clique. For any vertex-saturated coloring with red and blue clique caps $a,b$, join a blue $K_b$ to the entire coloring in red. The new caps are $a+1,b$, and the result is vertex-saturated for these caps. Indeed a proposed new vertex already creates a blue $K_{b+1}$ or a red $K_{a+1}$ together with old vertices. In the latter case a red neighbor in the joined block extends that clique, while absence of such a neighbor gives a blue $K_{b+1}$ with the entire block. Cap attainment follows by cloning a vertex in either color. Exchanging colors gives the other increment. The minimum possible order of a saturated coloring with caps $a,b$ is known to equal $ab$. The construction here keeps the original coloring and preserves the difference between its order and $ab$ at each step. [Damásdi et al., Theorem 1](https://arxiv.org/abs/2004.06097)

@@ -22,6 +22,7 @@ THEOREMS = (
     "CliqueIncidence.atLeast_mul_le_atMost",
     "CliqueIncidence.cliqueExterior_incidence",
     "CliqueIncidence.regularCliqueExterior",
+    "CliqueIncidence.telescoping_prefix_bound",
 )
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 

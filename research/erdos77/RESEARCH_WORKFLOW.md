@@ -12,6 +12,10 @@ The lead compares the surviving inequalities with the target. For instance, a bo
 
 AlphaEvolve used different models to explore and refine ideas against a programmatic evaluator. A study of research-level formal proof search reported 9 successes on 353 open Erdős problems and found that alternating proof generation with Lean verification reproduced those successes. The independent verification stage also addresses the literature and novelty problems reported in a separate Erdős case study. These studies motivate the arrangement here. They did not benchmark this particular model or a fleet size for problem 77. [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/) · [Formal proof search study](https://arxiv.org/abs/2605.22763) · [Erdős case study](https://arxiv.org/abs/2601.22401)
 
+## Next research question at consecutive thresholds
+
+The counting argument reduces the candidate $\sqrt2$ to an explicit search target: for every $\epsilon>0$ and every sufficiently large $k$, find a largest $(k+1)$-avoiding coloring with a maximal $k$-avoiding seed having at most $2^{(1/2+\epsilon)k}$ distinct exterior neighborhoods after a prescribed $o(k)$ per-row error budget. Optimizing an example requires an upper bound or other certificate of its actual extremal order. The two-neighborhood construction is already solved exactly, including saturated examples, and its order is strictly below the true maximum for $k\ge3$. On the disproof route, a window $t=\lfloor1.1k\rfloor$ with $\ln(M_t/M_k)=o(k)$ would itself require $M_k\ge2^{(0.55-o(1))k}$ by the classical lower bound at $t$. These benchmarks specify which proposals to send to the verifier. [Proofs and finite checks](EXTENSION_GROWTH.md#what-consecutive-thresholds-recover-about-the-ramsey-root)
+
 ## Replaying this round
 
 From the directory containing this file, the finite checks require only Python's standard library.
@@ -32,7 +36,7 @@ The third program enumerates all 131,072 extensions of the Paley coloring on 17 
 
 The fourth checks the digit construction, including the zero-count endpoint, by enumerating cliques in small graphs, then tests all-blue joins at one common order. [Prescribed counts](PRESCRIBED_COUNTS.md)
 
-The fifth exhausts the outer block patterns in four small instances of the polynomial-order construction. The sixth checks all 2,048 ways to add four vertices with the same signature to the five-cycle, all 131,072 templates on the seventeen-vertex Paley coloring, two sharp extensions and the integer entropy comparison. [Prescribed counts within a polynomial factor](PRESCRIBED_COUNTS_POLYNOMIAL.md) · [Ramsey extension bounds](EXTENSION_GROWTH.md)
+The fifth exhausts the outer block patterns in four small instances of the polynomial-order construction. The sixth checks all 2,048 ways to add four vertices with the same signature to the five-cycle, all 131,072 templates on the seventeen-vertex Paley coloring, two sharp extensions, all 2,048 new stars on the eleven-vertex extremal two-row example, and the integer entropy comparison. [Prescribed counts within a polynomial factor](PRESCRIBED_COUNTS_POLYNOMIAL.md) · [Ramsey extension bounds](EXTENSION_GROWTH.md)
 
 The seventh program counts the largest feasible twin selections on the five- and seventeen-vertex critical colorings, and compares an exact expectation against the predicted independent-neighborhood formula. It also checks every one-vertex extension of the rank-one ten-vertex example and verifies two explicit regular four-clique covers on an irregular 42-vertex coloring. [Rooted growth bound](TWIN_GROWTH.md)
 

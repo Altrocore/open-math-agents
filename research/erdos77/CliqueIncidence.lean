@@ -185,4 +185,28 @@ theorem regularCliqueExterior {V : Type} [DecidableEq V] {G : Coloring V}
     rw [exterior_count_eq vertices xs outside hv hc.nodup sub]
     exact clique_exterior_lower hc outside (by simpa [hr] using gap) seedAvoid
 
+/-- Telescope upper bounds for consecutive increments from an arbitrary index,
+using a uniform upper bound P for the counts along that interval. -/
+theorem telescoping_prefix_bound (M B Q : Nat → Nat) (start n P : Nat)
+    (step : ∀ j < n, M (start + j + 1) - M (start + j) ≤
+      B (start + j) * Q (start + j))
+    (counts : ∀ j < n, Q (start + j) ≤ P) :
+    M (start + n) ≤ M start + P * ((List.range n).map (fun j => B (start + j))).sum := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hprefix := ih (fun j hj => step j (by omega)) (fun j hj => counts j (by omega))
+    have hprod : B (start + n) * Q (start + n) ≤ P * B (start + n) := by
+      simpa [Nat.mul_comm] using
+        Nat.mul_le_mul_left (B (start + n)) (counts n (Nat.lt_succ_self n))
+    have hstep := step n (Nat.lt_succ_self n)
+    have hnext : M (start + n + 1) ≤ M (start + n) + P * B (start + n) := by omega
+    calc
+      M (start + (n + 1)) = M (start + n + 1) := by rw [Nat.add_assoc]
+      _ ≤ M (start + n) + P * B (start + n) := hnext
+      _ ≤ (M start + P * ((List.range n).map (fun j => B (start + j))).sum) +
+          P * B (start + n) := Nat.add_le_add_right hprefix _
+      _ = M start + P * ((List.range (n + 1)).map (fun j => B (start + j))).sum := by
+        simp [List.range_succ, Nat.mul_add, Nat.add_assoc]
+
 end Erdos77.CliqueIncidence

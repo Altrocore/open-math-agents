@@ -71,6 +71,13 @@ def check_uniform_extension(k, order):
     signatures = [tuple(red(i, j) for i in seed) for j in vertices[order:]]
     assert signatures.count((True,) * order) == signatures.count((False,) * order) == k
 
+    if k == 3:
+        # Exhaust all new stars on the eleven-vertex graph attaining the bound.
+        cliques = [(sum(1 << v for v in clique), color)
+                   for clique, color in monochromatic_sets(vertices, k, red)]
+        for star in range(1 << len(vertices)):
+            assert any((star & clique) == (clique if color else 0) for clique, color in cliques)
+
 
 def check_cycle_templates():
     seed = range(5)
