@@ -1,0 +1,63 @@
+name: Replay the published Erdős 77 partial results
+on:
+  push:
+    branches: [codex/erdos77-threshold-978af91c]
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 978af91c5a1bbd557fe0cba241928b7deec67c01
+          sparse-checkout: research/erdos77
+      - name: Verify jump, interval and multiplicity certificates
+        run: |
+          python3 research/erdos77/verify_ramsey_jumps.py --fetch
+          python3 research/erdos77/verify_multiplicity_transfer.py --fetch
+      - name: Verify the triangle and four-clique sampling bounds
+        run: python3 research/erdos77/verify_threshold_samples.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 978af91c5a1bbd557fe0cba241928b7deec67c01
+          sparse-checkout: research/erdos77
+      - name: Fetch the pinned formal-conjectures project
+        run: |
+          sudo mkdir -p /mnt/erdos77
+          sudo chown "$(id -u):$(id -g)" /mnt/erdos77
+          git init -q /mnt/erdos77/fc
+          git -C /mnt/erdos77/fc fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git -C /mnt/erdos77/fc checkout -q FETCH_HEAD
+          cat /mnt/erdos77/fc/lean-toolchain
+      - name: Install the pinned toolchain and dependencies
+        working-directory: /mnt/erdos77/fc
+        run: |
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get || lake exe cache get
+          lake build FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey
+      - name: Compile and audit the Ramsey lemmas
+        working-directory: /mnt/erdos77/fc
+        run: |
+          set -eu -o pipefail
+          ramsey_src="$GITHUB_WORKSPACE/research/erdos77"
+          ramsey_obj="$RUNNER_TEMP/erdos77-olean"
+          mkdir -p "$ramsey_obj"
+          lake env bash -eu -o pipefail -c '
+            export LEAN_PATH="$1:$LEAN_PATH"
+            while IFS= read -r mod; do
+              echo "Checking $mod"
+              lean --root="$2" -o "$1/$mod.olean" "$2/$mod.lean"
+            done < "$2/modules.txt"
+          ' bash "$ramsey_obj" "$ramsey_src" | tee "$RUNNER_TEMP/erdos77-proof.log"
+          python3 "$ramsey_src/audit_partial.py" "$RUNNER_TEMP/erdos77-proof.log"
