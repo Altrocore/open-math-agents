@@ -22,3 +22,7 @@ jobs:
         run: python3 research/erdos77/verify_threshold_obstructions.py
       - name: Check prescribed red clique counts on a common vertex set
         run: python3 research/erdos77/verify_prescribed_counts.py
+      - name: Check weighted digit layers in the polynomial-order construction
+        run: python3 research/erdos77/verify_prescribed_layers.py
+      - name: Check Ramsey extension bounds and the entropy comparison
+        run: python3 research/erdos77/verify_extension_growth.py
