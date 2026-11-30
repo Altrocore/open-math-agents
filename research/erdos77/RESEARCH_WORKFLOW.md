@@ -20,11 +20,14 @@ From the directory containing this file, the finite checks require only Python's
 python3 verify_critical_four_cliques.py
 python3 verify_sampling_experiments.py
 python3 verify_threshold_obstructions.py
+python3 verify_prescribed_counts.py
 ~~~
 
 The first program checks an embedded public graph, exact rational bounds, and cited degree data. The second enumerates every labeled four-vertex coloring and checks the biased occupancy formula by an independent count. It also checks the first two levels of the cycle-power construction.
 
 The third program enumerates all 131,072 extensions of the Paley coloring on 17 vertices, computes the gains and losses in noisy extensions of the five-cycle, and checks the finite deletion and restriction bounds on the seven-point Fano plane.
+
+The fourth checks the digit construction, including the zero-count endpoint, by enumerating cliques in small graphs, then tests all-blue joins at one common order. [Prescribed counts](PRESCRIBED_COUNTS.md)
 
 The public verification branch runs the finite checks when their source changes and Lean when a Lean source or its verification workflow changes. Lean runs on GitHub's Linux runner. The workflow pins the formal-conjectures commit and audits the named results for axioms. To inspect later runs:
 

@@ -20,3 +20,5 @@ jobs:
         run: python3 research/erdos77/verify_sampling_experiments.py
       - name: Check all Paley stars and small cases of the threshold inequalities
         run: python3 research/erdos77/verify_threshold_obstructions.py
+      - name: Check prescribed red clique counts on a common vertex set
+        run: python3 research/erdos77/verify_prescribed_counts.py

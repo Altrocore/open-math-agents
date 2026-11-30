@@ -59,4 +59,16 @@ theorem card_cleanSubsets_le
           simp [hEk, pow_succ, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
   exact aux j S (fun _ hx => hx) hS
 
+/-- It suffices to assume the edge condition at the exact threshold m+1. -/
+theorem card_cleanSubsets_le_of_threshold
+    (C : Finset (Finset α)) (S : Finset α) {m j k l : ℕ}
+    (hS : S.card = m + j)
+    (hthreshold : ∀ U ⊆ S, U.card = m + 1 → ∃ E ∈ C, E ⊆ U ∧ E.card = k) :
+    (cleanSubsets C S l).card ≤ k ^ j * m.choose l := by
+  apply card_cleanSubsets_le C S hS
+  intro V hVS hmV
+  obtain ⟨U, hUV, hcard⟩ := Finset.exists_subset_card_eq (show m + 1 ≤ V.card by omega)
+  obtain ⟨E, hEC, hEU, hEk⟩ := hthreshold U (hUV.trans hVS) hcard
+  exact ⟨E, hEC, hEU.trans hUV, hEk⟩
+
 end Erdos77.ThresholdBranching
