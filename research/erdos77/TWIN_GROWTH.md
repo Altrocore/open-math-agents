@@ -21,6 +21,12 @@ $$
 $$
 This holds for every input, including the largest $k$-avoiding colorings. It requires only a count of ordinary cliques in the original graph.
 
+## An exact criterion for adaptive choices of twin colors
+
+For each color $c$ and $s+1\le i\le\lfloor t/2\rfloor$, list the $i$-sets contained in some $c$-clique of size $t-i$ in $G$. For a marking to be feasible, its $c$-marked vertices must contain none of those sets. Conversely these conditions suffice. A forbidden clique projects to such a clique of size $t-i$ and doubles exactly $i$ of its vertices. In the other direction, take one copy at every vertex of the listed supporting clique and take both copies at the indicated $i$ roots. This characterization allows both the marked subset and its colors to depend on the input graph. It is the criterion used for the small exact maxima below.
+
+One consequence holds for every subset $Y$ of the base graph and every red-blue assignment to its vertices. Consider the $(s+1)$-sets in $Y$ with all their vertices assigned color $c$ which extend to a $c$-clique of order $h$ in $G$. Every vertex set meeting all such sets, counting both colors, has size at least $|Y|-D$. Otherwise more than $D$ vertices remain and all can be doubled in their assigned colors. Any forbidden projection would contain $s+1$ doubled roots extending to an $h$-clique, contradicting the deletion. In particular a maximal disjoint family contains at least $(|Y|-D)/(s+1)$ such sets. Their completions may lie outside $Y$ and may overlap.
+
 ## What an exponentially small increase would require
 
 Take a true $k$-extremizer, so $n=M_k$. If $D/n\le A\exp(-\delta k)$ for fixed $A,\delta>0$, choose $p=\exp(-\delta k+\sqrt k)$ for large $k$. Apart from at most $2D/p\le 2An\exp(-\sqrt k)$ vertices, both $P_R(v)$ and $P_B(v)$ exceed $1/2$. Indeed a vertex with either probability at most $1/2$ contributes at least $p/2$ to the lower bound. At every remaining vertex and in **each** color,
