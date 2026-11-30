@@ -42,12 +42,12 @@ jobs:
           mkdir -p "$ramsey_obj"
           lake env bash -eu -o pipefail -c '
             export LEAN_PATH="$1:$LEAN_PATH"
-            for mod in RamseyTarget ThresholdStability; do
+            for mod in RamseyTarget ThresholdStability CycleStar FourCliqueSavings; do
               lean --root="$2" -o "$1/$mod.olean" "$2/$mod.lean"
             done
             audit_file="$1/Audit.lean"
-            echo "import ThresholdStability" > "$audit_file"
-            for thm in threshold_log_ratio_le_twice_log_mean thresholdStability_rate_bounds tendsto_ramseyRoot_two_of_thresholdStability; do
+            echo "import ThresholdStability CycleStar FourCliqueSavings" > "$audit_file"
+            for thm in threshold_log_ratio_le_twice_log_mean thresholdStability_rate_bounds tendsto_ramseyRoot_two_of_thresholdStability CycleStar.two_le_total CycleStar.exists_weighted_eq FourCliqueSavings.profile_certificate FourCliqueSavings.count_of_density; do
               echo "#print axioms Erdos77.$thm" >> "$audit_file"
             done
             lean "$audit_file" > "$1/axioms.log"
@@ -56,9 +56,11 @@ jobs:
           python3 - "$ramsey_obj/axioms.log" <<'PYTHON'
           import pathlib, re, sys
           log = pathlib.Path(sys.argv[1]).read_text()
-          names = ("threshold_log_ratio_le_twice_log_mean", "thresholdStability_rate_bounds", "tendsto_ramseyRoot_two_of_thresholdStability")
+          names = ("threshold_log_ratio_le_twice_log_mean", "thresholdStability_rate_bounds", "tendsto_ramseyRoot_two_of_thresholdStability", "CycleStar.two_le_total", "CycleStar.exists_weighted_eq", "FourCliqueSavings.profile_certificate", "FourCliqueSavings.count_of_density")
           for name in names:
               match = re.search(r"'Erdos77\." + name + r"' depends on axioms: \[([^\]]*)\]", log)
+              if "'Erdos77." + name + "' does not depend on any axioms" in log:
+                  continue
               if match is None or set(x.strip() for x in match[1].split(",")) - {"propext", "Classical.choice", "Quot.sound"}:
                   raise SystemExit("Unexpected or missing axiom report for " + name)
           PYTHON
