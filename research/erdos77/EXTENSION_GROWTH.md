@@ -84,6 +84,40 @@ $$
 $$
 Indeed $f(k)/k-f(t)/t=(t/k-1)f(t)/t-o(1)$. Thus convergence requires rank greater than $k/20$ on every sufficiently large such cut, even after editing the indicated number of entries per row. Whether cuts of low enough rank occur infinitely often is unknown.
 
+### The low-rank obstruction is impossible for vertex-transitive extremizers
+
+Let $G$ be a largest $t$-avoiding coloring on $N=M_t$ vertices and let $S$ be any induced $k$-avoiding set. Write $Y=V(G)\setminus S$, $r=t-1$ and $s=t-k$. A monochromatic clique of size $r$ exists. Indeed, cloning one vertex and making the twin edge red would otherwise avoid a red $K_t$ as well as a blue $K_t$. Every such $r$-clique meets $Y$ in at least $s$ vertices.
+
+For any probability law on monochromatic $r$-cliques, write $p_v$ for the probability of including $v$. Then $s\le \sum_{v\in Y}p_v\le |Y|\max_v p_v$. In particular, if $G$ is vertex-transitive under color-preserving automorphisms, take a uniform automorphic image of one fixed $r$-clique. Every vertex has inclusion probability $r/N$ and hence
+$$
+                    |Y|\ge \frac{s}{t-1}N.
+$$
+The same conclusion holds for any family of top cliques with equal vertex incidence. More generally, a law with $\max_v p_v\le A_k r/N$ gives $|Y|\ge sN/(A_k r)$. If $t=\lfloor 1.1k\rfloor$ and $\ln A_k=o(k)$, the exterior has size at least $\exp((0.55\ln2-o(1))k)$. Across every inclusion-maximal seed, the radius-$\lfloor k/200000\rfloor$ bound above thus gives binary rank greater than $k/20$ for all sufficiently large $k$, even after the allowed changes to every row. This applies at **every** sufficiently large index where the larger extremizer is vertex-transitive, including any Cayley extremizer. No growth-rate assumption is needed.
+
+Lean checks the finite clique incidence inequality for arbitrary families with a multiplicity bound and the sharper $Ns\le |Y|r$ for positive regular incidence. The asymptotic application above combines this lemma with the earlier ball bound and the written averaging argument. [Lean proof](CliqueIncidence.lean)
+
+There are non-vertex-transitive examples with regular incidence. A 42-vertex coloring from McKay's catalogue avoids monochromatic $K_5$ and has red degrees 19 through 22. In **each** color one can select a multiset of 21 four-cliques so that every vertex belongs to exactly two. Thus any set avoiding four-cliques of even one prescribed color omits at least 11 vertices. This example uses an explicit coloring on 42 vertices, with no assumption about $R(5,5)$. [Finite certificates](verify_twin_growth.py) · [Graph catalogue](https://users.cecs.anu.edu.au/~bdm/data/ramsey.html)
+
+There is also a finite restriction on asymmetric hosts. Let $O$ run through the vertex orbits of the color-preserving automorphism group. For every monochromatic $r$-clique $C$,
+$$
+                   \sum_O |C\cap O|\frac{|Y\cap O|}{|O|}\ge s
+$$
+by averaging $|g(C)\cap Y|$ over $g$. The contribution from orbits of size greater than $r|Y|$ is strictly less than one when any such orbit meets $C$, and zero otherwise. Hence every $C$ has at least $s$ vertices in orbits of size at most $r|Y|$. In the proposed low-rank example $|Y|\le Ne^{-k/2000}$, so every top clique has at least $s$ vertices in orbits of size at most $(t-1)Ne^{-k/2000}$. This leaves asymmetric extremizers as possible witnesses.
+
+### Comparing two colorings on almost the same vertices
+
+The exclusion also detects changes to the colors of old edges. Let $F$ be any $k$-avoiding coloring embedded by an arbitrary injection of its vertices into the vertex set of $G$. Write $d=N-|V(F)|$ for the number of unused vertices. Among pairs in the image, let $J$ be the graph of edge-color disagreements. If $G$ has regular top-clique incidence, every vertex cover $D$ of $J$ satisfies
+$$
+                   |D|+dge sN/r .
+$$
+Indeed the image outside $D$ induces the same coloring in both graphs and avoids monochromatic $K_k$. In particular $J$ has a matching of size at least $(sN/r-d)/2$, since the endpoints of a maximal matching cover every edge. Even when the two orders are almost equal, a small number of vertex edits cannot identify the two colorings.
+
+One obtains an edge count when the color-preserving group is vertex-transitive and transitive on the edges of one color $c$. Write $e_c$ for the total number of such edges. Translate a fixed $c$-colored $r$-clique uniformly and call its image $C$. A clique of this color through each vertex exists by cloning that vertex with twin edge $c$ and using maximal order. Each $c$-edge of $G$ belongs to $C$ with probability $\binom r2/e_c$. On $C$ the unused vertices and a choice of one endpoint from each flipped $c$-edge cover enough vertices to leave at most $k-1$. Averaging gives
+$$
+  |\{uv\in J:G(uv)=c\}|\ ge\ \frac{e_c}{\binom r2}\left(s-\frac{rd}{N}\right).
+$$
+If each color has one edge orbit, choose the denser color, so $e_c\ge\binom N2/2$. For $t=\lfloor1.1k\rfloor$ and $d=o(N)$, every such identification has at least $(10/121-o(1))N^2/(2k)$ disagreements. This applies to any mapping of the smaller coloring's vertices, whether or not the two colorings admit a common induced seed.
+
 ## How far uniform extensions reach
 
 For $k\ge3$ and $s\ge1$, set $A=R(s+1,k+s)-1$ and $B=R(s+1,k)-1$. Every extremal seed extends to a $K_{k+s}$-avoiding coloring in both colors on $M_k+A+B$ vertices, where each added vertex sees the seed in just one color. In particular

@@ -6,6 +6,7 @@ on:
       - 'research/erdos77/*.lean'
       - '!research/erdos77/*Signature.lean'
       - '!research/erdos77/TwinGrowth.lean'
+      - '!research/erdos77/CliqueIncidence.lean'
       - '.github/workflows/stability.yml'
 permissions:
   contents: read

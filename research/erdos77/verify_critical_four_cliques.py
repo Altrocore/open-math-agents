@@ -17,7 +17,7 @@ WITNESS_SHA256_WITH_NEWLINE = "67afd077298c331234068d21e3bb3685a85c60e8fbff9e65b
 F4_SCALE = Fraction(comb(18, 4), 9)
 
 
-def witness_counts():
+def witness_adjacency():
     if sha256(WITNESS + b"\n").hexdigest() != WITNESS_SHA256_WITH_NEWLINE:
         raise ValueError("graph6 witness checksum mismatch")
     order = WITNESS[0] - 63
@@ -30,6 +30,13 @@ def witness_counts():
             if next(bits):
                 adjacency[left] |= 1 << right
                 adjacency[right] |= 1 << left
+
+    return adjacency
+
+
+def witness_counts():
+    adjacency = witness_adjacency()
+    order = len(adjacency)
 
     def color_counts(size):
         red = blue = 0
