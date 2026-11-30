@@ -47,7 +47,7 @@ $$
  \binom{m+1}{d}\prod_{i=1}^{j}\frac{k(d-1+i)}{m+i}.                 \tag{3}
 $$
 
-To see this, first sample $m+j$ vertices. Select a monochromatic $k$-clique and branch on the $k$ choices of a vertex to delete. Repeat for $j$ steps. Every avoiding set of size $m+1-d$ survives in at least one leaf, since it omits at least one vertex of each clique. Hence at most $k^j\binom m{d-1}$ such sets occur. A uniform $(m+1)$-subset contains $\binom{m+1}{d}$ candidates. Taking the expectation of their count gives (3).
+To see this, first sample $m+j$ vertices. Select a monochromatic $k$-clique and branch on the $k$ choices of a vertex to delete. Repeat for $j$ steps. Every avoiding set of size $m+1-d$ survives in at least one leaf, since it omits at least one vertex of each clique. Hence at most $k^j\binom m{d-1}$ such sets occur. A uniform $(m+1)$-subset contains $\binom{m+1}{d}$ candidates. Taking the expectation of their count gives (3). [Finite branching count in Lean](ThresholdBranching.lean)
 
 For every fixed $0<\eta<4$, a random restriction of an actual $(k+1)$-extremizer has $\tau>(4-\eta)k$ except with probability $\exp(-\Omega_\eta(k^2))$, for large $k$ (integer roundings give the same conclusion). Indeed $M_{k+1}-M_k\ge 4k-4$, by applying the consecutive off-diagonal difference bound twice. With $j=4k-4$ and $d=\lfloor(4-\eta)k\rfloor$, the log of (3) is at most $-(j-d)\ln m+O(k\ln k)$, and $\ln m\ge(\ln2/2-o(1))k$. Even without the cited bound, two monochromatic joins give $M_{k+1}-M_k\ge2k-1$: join a red clique of size $k-1$ in blue, then a blue clique of size $k$ in red. [Burr, Erdős, Faudree and Schelp](https://combinatorica.hu/~p_erdos/1989-21.pdf)
 
