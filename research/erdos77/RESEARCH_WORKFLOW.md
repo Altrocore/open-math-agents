@@ -1,0 +1,28 @@
+# Working on Erdős 77
+
+The target is convergence of the diagonal Ramsey roots **and their explicit limit**. The currently testable conjecture is that the averaged excess $A_n$ in the restriction and fair-extension experiment tends to zero. The finite bounds and one obstruction are in the [mathematical write-up](SAMPLING_STABILITY.md).
+
+## How to run a research round
+
+Use a lead and three GPT-6.2 Sol agents with separate starting briefs. Give the first the actual extremal graph inequality to prove, with the quantifiers and admissible inputs. Give the second the job of breaking the weakest hypothesis, using graph constructions where possible. Give the third the primary-source tables or exact graph witness, the output quantity, and a small evaluator. Pass a promising theorem to an independent agent to reconstruct the proof before compiling it. Assign each edited file to one owner.
+
+The lead compares the surviving inequalities with the target. For instance, a bound applying only to order 42 changes a finite case. The cycle-power counterexample eliminates a proposed approach to the general case. A uniform upper bound for large indices in largest colorings would change the status of the asymptotic problem. Record the result at its proved scope and choose the next task accordingly. Send Lean error messages and the failed statement back to the proof author. A green conditional theorem still carries every hypothesis in its signature.
+
+AlphaEvolve used different models to explore and refine ideas against a programmatic evaluator. A study of research-level formal proof search reported 9 successes on 353 open Erdős problems and found that alternating proof generation with Lean verification reproduced those successes. The independent verification stage also addresses the literature and novelty problems reported in a separate Erdős case study. These studies motivate the arrangement here. They did not benchmark this particular model or a fleet size for problem 77. [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/) · [Formal proof search study](https://arxiv.org/abs/2605.22763) · [Erdős case study](https://arxiv.org/abs/2601.22401)
+
+## Replaying this round
+
+From the directory containing this file, the finite checks require only Python's standard library.
+
+~~~sh
+python3 verify_critical_four_cliques.py
+python3 verify_sampling_experiments.py
+~~~
+
+The first program checks an embedded public graph, exact rational bounds, and cited degree data. The second enumerates every labeled four-vertex coloring and checks the biased occupancy formula by an independent count. It also checks the first two levels of the cycle-power construction.
+
+The public verification branch runs the finite checks when their source changes and Lean when a Lean source or its verification workflow changes. Lean runs on GitHub's Linux runner. The workflow pins the formal-conjectures commit and audits the named results for axioms. To inspect later runs:
+
+~~~sh
+gh run list --repo Altrocore/open-math-agents --branch codex/erdos77-sampling-stability
+~~~

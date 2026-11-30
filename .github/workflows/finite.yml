@@ -1,0 +1,20 @@
+name: Check Ramsey finite certificates
+on:
+  push:
+    branches: [codex/erdos77-sampling-stability]
+    paths:
+      - 'research/erdos77/*.py'
+      - '.github/workflows/finite.yml'
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the finite four-clique bound and witness
+        run: python3 research/erdos77/verify_critical_four_cliques.py
+      - name: Enumerate biased blow-ups and cycle extensions independently
+        run: python3 research/erdos77/verify_sampling_experiments.py
