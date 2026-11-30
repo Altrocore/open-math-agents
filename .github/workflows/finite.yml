@@ -4,10 +4,12 @@ on:
     branches: [codex/erdos77-sampling-stability]
     paths:
       - 'research/erdos77/*.py'
+      - 'research/erdos77/certificates/ma1660_*.json'
       - 'research/erdos77/*Signature.lean'
       - 'research/erdos77/TwinGrowth.lean'
       - 'research/erdos77/CliqueIncidence.lean'
       - 'research/erdos77/ConsecutiveClasses.lean'
+      - 'research/erdos77/ExtensionCertificate.lean'
       - '.github/workflows/finite.yml'
 permissions:
   contents: read
@@ -34,6 +36,11 @@ jobs:
         run: python3 research/erdos77/verify_twin_growth.py
       - name: Check unequal-clique gluing and the prescribed balanced seed
         run: python3 research/erdos77/verify_record_gluing.py
+      - name: Replay one-vertex obstructions on the pinned 1660-vertex graph
+        run: |
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/ma1660.graph" \
+            https://raw.githubusercontent.com/YueMa0/r1212-1661/2016a04887aa10069207c935326aba8df7636f8d/graph/r1212_1660.graph
+          python3 research/erdos77/verify_ma_extension.py "$RUNNER_TEMP/ma1660.graph"
       - name: Install the pinned prebuilt Lean toolchain
         run: |
           curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"

@@ -67,7 +67,7 @@ For three blocks take $d=2$. With fair crossings this gives the opening bound. W
 
 ## What would allow a color-reversed copy to survive?
 
-Let $G$ be any internally colored graph of order $N=M_k$. Join $G$ to its color reversal by fair independent cross edges, and let $s$ be the probability that the join avoids monochromatic $K_t$'s. Set $q=\lceil t/2\rceil$, $L=R(q,q)$ and suppose the strict two-block condition (4) holds with $w=1/2$. In a uniform $L$-subset of $G$, at least one fixed color $c$ appears on a $K_q$ with probability at least $1/2$. Let $\bar c$ be its opposite. For **every** $U\subseteq V(G)$ with $|U|\ge\eta N$, where $\eta>0$ is fixed, let $\beta_U$ be the probability that a uniform $L$-subset of $U$ contains a $\bar c$-colored $K_q$ in the original $G$. Then, if $s>0$,
+Along the tilted records above, let $G$ be any internally colored graph of order $N=M_k$. Join $G$ to its color reversal by fair independent cross edges, and let $s$ be the probability that the join avoids monochromatic $K_t$'s. Set $q=\lceil t/2\rceil$, $L=R(q,q)$ and suppose the strict two-block condition (4) holds with $w=1/2$. In a uniform $L$-subset of $G$, at least one fixed color $c$ appears on a $K_q$ with probability at least $1/2$. Let $\bar c$ be its opposite. For **every** $U\subseteq V(G)$ with $|U|\ge\eta N$, where $\eta>0$ is fixed, let $\beta_U$ be the probability that a uniform $L$-subset of $U$ contains a $\bar c$-colored $K_q$ in the original $G$. Then, if $s>0$,
 $$
 \beta_U\ \le\ \log(1/s)\exp[-2\log(N/L)+O_\eta(\log k)] .               \tag{5}
 $$
