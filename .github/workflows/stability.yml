@@ -7,6 +7,7 @@ on:
       - '!research/erdos77/*Signature.lean'
       - '!research/erdos77/TwinGrowth.lean'
       - '!research/erdos77/CliqueIncidence.lean'
+      - '!research/erdos77/ConsecutiveClasses.lean'
       - '.github/workflows/stability.yml'
 permissions:
   contents: read

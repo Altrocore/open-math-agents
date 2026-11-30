@@ -7,6 +7,7 @@ on:
       - 'research/erdos77/*Signature.lean'
       - 'research/erdos77/TwinGrowth.lean'
       - 'research/erdos77/CliqueIncidence.lean'
+      - 'research/erdos77/ConsecutiveClasses.lean'
       - '.github/workflows/finite.yml'
 permissions:
   contents: read
@@ -31,6 +32,8 @@ jobs:
         run: python3 research/erdos77/verify_extension_growth.py
       - name: Check rooted twin counts and small extremal examples
         run: python3 research/erdos77/verify_twin_growth.py
+      - name: Check unequal-clique gluing and the prescribed balanced seed
+        run: python3 research/erdos77/verify_record_gluing.py
       - name: Install the pinned prebuilt Lean toolchain
         run: |
           curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"

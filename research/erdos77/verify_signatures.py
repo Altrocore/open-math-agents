@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 SOURCE = Path(__file__).resolve().parent
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
-MODULES = ("ExactSignature", "RobustSignature", "MaximalSignature", "TwinGrowth", "CliqueIncidence")
+MODULES = ("ExactSignature", "RobustSignature", "MaximalSignature", "TwinGrowth", "CliqueIncidence", "ConsecutiveClasses")
 THEOREMS = (
     "ExactSignature.exactSignatureFin_lt",
     "ExactSignature.templateSignature_lt",
@@ -23,6 +23,9 @@ THEOREMS = (
     "CliqueIncidence.cliqueExterior_incidence",
     "CliqueIncidence.regularCliqueExterior",
     "CliqueIncidence.telescoping_prefix_bound",
+    "ConsecutiveClasses.signatureClass_clique",
+    "ConsecutiveClasses.signatureClass_size",
+    "ConsecutiveClasses.exterior_le_classes",
 )
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 

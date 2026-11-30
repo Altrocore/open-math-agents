@@ -1,0 +1,32 @@
+# What a short random sample reveals in a Ramsey coloring
+
+Write $M_j=R(j,j)-1$, and use natural logarithms. The signature of a vertex outside a set $B$ is its binary adjacency row into $B$, with red encoded by 1. Entropy refers to the row of a uniformly chosen exterior vertex, conditional on the coloring and the sample.
+
+**Theorem.** Fix $a>0$ and a sequence of nonnegative integers $e_k=o(k\ln k)$. Suppose a coloring on $N\ge e^{ak}$ vertices avoids monochromatic $K_{k+1}$. Choose $B$ uniformly among the $L=\lceil k\ln k\rceil$-subsets. With probability tending to one, both clique numbers of $B$ are at most $r=\lceil C_a\ln k\rceil$. Moreover, for every fixed $\eta>0$, with probability tending to one every change of at most $e_k$ entries per exterior row leaves signature entropy at least $(1-\eta)\ln N$. These probabilities are uniform in the coloring. In particular the minimum edited entropy is $\ln N-o(k)$ in probability, since $N\le M_{k+1}<4^{k+1}$.
+
+**Clique numbers on the sample.** The Erdős–Szemerédi density theorem gives $d=d(a)>0$ such that both color densities on every induced set of at least $\sqrt N$ vertices are at least $d$, for all sufficiently large $k$. Indeed, for such a set $U$ we have $k\le(2/a)\ln |U|$, while the homogeneous-set guarantee divided by $\ln |U|$ tends to infinity as the minority density tends to zero. [Erdős and Szemerédi, *On a Ramsey type theorem*, Theorem 2](https://combinatorica.hu/~p_erdos/1972-08.pdf#page=2)
+
+Put $q=1-d$. For either color, the number of $r$-cliques in the host is at most $N^r q^{\binom r2}$. To count them, repeatedly remove a minimum-degree vertex from the current candidate set, branching on that vertex as the first clique vertex and recursing on its remaining neighbors. Each clique has a unique branch. At depth $i$ there are at most $Nq^i$ choices, and each recursive candidate set has size at most $Nq^{i+1}$. The latter bound follows from the density estimate when the remaining set has size at least $\sqrt N$, and from $Nq^r\ge\sqrt N$ otherwise. Thus the expected number of monochromatic $r$-cliques in $B$ is at most $2L^r q^{\binom r2}=o(1)$ for $C_a>4/\ln(1/q)$.
+
+**Entropy after row changes.** Fix $0<\delta,\varepsilon<1$. By Bukh and Sudakov, a graph on $v$ vertices with both clique numbers at most $C\ln v$ contains a set $D$ of size at least $\beta v$ such that each $x\in D$ has at most $|D|^\varepsilon$ vertices $y\in D$ with $|N_D(x)\triangle N_D(y)|<c|D|$. Here $c,\beta>0$ depend only on $C,\varepsilon$, and $N_D$ denotes the open red neighborhood in $D$. [Bukh and Sudakov, Lemma 2.2 and the remark following its proof](https://www.ias.edu/sites/default/files/math/csdm/05-06/bsudakov_induced_subgraphs_of_ramsey_graphs.pdf)
+
+Peel off such sets $D$ while at least $\delta N$ vertices remain. Each residual graph satisfies the lemma with $C=2/a$ for large $k$. The resulting family has at most $K=\lceil1/(\beta\delta)\rceil$ blocks, each of size at least $\beta\delta N$. Every pair separated by at least $c|D|$ in its block differs on at least $bN$ original coordinates, where $b=c\beta\delta$. A hypergeometric lower-tail bound gives probability at most $e^{-bL/8}$ that the sample sees fewer than $bL/2$ such coordinates. A union bound over at most $N^2$ pairs makes this probability $o(1)$, since $L/k\to\infty$.
+
+On the resulting event, $2e_k<bL/2$ eventually. All exterior vertices in any one block mapped to the same edited row were therefore close to the first such vertex in the original block. Every edited row has at most $K(1+N^\varepsilon)$ preimages among the $g\ge(1-\delta)N-L$ exterior vertices covered by the blocks. Let $Z$ be the edited row and $A$ the indicator that its vertex is covered. The largest conditional atom given $A=1$ has mass at most $K(1+N^\varepsilon)/g$, so
+
+$$
+H(Z)\ge H(Z\mid A)\ge
+\frac{g}{N-L}\ln\frac{g}{K(1+N^\varepsilon)}.
+$$
+
+Choosing $\delta,\varepsilon$ sufficiently small for the fixed $\eta$ proves the claim simultaneously for all allowed changes.
+
+## Arbitrary signatures with a fixed seed near the true order
+
+Fix any seed $B$ with the clique caps above, including one sampled from a true $(k+1)$-extremizer. Such extremizers have $N\ge e^{ak}$ for any fixed $a<(\ln2)/2$ and large $k$, by the fair-color first moment. Keep the coloring on $B$. Put alongside it a fixed coloring $J$ of order $m=M_{k-r}$ avoiding monochromatic $K_{k-r}$. **Every** cross-edge matrix is allowed: a monochromatic clique uses at most $r+(k-r-1)=k-1$ vertices. Thus every completion avoids both $K_k$ and $K_{k+1}$.
+
+Conlon, Fox and Sudakov explicitly deduce $R(j+1,j+1)\le cR(j,j)$ for an absolute constant $c$ immediately after Lemma 5.5. For $j\ge2$ this gives $M_{j+1}\le 2c M_j$, hence $m\ge M_{k+1}(2c)^{-(r+1)}=M_{k+1}/k^{O_a(1)}$. Both induced colorings and the common order $L+m$ stay fixed. Constant exterior rows give entropy zero. Distinct rows give the maximum $\ln m\ge\ln M_{k+1}-O_a(\ln k)$. [Conlon, Fox and Sudakov, *Short proofs of some extremal results III*, p. 971](https://people.math.ethz.ch/~sudakovb/essays-in-combinatorics3.pdf#page=14)
+
+The maximum can survive $\lfloor L/8\rfloor$ changes per row. Greedily choosing binary words and discarding the radius-$\lfloor L/4\rfloor$ ball about each chosen word gives at least $\exp[L(\ln2-h(1/4))]$ words, where $h(x)=-x\ln x-(1-x)\ln(1-x)$. This exceeds $m\le4^{k+1}$ for large $k$, and the allowed edits preserve distinctness. Assigning any $u$ codewords with positive multiplicities realizes exactly $u$ unedited row classes for every $1\le u\le m$.
+
+One can also prescribe zero or maximum entropy simultaneously on polynomially many disjoint seeds, measured on the same uniform exterior block $J$. For any fixed $A>0$, partition $W$ into $\lceil k^A\rceil$ seeds of length $L$. A fair coloring of $W$ has both clique numbers at most $r'=O_A(\ln k)$ with positive probability, by the bound $2|W|^{r'}2^{-\binom{r'}2}$ on the expected number of monochromatic $r'$-cliques. Fix one such coloring and take $|J|=M_{k-r'}$. Independently on each seed, assign constant words or distinct codewords to $J$, in any prescribed combination. The cap sum and polynomial order estimate still apply. For a single seed the exterior is all other vertices. For several seeds this construction counts rows of $J$ only. The random-sample theorem concerns a fresh uniform sample inside a fixed host, whereas these completions keep the sample fixed and change its exterior.

@@ -16,6 +16,8 @@ AlphaEvolve used different models to explore and refine ideas against a programm
 
 The counting argument reduces the candidate $\sqrt2$ to an explicit search target: for every $\epsilon>0$ and every sufficiently large $k$, find a largest $(k+1)$-avoiding coloring with a maximal $k$-avoiding seed having at most $2^{(1/2+\epsilon)k}$ distinct exterior neighborhoods after a prescribed $o(k)$ per-row error budget. Optimizing an example requires an upper bound or other certificate of its actual extremal order. The two-neighborhood construction is already solved exactly, including saturated examples, and its order is strictly below the true maximum for $k\ge3$. On the disproof route, a window $t=\lfloor1.1k\rfloor$ with $\ln(M_t/M_k)=o(k)$ would itself require $M_k\ge2^{(0.55-o(1))k}$ by the classical lower bound at $t$. These benchmarks specify which proposals to send to the verifier. [Proofs and finite checks](EXTENSION_GROWTH.md#what-consecutive-thresholds-recover-about-the-ramsey-root)
 
+Two further tests focus on what a proposed proof would have to achieve. A small maximal seed containing both clique colors would give a concrete upper bound at actual orders. A probabilistic proof can instead produce two near-largest inputs with at least $e^{-k^2}$ probability of avoiding $K_{k+o(k)}$ after fair gluing. If the upper root exceeds $\sqrt2$, every pair fails the latter test on certain records. Typical short samples can carry almost all vertex-identity information without imposing the needed extension constraints. [Small maximal seeds](BALANCED_SEEDS.md) · [Two different input colorings](RECORD_GLUING_UNEQUAL.md) · [Identical and multipartite inputs](RECORD_GLUE.md) · [Typical signatures](TYPICAL_SIGNATURES.md)
+
 ## Replaying this round
 
 From the directory containing this file, the finite checks require only Python's standard library.
@@ -28,6 +30,7 @@ python3 verify_prescribed_counts.py
 python3 verify_prescribed_layers.py
 python3 verify_extension_growth.py
 python3 verify_twin_growth.py
+python3 verify_record_gluing.py
 ~~~
 
 The first program checks an embedded public graph, exact rational bounds, and cited degree data. The second enumerates every labeled four-vertex coloring and checks the biased occupancy formula by an independent count. It also checks the first two levels of the cycle-power construction.
