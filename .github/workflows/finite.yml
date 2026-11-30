@@ -4,6 +4,8 @@ on:
     branches: [codex/erdos77-sampling-stability]
     paths:
       - 'research/erdos77/*.py'
+      - 'research/erdos77/*Signature.lean'
+      - 'research/erdos77/TwinGrowth.lean'
       - '.github/workflows/finite.yml'
 permissions:
   contents: read
@@ -26,3 +28,13 @@ jobs:
         run: python3 research/erdos77/verify_prescribed_layers.py
       - name: Check Ramsey extension bounds and the entropy comparison
         run: python3 research/erdos77/verify_extension_growth.py
+      - name: Check rooted twin counts and small extremal examples
+        run: python3 research/erdos77/verify_twin_growth.py
+      - name: Install the pinned prebuilt Lean toolchain
+        run: |
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check finite Ramsey theorems and their axioms
+        run: python3 research/erdos77/verify_signatures.py

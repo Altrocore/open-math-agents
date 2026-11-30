@@ -23,6 +23,7 @@ python3 verify_threshold_obstructions.py
 python3 verify_prescribed_counts.py
 python3 verify_prescribed_layers.py
 python3 verify_extension_growth.py
+python3 verify_twin_growth.py
 ~~~
 
 The first program checks an embedded public graph, exact rational bounds, and cited degree data. The second enumerates every labeled four-vertex coloring and checks the biased occupancy formula by an independent count. It also checks the first two levels of the cycle-power construction.
@@ -33,9 +34,11 @@ The fourth checks the digit construction, including the zero-count endpoint, by 
 
 The fifth exhausts the outer block patterns in four small instances of the polynomial-order construction. The sixth checks all 2,048 ways to add four vertices with the same signature to the five-cycle, all 131,072 templates on the seventeen-vertex Paley coloring, two sharp extensions and the integer entropy comparison. [Prescribed counts within a polynomial factor](PRESCRIBED_COUNTS_POLYNOMIAL.md) · [Ramsey extension bounds](EXTENSION_GROWTH.md)
 
-With Lean 4.33.1 installed through elan, run `python3 verify_signatures.py` from this directory to check the exact and error-tolerant signature proofs for maximum, near-maximum and inclusion-maximal seeds and audit their axioms. The replay uses one low-priority thread, the precompiled standard library and temporary object files. [Exact-signature proof](ExactSignature.lean) · [Near-maximum seeds](RobustSignature.lean) · [Inclusion-maximal seeds](MaximalSignature.lean)
+The seventh program counts the largest feasible twin selections on the five- and seventeen-vertex critical colorings, and compares an exact expectation against the predicted independent-neighborhood formula. [Rooted growth bound](TWIN_GROWTH.md)
 
-The public verification branch runs the finite checks when their sources change. Changes to the signature theorems use a dedicated Lean 4.33.1 job that installs only the prebuilt toolchain and calls the same replay script. The other Lean modules run in the pinned formal-conjectures project. Both jobs use GitHub's Linux runners and audit the named results for axioms. [Standalone signature workflow](../../.github/workflows/signatures.yml)
+With Lean 4.33.1 installed through elan, run `python3 verify_signatures.py` from this directory to check the exact and error-tolerant signature proofs for maximum, near-maximum and inclusion-maximal seeds, check the twin construction, and audit their axioms. The replay uses one low-priority thread, the precompiled standard library and temporary object files. [Exact-signature proof](ExactSignature.lean) · [Near-maximum seeds](RobustSignature.lean) · [Inclusion-maximal seeds](MaximalSignature.lean)
+
+The public verification branch runs the finite checks when their sources change. Changes to the signature theorems and the twin construction use the finite-certificates job, which installs only the prebuilt toolchain and calls the same replay script. The other Lean modules run in the pinned formal-conjectures project. Both jobs use GitHub's Linux runners and audit the named results for axioms. [Finite and standalone Lean workflow](../../.github/workflows/finite.yml)
 
 Inspect later runs with the following command.
 
