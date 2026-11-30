@@ -22,8 +22,11 @@ by k(q-1), whereas such an external graph has at most k-1 vertices there.
 Run with python3 verify_prescribed_counts.py. Only the standard library is
 needed. The small cases enumerate cliques from the graph's edges. The
 larger common-order examples also count red transversals from the edges.
+The weighted replay checks prefix interpolation and the two-layer comparator
+in PRESCRIBED_COUNTS_LARGE.md by counting cliques in the resulting graphs.
 """
 
+from collections import Counter
 from dataclasses import dataclass
 from itertools import combinations
 
@@ -159,7 +162,76 @@ def verify_common_order() -> int:
     return len(cases)
 
 
+def induced_graph(graph: list[int], vertices: list[int]) -> list[int]:
+    return [
+        sum(1 << j for j, v in enumerate(vertices) if graph[u] & (1 << v))
+        for u in vertices
+    ]
+
+
+def interpolate(graph: list[int], size: int, target: int) -> list[int]:
+    """Realize the target by prefixes, recursing on a neighborhood at a jump."""
+    if target == 0:
+        return []
+    if size == 1:
+        assert target <= len(graph)
+        return [0] * target
+    before = 0
+    for v in range(len(graph)):
+        neighbors = [u for u in range(v) if graph[v] & (1 << u)]
+        link = induced_graph(graph, neighbors)
+        after = before + direct_clique_count(link, size - 1)
+        if target == after:
+            return induced_graph(graph, list(range(v + 1)))
+        if target < after:
+            prefix = induced_graph(graph, list(range(v)))
+            part = interpolate(link, size - 1, target - before)
+            apex = 1 << len(part)
+            cone = [row | apex for row in part] + [apex - 1]
+            return prefix + [row << v for row in cone]
+        before = after
+    raise ValueError("target exceeds the available clique count")
+
+
+def verify_weights() -> tuple[int, int]:
+    tripartite = [
+        sum(1 << j for j in range(6) if i // 2 != j // 2) for i in range(6)
+    ]
+    assert direct_clique_count(tripartite, 3) == 8
+    for d in range(9):
+        graph = interpolate(tripartite, 3, d)
+        assert direct_clique_count(graph, 3) == d
+        assert direct_clique_count(graph, 4) == 0
+        assert direct_clique_count(complement(graph), 7) == 0
+        assert len(graph) <= 3 * (len(tripartite) + 1)
+
+    # Three edges in a star whose center comes last, so the prefix jumps by 3.
+    seed = [0b1000, 0b1000, 0b1000, 0b0111]
+    assert direct_clique_count(seed, 2) == 3
+    for h in range(10):
+        if h == 0:
+            # The zero-count core in the construction has a single blue edge.
+            graph = complement([0b0010, 0b0001, 0, 0])
+        else:
+            weights = Counter(
+                Transition(v.layer, v.start_equal, 0, v.end_equal)
+                for v in comparator(3, 2, h, padded=False)
+            )
+            internal, owners = [], []
+            for transition, weight in weights.items():
+                part = interpolate(seed, 2, weight)
+                offset = len(internal)
+                internal.extend(row << offset for row in part)
+                owners.extend([transition] * len(part))
+            graph = [row | cross for row, cross in zip(internal, red_graph(owners))]
+        assert direct_clique_count(graph, 4) == h
+        assert direct_clique_count(graph, 5) == 0
+    return 9, 10
+
+
 if __name__ == "__main__":
     small_cases = verify_small()
     joined_cases = verify_common_order()
+    interpolated, weighted = verify_weights()
     print(f"Verified {small_cases} comparator colorings and {joined_cases} blue joins.")
+    print(f"Verified {interpolated} interpolated counts and {weighted} weighted counts.")
