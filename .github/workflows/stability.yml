@@ -42,14 +42,14 @@ jobs:
           mkdir -p "$ramsey_obj"
           lake env bash -eu -o pipefail -c '
             export LEAN_PATH="$1:$LEAN_PATH"
-            for mod in RamseyTarget ThresholdStability CycleStar FourCliqueSavings ThresholdDeletion ThresholdBranching ExactSignature; do
+            for mod in RamseyTarget ThresholdStability CycleStar FourCliqueSavings ThresholdDeletion ThresholdBranching ExactSignature RobustSignature; do
               lean --root="$2" -o "$1/$mod.olean" "$2/$mod.lean"
             done
             audit_file="$1/Audit.lean"
-            for mod in ThresholdStability CycleStar FourCliqueSavings ThresholdDeletion ThresholdBranching ExactSignature; do
+            for mod in ThresholdStability CycleStar FourCliqueSavings ThresholdDeletion ThresholdBranching ExactSignature RobustSignature; do
               echo "import $mod"
             done > "$audit_file"
-            for thm in threshold_log_ratio_le_twice_log_mean thresholdStability_rate_bounds tendsto_ramseyRoot_two_of_thresholdStability CycleStar.two_le_total CycleStar.exists_weighted_eq FourCliqueSavings.profile_certificate FourCliqueSavings.count_of_density ThresholdDeletion.add_card_sub_le_edgesWithin_card ThresholdDeletion.card_sub_le_edgesWithin_card_of_free ThresholdBranching.card_cleanSubsets_le ThresholdBranching.card_cleanSubsets_le_of_threshold ExactSignature.exactSignatureFin_lt ExactSignature.templateSignature_lt; do
+            for thm in threshold_log_ratio_le_twice_log_mean thresholdStability_rate_bounds tendsto_ramseyRoot_two_of_thresholdStability CycleStar.two_le_total CycleStar.exists_weighted_eq FourCliqueSavings.profile_certificate FourCliqueSavings.count_of_density ThresholdDeletion.add_card_sub_le_edgesWithin_card ThresholdDeletion.card_sub_le_edgesWithin_card_of_free ThresholdBranching.card_cleanSubsets_le ThresholdBranching.card_cleanSubsets_le_of_threshold ExactSignature.exactSignatureFin_lt ExactSignature.templateSignature_lt RobustSignature.robustBall_lt; do
               echo "#print axioms Erdos77.$thm" >> "$audit_file"
             done
             lean "$audit_file" | tee "$1/axioms.log"
@@ -57,7 +57,7 @@ jobs:
           python3 - "$ramsey_obj/axioms.log" <<'PYTHON'
           import pathlib, re, sys
           log = pathlib.Path(sys.argv[1]).read_text()
-          names = ("threshold_log_ratio_le_twice_log_mean", "thresholdStability_rate_bounds", "tendsto_ramseyRoot_two_of_thresholdStability", "CycleStar.two_le_total", "CycleStar.exists_weighted_eq", "FourCliqueSavings.profile_certificate", "FourCliqueSavings.count_of_density", "ThresholdDeletion.add_card_sub_le_edgesWithin_card", "ThresholdDeletion.card_sub_le_edgesWithin_card_of_free", "ThresholdBranching.card_cleanSubsets_le", "ThresholdBranching.card_cleanSubsets_le_of_threshold", "ExactSignature.exactSignatureFin_lt", "ExactSignature.templateSignature_lt")
+          names = ("threshold_log_ratio_le_twice_log_mean", "thresholdStability_rate_bounds", "tendsto_ramseyRoot_two_of_thresholdStability", "CycleStar.two_le_total", "CycleStar.exists_weighted_eq", "FourCliqueSavings.profile_certificate", "FourCliqueSavings.count_of_density", "ThresholdDeletion.add_card_sub_le_edgesWithin_card", "ThresholdDeletion.card_sub_le_edgesWithin_card_of_free", "ThresholdBranching.card_cleanSubsets_le", "ThresholdBranching.card_cleanSubsets_le_of_threshold", "ExactSignature.exactSignatureFin_lt", "ExactSignature.templateSignature_lt", "RobustSignature.robustBall_lt")
           for name in names:
               match = re.search(r"'Erdos77\." + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
               if "'Erdos77." + name + "' does not depend on any axioms" in log:

@@ -12,7 +12,7 @@ then **at most $R(s+u,t)-1$ outside vertices have signatures within distance $e$
 
 To prove this, write $a=s+u$. If a ball contains $R(a,t)$ vertices, it contains a red $K_a$, since it has no blue $K_t$. By exchanging colors it also contains a blue $K_a$. Delete from $S$ all coordinates where any vertex of either selected clique disagrees with the center. At most $2ae$ coordinates disappear. Split the remaining seed by the template into its red part $A$ and blue part $B$.
 
-There must be either a red $K_{k-u}$ in $A$ or a blue $K_{k-u}$ in $B$. Otherwise adjoin a fresh coloring on $M_{u+1}$ vertices with no monochromatic $K_{u+1}$ to this remaining seed. Give all new edges to $A$ red and all new edges to $B$ blue. In either color a clique meeting both old and new vertices has at most $(k-u-1)+u=k-1$ vertices. The whole coloring still avoids a monochromatic $K_k$ and has more than $M_k$ vertices, contradicting the definition of $M_k$. Now combine the forced clique in $A$ or $B$ with the corresponding previously selected exterior clique. All cross edges have the required color and the total is $(k-u)+a=t$. This proves the bound.
+There must be either a red $K_{k-u}$ in $A$ or a blue $K_{k-u}$ in $B$. Otherwise adjoin a fresh coloring on $M_{u+1}$ vertices with no monochromatic $K_{u+1}$ to this remaining seed. Give all new edges to $A$ red and all new edges to $B$ blue. In either color a clique meeting both old and new vertices has at most $(k-u-1)+u=k-1$ vertices. The whole coloring still avoids a monochromatic $K_k$ and has more than $M_k$ vertices, contradicting the definition of $M_k$. Now combine the forced clique in $A$ or $B$ with the corresponding previously selected exterior clique. All cross edges have the required color and the total is $(k-u)+a=t$. This proves the bound. The complete finite Hamming-ball implication, including the deletion count, has been checked with Lean 4.33.1. Its inputs are the finite forcing properties and avoiding colorings in the statement. [Lean proof](RobustSignature.lean)
 
 For an extremal seed and exact signatures, take $q=e=0$ and $u=1$. The resulting upper bound $R(s+1,k+s)-1$ on a single signature is **sharp for every extremal seed**. Attach a coloring of this order avoiding red $K_{s+1}$ and blue $K_t$, with every edge to the seed red. A mixed red clique then has at most $s+k-1=t-1$ vertices, and every outside vertex has the same signature.
 
@@ -37,18 +37,36 @@ $$
 $$
 The strict inequality is the exact integer comparison $2401^{2401}<2^{998}201^{201}2200^{2200}$. Since $M_k\ge 2^{(k-O(1))/2}$ and $\ln2/1000>1/2000$, every such ball has size at most $M_k\exp(-k/2000)$ eventually. The two constant-color templates bound the number of outsiders having at most $E$ edges to the seed in either color by twice this quantity. [Bradač, introduction, for the classical binomial bound](https://arxiv.org/html/2605.28793v3)
 
-For a set of indices $k$ of **positive lower natural density**, the actual orders satisfy
+For a set of indices $k$ of **lower natural density greater than $1/400$**, the actual orders satisfy
 $$
                       M_{\lfloor1.1k\rfloor}\ge M_k\exp(0.03k).
 $$
-Here is an averaging proof. Let $f(k)=\ln M_k$ and $d_j=f(j)-f(j-1)$ for $j\ge3$. The $d_j$ are nonnegative and bounded above by an absolute constant by the bounded consecutive diagonal Ramsey ratio. Thus $D_k=(f(\lfloor1.1k\rfloor)-f(k))/k$ is bounded above. In $\sum_{k=2}^n D_k$, every $d_j$ with $3\le j\le n$ appears with weight
+Here is an averaging proof. Let $f(k)=\ln M_k$ and $d_j=f(j)-f(j-1)$ for $j\ge3$. Monotonicity gives $d_j\ge0$. The classical bounds $2^{(k-O(1))/2}\le M_k\le4^k$ give $D_k=(f(\lfloor1.1k\rfloor)-f(k))/k\le(17/10)\ln2+o(1)$. In $\sum_{k=2}^n D_k$, every $d_j$ with $3\le j\le n$ appears with weight
 $$
         \sum_{\lceil10j/11\rceil\le k<j}\frac1k
               =\ln(11/10)+O(1/j).
 $$
-All omitted terms are nonnegative. Divide by $n$, use $\sum_{j\le n}d_j/j=O(\ln n)$ and $\liminf f(n)/n\ge(\ln2)/2$ to get a lower limiting average of at least $\ln(11/10)(\ln2)/2>0.03$. The last inequality follows from $\ln(11/10)\ge 1/11$ and $\ln2>2/3$. Since $D_k$ is bounded above, $D_k\ge0.03$ on a set of positive lower density. [Conlon, Fox and Sudakov, remark after Lemma 5.5](https://people.math.ethz.ch/~sudakovb/essays-in-combinatorics3.pdf) · [Erdős's random-coloring bound](https://doi.org/10.1090/S0002-9904-1947-08785-1)
+All omitted terms are nonnegative. Divide by $n$, use $\sum_{j=3}^n d_j/j=O(\ln n)$ by summation by parts and $f(j)=O(j)$ and $\liminf f(n)/n\ge(\ln2)/2$ to get a lower limiting average of at least $\ln(11/10)(\ln2)/2>0.03$. Bounding $D_k$ by $0.03$ below the cutoff and by its uniform upper bound above the cutoff gives lower density at least
+$$
+        \frac{\ln(11/10)(\ln2)/2-0.03}{(17/10)\ln2-0.03}>\frac1{400}.
+$$
+The final numerical comparison is checked by rational enclosures for the logarithms. [Finite certificate](verify_extension_growth.py) · [Erdős's random-coloring bound](https://doi.org/10.1090/S0002-9904-1947-08785-1)
 
 On these indices, take **any** largest $K_t$-avoiding coloring in both colors. If it contains an induced $K_k$-avoiding seed of order at least $M_k-E$ in both colors, the exterior of **each** such seed contains at least $\exp(0.03k)$ vertices that pairwise agree and differ on more than $E$ seed coordinates. Indeed $H\ge M_k(\exp(0.03k)-1)$, so the bound $H/(2B_0)$ above exceeds $\exp(0.03k)$ eventually. Even after changing $E$ coordinates in each exterior row, the cut matrix has binary rank at least $0.03k/\ln2$. These conclusions apply conditionally on the seed being present. The existence of the fast-growing indices follows without a nesting hypothesis.
+
+## An unconditional bound across every maximal seed
+
+Here the seed can be any **inclusion-maximal** induced $K_k$-avoiding set in the given host. Such sets always exist. Their orders can be smaller than $M_k$ by an arbitrary amount permitted by the host.
+
+Let $r=k-1$, let $0\le 2e\le r$, and fix any template. The number of exterior vertices in its radius-$e$ ball is at most
+$$
+       \binom{r}{2e}\bigl(R(s+1+2e,t)-1\bigr).
+$$
+For a nonempty ball choose a vertex $x$ in it. By maximality $S\cup\{x\}$ contains a monochromatic $K_k$ through $x$. Its other $r$ vertices form a clique $T$ to which $x$ sends the matching color. All other vertices in the ball disagree with $x$ on at most $2e$ positions of $T$. Cover the disagreements by a set $D\subseteq T$ of exactly $2e$ positions. Any vertices covered by a fixed $D$ see the remaining $r-2e$ vertices in the matching color. Among them a clique of that color of size $s+1+2e$ would complete a $K_t$, while the opposite color already avoids $K_t$. The bound follows by summing over $D$.
+
+At $s=\lfloor k/10\rfloor$ and $e=\lfloor k/200000\rfloor$, the right side is at most $M_k\exp(-k/2000)$ eventually. Its upper exponential rate is at most $h(0.10001,1.1)+10^{-5}(1+\ln100000)<0.3457$, by the same estimates as in the query-tree calculation. This is less than $(\ln2)/2-1/2000$. [Rational bounds](verify_extension_growth.py)
+
+Consequently at the fast indices above, **every** largest $t$-avoiding coloring, across **each** of its inclusion-maximal $k$-avoiding seeds, has at least $\exp(0.03k)$ exterior signatures pairwise agreeing and disagreeing on more than $\lfloor k/200000\rfloor$ seed vertices. Indeed $|S|\le M_k$ suffices for the earlier count of exterior vertices, and the same greedy deletion of two balls applies. The binary rank across each such cut remains at least $0.03k/\ln2$ after that many arbitrary bit changes per exterior row. The exponential error tolerance in the previous section uses the stronger hypothesis on the seed's order. On the Paley coloring of order 17, enumeration finds 204 inclusion-maximal triangle-avoiding seeds of size four and 272 of size five. Every one has at most three exterior vertices of any exact signature, as the finite bound predicts. [Enumeration](verify_extension_growth.py)
 
 ## How far uniform extensions reach
 

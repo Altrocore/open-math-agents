@@ -33,7 +33,7 @@ The fourth checks the digit construction, including the zero-count endpoint, by 
 
 The fifth exhausts the outer block patterns in four small instances of the polynomial-order construction. The sixth checks all 2,048 ways to add four vertices with the same signature to the five-cycle, all 131,072 templates on the seventeen-vertex Paley coloring, two sharp extensions and the integer entropy comparison. [Prescribed counts within a polynomial factor](PRESCRIBED_COUNTS_POLYNOMIAL.md) · [Ramsey extension bounds](EXTENSION_GROWTH.md)
 
-The exact-signature proof can also be replayed by running `lean +leanprover/lean4:v4.33.1 -j 1 ExactSignature.lean` from this directory. It uses the precompiled Lean standard library and requires no Lake build. [Exact-signature proof](ExactSignature.lean)
+With Lean 4.33.1 installed through elan, run `python3 verify_signatures.py` from this directory to check the exact and error-tolerant signature proofs and audit their axioms. The replay uses one low-priority thread, the precompiled standard library and temporary object files. [Exact-signature proof](ExactSignature.lean) · [Error-tolerant theorem](RobustSignature.lean)
 
 The public verification branch runs the finite checks when their source changes and Lean when a Lean source or its verification workflow changes. Lean runs on GitHub's Linux runner. The workflow pins the formal-conjectures commit and audits the named results for axioms. To inspect later runs:
 

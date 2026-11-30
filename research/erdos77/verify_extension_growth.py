@@ -1,5 +1,6 @@
 """Finite checks for Ramsey neighborhood multiplicity and uniform extensions."""
 
+from collections import Counter
 from fractions import Fraction
 from itertools import combinations
 
@@ -23,13 +24,17 @@ def log_bounds(value):
     return lower + powers_of_two * log_two_lo, upper + powers_of_two * log_two_hi
 
 
-def check_adaptive_bounds():
+def check_rate_bounds():
     a, b = Fraction(10051, 100000), Fraction(11, 10)
     entropy_upper = a * log_bounds(1 + b/a)[1] + b * log_bounds(1 + a/b)[1]
     digit_cost = (1 + log_bounds(100000)[1]) / 100000
     assert entropy_upper + digit_cost < Fraction(3457, 10000)
     node_rate = log_bounds(2)[0]/2 - log_bounds(300000)[1]/30000
     assert node_rate > Fraction(3461, 10000)
+    cutoff = Fraction(3, 100)
+    mean_lower = log_bounds(Fraction(11, 10))[0] * log_bounds(2)[0] / 2
+    maximum_upper = Fraction(17, 10) * log_bounds(2)[1]
+    assert (mean_lower - cutoff) / (maximum_upper - cutoff) > Fraction(1, 400)
 
 
 def paley_red(order, left, right):
@@ -66,18 +71,33 @@ def check_uniform_extension(k, order):
     assert signatures.count((True,) * order) == signatures.count((False,) * order) == k
 
 
-def check_four_clones_of_cycle():
+def check_cycle_templates():
     seed = range(5)
-    clones = range(5, 9)
-    pairs = list(combinations(clones, 2))
+    red_seed = {(i, j) for i, j in combinations(seed, 2) if paley_red(5, i, j)}
     checked = 0
     for template in range(1 << len(seed)):
-        for bits in range(1 << len(pairs)):
-            red = {(i, j) for i, j in combinations(seed, 2) if paley_red(5, i, j)}
-            red.update((i, j) for i in seed for j in clones if template & (1 << i))
-            red.update(edge for bit, edge in enumerate(pairs) if bits & (1 << bit))
-            assert next(monochromatic_sets(range(9), 4, lambda i, j: (i, j) in red), None)
-            checked += 1
+        caps = []
+        for color in (True, False):
+            part = [i for i in seed if bool(template & (1 << i)) == color]
+            has_edge = any((edge in red_seed) == color for edge in combinations(part, 2))
+            caps.append(2 if has_edge else int(bool(part)))
+        assert max(caps) == 2
+        # At least one Ramsey argument is 2, and R(2,j)=j.
+        maximum = max(4 - cap for cap in caps) - 1
+        for count in {maximum, maximum + 1, 4}:
+            clones = range(5, 5 + count)
+            pairs = list(combinations(clones, 2))
+            cross = {(i, j) for i in seed for j in clones if template & (1 << i)}
+            avoids = False
+            for bits in range(1 << len(pairs)):
+                red = red_seed | cross
+                red.update(edge for bit, edge in enumerate(pairs) if bits & (1 << bit))
+                cliques = monochromatic_sets(range(5 + count), 4, lambda i, j: (i, j) in red)
+                if next(cliques, None) is None:
+                    avoids = True
+                if count == 4:
+                    checked += 1
+            assert avoids == (count == maximum)
     return checked
 
 
@@ -99,12 +119,42 @@ def check_paley_templates():
     return full + 1
 
 
+def check_maximal_paley_seeds():
+    vertices = range(17)
+    red = {(i, j) for i, j in combinations(vertices, 2) if paley_red(17, i, j)}
+    triples = [sum(1 << i for i in clique)
+               for clique, _ in monochromatic_sets(vertices, 3, lambda i, j: (i, j) in red)]
+    seeds = set()
+    extendible = set()
+    for size in range(7):
+        for chosen in combinations(vertices, size):
+            mask = sum(1 << i for i in chosen)
+            if any(mask & triple == triple for triple in triples):
+                continue
+            assert size < 6
+            seeds.add(mask)
+            extendible.update(mask ^ (1 << i) for i in chosen)
+    sizes = Counter()
+    for mask in seeds - extendible:
+        seed = [i for i in vertices if mask & (1 << i)]
+        sizes[len(seed)] += 1
+        multiplicities = Counter(
+            tuple((min(i, j), max(i, j)) in red for i in seed)
+            for j in vertices if j not in seed
+        )
+        assert max(multiplicities.values()) <= 3
+    return dict(sorted(sizes.items()))
+
+
 if __name__ == "__main__":
     assert 2401**2401 < 2**998 * 201**201 * 2200**2200
-    check_adaptive_bounds()
+    check_rate_bounds()
     check_uniform_extension(3, 5)
     check_uniform_extension(4, 17)
-    hosts = check_four_clones_of_cycle()
+    hosts = check_cycle_templates()
     templates = check_paley_templates()
+    maximal_sizes = check_maximal_paley_seeds()
     print(f"Verified {hosts} four-clone hosts, {templates} Paley templates, "
-          "both sharp uniform extensions, and the entropy and query-tree constants.")
+          "all 32 template-specific cycle thresholds, both sharp uniform extensions, "
+          "and the entropy, density and query-tree constants.")
+    print(f"Verified every inclusion-maximal triangle-avoiding Paley seed by size: {maximal_sizes}")
