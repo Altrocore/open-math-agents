@@ -19,6 +19,7 @@ jobs:
         run: |
           python3 research/erdos77/verify_ramsey_jumps.py --fetch
           python3 research/erdos77/verify_multiplicity_transfer.py --fetch
+          python3 research/erdos77/verify_threshold_samples.py
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 55
