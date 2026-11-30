@@ -118,6 +118,30 @@ $$
 $$
 If each color has one edge orbit, choose the denser color, so $e_c\ge\binom N2/2$. For $t=\lfloor1.1k\rfloor$ and $d=o(N)$, every such identification has at least $(10/121-o(1))N^2/(2k)$ disagreements. This applies to any mapping of the smaller coloring's vertices, whether or not the two colorings admit a common induced seed.
 
+## A vertex-saturated example at every index and the exact scale of small rank
+
+Vertex saturation means that every way of adjoining one vertex creates a forbidden clique. For any vertex-saturated coloring with red and blue clique caps $a,b$, join a blue $K_b$ to the entire coloring in red. The new caps are $a+1,b$, and the result is vertex-saturated for these caps. Indeed a proposed new vertex already creates a blue $K_{b+1}$ or a red $K_{a+1}$ together with old vertices. In the latter case a red neighbor in the joined block extends that clique, while absence of such a neighbor gives a blue $K_{b+1}$ with the entire block. Cap attainment follows by cloning a vertex in either color. Exchanging colors gives the other increment. The minimum possible order of a saturated coloring with caps $a,b$ is known to equal $ab$. The construction here keeps the original coloring and preserves the difference between its order and $ab$ at each step. [Damásdi et al., Theorem 1](https://arxiv.org/abs/2004.06097)
+
+Start from any largest $k$-avoider and raise both caps from $k-1$ to $t-1$. Each increment adds exactly the change in the product of the caps. The resulting vertex-saturated $t$-avoider has order
+$$
+                M_k+(t-1)^2-(k-1)^2 .
+$$
+The original seed is inclusion-maximal and its cut has binary rank exactly one. Every exterior row is constant, and both colors occur among the rows. Raw rank zero is impossible around a nonempty $k$-avoiding seed in any vertex-saturated $t$-avoider when $t>k$: all cut edges would have one color, while a top clique of the other color through a seed vertex must contain an exterior vertex. For $k=3,t=4$, the construction extends the five-cycle to ten vertices; the finite check exhausts all 1,024 one-vertex extensions. [Certificate](verify_twin_growth.py)
+
+Fix $t=\lfloor1.1k\rfloor$ and let $L_k$ be the largest order of a vertex-saturated $t$-avoider with an inclusion-maximal $k$-avoiding seed whose cut can be made to have binary rank at most $k/4000$ after at most $\lfloor k/200000\rfloor$ arbitrary changes per exterior row. For all sufficiently large $k$,
+$$
+  M_k+(t-1)^2-(k-1)^2\ \le\ L_k\ \le\ M_k(1+e^{-k/2000}).
+$$
+The lower bound is the saturated construction. For the upper bound each of at most $2^{k/4000}$ edited rows occurs in at most $\exp(0.3457k)$ original rows by the ball bound for maximal seeds. Their total divided by $M_k$ is at most $e^{-k/2000}$ eventually, since $0.3457+(\ln2)/4000+1/2000<(\ln2)/2$ and $M_k\ge 2^{(k-O(1))/2}$. The upper estimate holds even without saturation. In particular the logarithmic cost of this rank restriction, $\ln(M_t/L_k)$, differs from the actual logarithmic growth $\ln(M_t/M_k)$ by at most $e^{-k/2000}$.
+
+The larger rank threshold $k/20$ also characterizes a window of subexponential growth. Along **any** sequence of indices tending to infinity, the following are equivalent.
+
+1. $\ln(M_t/M_k)=o(k)$.
+2. There are vertex-saturated $t$-avoiders of order $M_t e^{-o(k)}$ with a maximal $k$-avoiding seed of raw cut rank one.
+3. There are $t$-avoiders of order $M_t e^{-o(k)}$ with a maximal $k$-avoiding seed of edited rank at most $k/20$, using the same per-row budget.
+
+The construction gives the first implication, and the second is immediate. For the converse, the entire exterior has size at most $\exp((0.3457+(\ln2)/20)k)$, an exponentially small fraction of $M_t$ since $0.3457+(\ln2)/20<0.55\ln2$. It is also an exponentially small fraction of the stated host order. The remaining seed has order at most $M_k$, yielding the first condition. Such a sequence would force a gap of at least $(\ln2)/20$ between the upper and lower limits of $\ln(M_j)/j$. Establishing a sequence with the requisite host order remains open. Saturation and raw rank one alone occur at every index.
+
 ## How far uniform extensions reach
 
 For $k\ge3$ and $s\ge1$, set $A=R(s+1,k+s)-1$ and $B=R(s+1,k)-1$. Every extremal seed extends to a $K_{k+s}$-avoiding coloring in both colors on $M_k+A+B$ vertices, where each added vertex sees the seed in just one color. In particular

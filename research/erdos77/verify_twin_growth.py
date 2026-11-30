@@ -72,6 +72,28 @@ def check_rooted_probabilities():
     return gain
 
 
+def check_saturated_extension():
+    # Start with a red five-cycle, join a blue edge in red, then a red triangle in blue.
+    def is_red(u, v):
+        if v < 5:
+            return (v - u) % 5 in (1, 4)
+        if v < 7:
+            return u < 5
+        return u >= 7
+
+    def clique_masks(c, size):
+        return [sum(1 << v for v in vertices) for vertices in combinations(range(10), size)
+                if all(is_red(u, v) == c for u, v in combinations(vertices, 2))]
+
+    assert all(not clique_masks(c, 4) for c in (True, False))
+    seed_rows = {tuple(is_red(u, v) for u in range(5)) for v in range(5, 10)}
+    assert seed_rows == {(True,) * 5, (False,) * 5}
+    red, blue = (clique_masks(c, 3) for c in (True, False))
+    for red_neighbors in range(1 << 10):
+        assert (any(q & red_neighbors == q for q in red)
+                or any(q & red_neighbors == 0 for q in blue))
+
+
 def check_regular_clique_families():
     # Each row is a four-clique. Repeated rows count with multiplicity.
     # Each family covers every vertex of the order-42 witness exactly twice.
@@ -109,6 +131,8 @@ def check_regular_clique_families():
 
 
 if __name__ == "__main__":
+    check_saturated_extension()
+    print("Ten-vertex rank-one example: all 1,024 attempted extensions produce a four-clique.")
     check_regular_clique_families()
     print("Order-42 witness: 21 four-cliques of each color cover every vertex twice per color.")
     assert check_rooted_probabilities() == 4
