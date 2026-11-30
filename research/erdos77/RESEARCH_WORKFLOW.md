@@ -24,6 +24,8 @@ A construction can now target only the red cliques of a fair graph. At an order 
 
 ## Replaying this round
 
+For the diagonal upper bound, the lead optimized the final route while separate agents constructed off-diagonal source bounds, searched for a stronger local control, and tried to find gaps between the intervals covered by the new profiles. A numerical sample initially missed a one-sided maximum at a rational endpoint. Checking the endpoints and the reflected knots exposed it. A second search targeted the two child profiles meeting at the remaining maximum. Both upstream checkers then evaluated the assembled certificate. This gives the discovery team fast feedback while leaving an independently replayable arithmetic check. [Diagonal bound and replay](cd3/README.md)
+
 From the directory containing this file, the finite checks require only Python's standard library.
 
 ~~~sh

@@ -1,0 +1,47 @@
+name: Replay the diagonal Ramsey certificate
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/erdos77-sampling-stability]
+    paths:
+      - 'research/erdos77/cd3/**'
+      - '.github/workflows/ramsey-bank.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: arhancanli/quantavane-diagonal-ramsey
+          ref: 1ea3344a24d995520927784329e0706eb1514bf9
+          path: quant
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /certs/certCD3-full.json.gz
+            /research/tier2/ramsey-zbs/code/
+            /research/tier2/ramsey-zbs/search/parse_zbs.py
+      - uses: actions/checkout@v4
+        with:
+          repository: w2ll2am/diagonal-ramsey
+          ref: c2875f33a9d5c89f71c68f51b5767550570b5603
+          path: zbs
+          persist-credentials: false
+          sparse-checkout: Solutions/P06/P0r12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install --only-binary=:all: python-flint==0.9.0
+      - name: Verify the source tables and replay both upstream checkers
+        run: |
+          python -I quant/research/tier2/ramsey-zbs/search/parse_zbs.py zbs/Solutions/P06/P0r12/T.lean "$RUNNER_TEMP/zbs.json"
+          for checker in A B; do
+            python -I research/erdos77/cd3/verify.py "$checker" quant "$RUNNER_TEMP/zbs.json" research/erdos77/cd3/certificate.json --write-delta "$RUNNER_TEMP/delta.json"
+          done
