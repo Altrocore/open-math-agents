@@ -1,4 +1,4 @@
-"""Kernel-check the two signature results with the preinstalled prize Lean toolchain."""
+"""Kernel-check the signature results with the preinstalled prize Lean toolchain."""
 
 import os
 from pathlib import Path
@@ -8,12 +8,13 @@ from tempfile import TemporaryDirectory
 
 SOURCE = Path(__file__).resolve().parent
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
-MODULES = ("ExactSignature", "RobustSignature")
+MODULES = ("ExactSignature", "RobustSignature", "MaximalSignature")
 THEOREMS = (
     "ExactSignature.exactSignatureFin_lt",
     "ExactSignature.templateSignature_lt",
     "RobustSignature.matching_after_deletion",
     "RobustSignature.robustBall_lt",
+    "MaximalSignature.maximalBall_le",
 )
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 

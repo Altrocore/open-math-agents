@@ -31,6 +31,7 @@ def check_rate_bounds():
     assert entropy_upper + digit_cost < Fraction(3457, 10000)
     node_rate = log_bounds(2)[0]/2 - log_bounds(300000)[1]/30000
     assert node_rate > Fraction(3461, 10000)
+    assert log_bounds(2)[0] / 2 - Fraction(3457, 10000) > Fraction(1, 2000)
     cutoff = Fraction(3, 100)
     mean_lower = log_bounds(Fraction(11, 10))[0] * log_bounds(2)[0] / 2
     maximum_upper = Fraction(17, 10) * log_bounds(2)[1]
@@ -134,16 +135,17 @@ def check_maximal_paley_seeds():
             assert size < 6
             seeds.add(mask)
             extendible.update(mask ^ (1 << i) for i in chosen)
-    sizes = Counter()
+    profiles = Counter()
     for mask in seeds - extendible:
         seed = [i for i in vertices if mask & (1 << i)]
-        sizes[len(seed)] += 1
         multiplicities = Counter(
             tuple((min(i, j), max(i, j)) in red for i in seed)
             for j in vertices if j not in seed
         )
         assert max(multiplicities.values()) <= 3
-    return dict(sorted(sizes.items()))
+        profiles[len(seed), len(multiplicities), max(multiplicities.values())] += 1
+    assert profiles == {(4, 10, 2): 136, (4, 13, 1): 68, (5, 12, 1): 272}
+    return dict(sorted(profiles.items()))
 
 
 if __name__ == "__main__":
@@ -153,8 +155,8 @@ if __name__ == "__main__":
     check_uniform_extension(4, 17)
     hosts = check_cycle_templates()
     templates = check_paley_templates()
-    maximal_sizes = check_maximal_paley_seeds()
+    maximal_profiles = check_maximal_paley_seeds()
     print(f"Verified {hosts} four-clone hosts, {templates} Paley templates, "
           "all 32 template-specific cycle thresholds, both sharp uniform extensions, "
           "and the entropy, density and query-tree constants.")
-    print(f"Verified every inclusion-maximal triangle-avoiding Paley seed by size: {maximal_sizes}")
+    print(f"Maximal Paley seeds by (size, distinct signatures, maximum multiplicity): {maximal_profiles}")

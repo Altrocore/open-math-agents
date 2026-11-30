@@ -62,11 +62,27 @@ Let $r=k-1$, let $0\le 2e\le r$, and fix any template. The number of exterior ve
 $$
        \binom{r}{2e}\bigl(R(s+1+2e,t)-1\bigr).
 $$
-For a nonempty ball choose a vertex $x$ in it. By maximality $S\cup\{x\}$ contains a monochromatic $K_k$ through $x$. Its other $r$ vertices form a clique $T$ to which $x$ sends the matching color. All other vertices in the ball disagree with $x$ on at most $2e$ positions of $T$. Cover the disagreements by a set $D\subseteq T$ of exactly $2e$ positions. Any vertices covered by a fixed $D$ see the remaining $r-2e$ vertices in the matching color. Among them a clique of that color of size $s+1+2e$ would complete a $K_t$, while the opposite color already avoids $K_t$. The bound follows by summing over $D$.
+For a nonempty ball choose a vertex $x$ in it. By maximality $S\cup\{x\}$ contains a monochromatic $K_k$ through $x$. Its other $r$ vertices form a clique $T$ to which $x$ sends the matching color. All other vertices in the ball disagree with $x$ on at most $2e$ positions of $T$. Cover the disagreements by a set $D\subseteq T$ of exactly $2e$ positions. Any vertices covered by a fixed $D$ see the remaining $r-2e$ vertices in the matching color. Among them a clique of that color of size $s+1+2e$ would complete a $K_t$, while the opposite color already avoids $K_t$. The bound follows by summing over $D$. Lean checks this count for every actual one-vertex-maximal seed and every template, including repeated signatures. [Maximal-seed proof](MaximalSignature.lean)
 
 At $s=\lfloor k/10\rfloor$ and $e=\lfloor k/200000\rfloor$, the right side is at most $M_k\exp(-k/2000)$ eventually. Its upper exponential rate is at most $h(0.10001,1.1)+10^{-5}(1+\ln100000)<0.3457$, by the same estimates as in the query-tree calculation. This is less than $(\ln2)/2-1/2000$. [Rational bounds](verify_extension_growth.py)
 
-Consequently at the fast indices above, **every** largest $t$-avoiding coloring, across **each** of its inclusion-maximal $k$-avoiding seeds, has at least $\exp(0.03k)$ exterior signatures pairwise agreeing and disagreeing on more than $\lfloor k/200000\rfloor$ seed vertices. Indeed $|S|\le M_k$ suffices for the earlier count of exterior vertices, and the same greedy deletion of two balls applies. The binary rank across each such cut remains at least $0.03k/\ln2$ after that many arbitrary bit changes per exterior row. The exponential error tolerance in the previous section uses the stronger hypothesis on the seed's order. On the Paley coloring of order 17, enumeration finds 204 inclusion-maximal triangle-avoiding seeds of size four and 272 of size five. Every one has at most three exterior vertices of any exact signature, as the finite bound predicts. [Enumeration](verify_extension_growth.py)
+Consequently at the fast indices above, **every** largest $t$-avoiding coloring, across **each** of its inclusion-maximal $k$-avoiding seeds, has at least $\exp(0.03k)$ exterior signatures pairwise agreeing and disagreeing on more than $\lfloor k/200000\rfloor$ seed vertices. Indeed $|S|\le M_k$ suffices for the earlier count of exterior vertices, and the same greedy deletion of two balls applies. The binary rank across each such cut remains at least $0.03k/\ln2$ after that many arbitrary bit changes per exterior row. The exponential error tolerance in the previous section uses the stronger hypothesis on the seed's order.
+
+On the Paley coloring of order 17, all 272 triangle-avoiding seeds of size five give distinct signatures to all twelve exterior vertices. There are also 204 inclusion-maximal seeds of size four. Of these, 68 distinguish all thirteen exterior vertices and 136 give ten distinct signatures, each occurring at most twice. [Enumeration](verify_extension_growth.py)
+
+### What low rank would imply for the limit
+
+For **every** sufficiently large $k$, if the binary rank across one of these cuts in a largest $t$-avoiding coloring can be reduced to at most $k/20$ by changing at most $e=\lfloor k/200000\rfloor$ entries per row, then the actual orders satisfy
+$$
+                 M_k\ge (1-\exp(-k/2000))M_t.
+$$
+Indeed rank at most $k/20$ permits at most $2^{k/20}$ distinct edited rows. Each accounts for at most $\exp(0.3457k)$ original rows for sufficiently large $k$, by the strict entropy bound above. Hence $H\le\exp((0.3457+(\ln2)/20)k)$. The classical lower bound $M_t\ge 2^{(t-O(1))/2}$ gives $H/M_t\le\exp(-k/2000)$ eventually, since $(\ln2)/2-0.3457>1/2000$. Now $M_k\ge |S|=M_t-H$.
+
+If such cuts occur for infinitely many $k$, then $f(t)-f(k)=o(1)$ along those indices. With $f(j)=\ln M_j$, $t/k\to1.1$ and $\liminf f(t)/t\ge(\ln2)/2$, this yields
+$$
+       \limsup_j\frac{f(j)}j-\liminf_j\frac{f(j)}j\ \ge\ \frac{\ln2}{20}.
+$$
+Indeed $f(k)/k-f(t)/t=(t/k-1)f(t)/t-o(1)$. Thus convergence requires rank greater than $k/20$ on every sufficiently large such cut, even after editing the indicated number of entries per row. Whether cuts of low enough rank occur infinitely often is unknown.
 
 ## How far uniform extensions reach
 

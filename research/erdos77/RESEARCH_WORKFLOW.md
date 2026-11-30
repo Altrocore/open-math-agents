@@ -33,9 +33,11 @@ The fourth checks the digit construction, including the zero-count endpoint, by 
 
 The fifth exhausts the outer block patterns in four small instances of the polynomial-order construction. The sixth checks all 2,048 ways to add four vertices with the same signature to the five-cycle, all 131,072 templates on the seventeen-vertex Paley coloring, two sharp extensions and the integer entropy comparison. [Prescribed counts within a polynomial factor](PRESCRIBED_COUNTS_POLYNOMIAL.md) · [Ramsey extension bounds](EXTENSION_GROWTH.md)
 
-With Lean 4.33.1 installed through elan, run `python3 verify_signatures.py` from this directory to check the exact and error-tolerant signature proofs and audit their axioms. The replay uses one low-priority thread, the precompiled standard library and temporary object files. [Exact-signature proof](ExactSignature.lean) · [Error-tolerant theorem](RobustSignature.lean)
+With Lean 4.33.1 installed through elan, run `python3 verify_signatures.py` from this directory to check the exact and error-tolerant signature proofs for maximum, near-maximum and inclusion-maximal seeds and audit their axioms. The replay uses one low-priority thread, the precompiled standard library and temporary object files. [Exact-signature proof](ExactSignature.lean) · [Near-maximum seeds](RobustSignature.lean) · [Inclusion-maximal seeds](MaximalSignature.lean)
 
-The public verification branch runs the finite checks when their source changes and Lean when a Lean source or its verification workflow changes. Lean runs on GitHub's Linux runner. The workflow pins the formal-conjectures commit and audits the named results for axioms. To inspect later runs:
+The public verification branch runs the finite checks when their sources change. Changes to the signature theorems use a dedicated Lean 4.33.1 job that installs only the prebuilt toolchain and calls the same replay script. The other Lean modules run in the pinned formal-conjectures project. Both jobs use GitHub's Linux runners and audit the named results for axioms. [Standalone signature workflow](../../.github/workflows/signatures.yml)
+
+Inspect later runs with the following command.
 
 ~~~sh
 gh run list --repo Altrocore/open-math-agents --branch codex/erdos77-sampling-stability
