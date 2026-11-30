@@ -46,19 +46,20 @@ jobs:
               lean --root="$2" -o "$1/$mod.olean" "$2/$mod.lean"
             done
             audit_file="$1/Audit.lean"
-            echo "import ThresholdStability CycleStar FourCliqueSavings" > "$audit_file"
+            for mod in ThresholdStability CycleStar FourCliqueSavings; do
+              echo "import $mod"
+            done > "$audit_file"
             for thm in threshold_log_ratio_le_twice_log_mean thresholdStability_rate_bounds tendsto_ramseyRoot_two_of_thresholdStability CycleStar.two_le_total CycleStar.exists_weighted_eq FourCliqueSavings.profile_certificate FourCliqueSavings.count_of_density; do
               echo "#print axioms Erdos77.$thm" >> "$audit_file"
             done
-            lean "$audit_file" > "$1/axioms.log"
-            cat "$1/axioms.log"
+            lean "$audit_file" | tee "$1/axioms.log"
           ' bash "$ramsey_obj" "$ramsey_src"
           python3 - "$ramsey_obj/axioms.log" <<'PYTHON'
           import pathlib, re, sys
           log = pathlib.Path(sys.argv[1]).read_text()
           names = ("threshold_log_ratio_le_twice_log_mean", "thresholdStability_rate_bounds", "tendsto_ramseyRoot_two_of_thresholdStability", "CycleStar.two_le_total", "CycleStar.exists_weighted_eq", "FourCliqueSavings.profile_certificate", "FourCliqueSavings.count_of_density")
           for name in names:
-              match = re.search(r"'Erdos77\." + name + r"' depends on axioms: \[([^\]]*)\]", log)
+              match = re.search(r"'Erdos77\." + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
               if "'Erdos77." + name + "' does not depend on any axioms" in log:
                   continue
               if match is None or set(x.strip() for x in match[1].split(",")) - {"propext", "Classical.choice", "Quot.sound"}:
