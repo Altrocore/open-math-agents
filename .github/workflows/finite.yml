@@ -18,3 +18,5 @@ jobs:
         run: python3 research/erdos77/verify_critical_four_cliques.py
       - name: Enumerate biased blow-ups and cycle extensions independently
         run: python3 research/erdos77/verify_sampling_experiments.py
+      - name: Check all Paley stars and small cases of the threshold inequalities
+        run: python3 research/erdos77/verify_threshold_obstructions.py

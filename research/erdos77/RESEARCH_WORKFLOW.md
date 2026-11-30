@@ -2,6 +2,8 @@
 
 The target is convergence of the diagonal Ramsey roots **and their explicit limit**. The currently testable conjecture is that the averaged excess $A_n$ in the restriction and fair-extension experiment tends to zero. The finite bounds and one obstruction are in the [mathematical write-up](SAMPLING_STABILITY.md).
 
+The follow-up argument identifies an exponential threshold-multiplicity estimate that this conjecture would require. A separate experiment suggests comparing a random vertex extension to a perturbed copy of an existing vertex. The behavior of these means on largest avoiding colorings is still open. [Threshold proofs](THRESHOLD_OBSTRUCTIONS.md)
+
 ## How to run a research round
 
 Use a lead and three GPT-6.2 Sol agents with separate starting briefs. Give the first the actual extremal graph inequality to prove, with the quantifiers and admissible inputs. Give the second the job of breaking the weakest hypothesis, using graph constructions where possible. Give the third the primary-source tables or exact graph witness, the output quantity, and a small evaluator. Pass a promising theorem to an independent agent to reconstruct the proof before compiling it. Assign each edited file to one owner.
@@ -17,9 +19,12 @@ From the directory containing this file, the finite checks require only Python's
 ~~~sh
 python3 verify_critical_four_cliques.py
 python3 verify_sampling_experiments.py
+python3 verify_threshold_obstructions.py
 ~~~
 
 The first program checks an embedded public graph, exact rational bounds, and cited degree data. The second enumerates every labeled four-vertex coloring and checks the biased occupancy formula by an independent count. It also checks the first two levels of the cycle-power construction.
+
+The third program enumerates all 131,072 extensions of the Paley coloring on 17 vertices, computes the gains and losses in noisy extensions of the five-cycle, and checks the finite deletion and restriction bounds on the seven-point Fano plane.
 
 The public verification branch runs the finite checks when their source changes and Lean when a Lean source or its verification workflow changes. Lean runs on GitHub's Linux runner. The workflow pins the formal-conjectures commit and audits the named results for axioms. To inspect later runs:
 
