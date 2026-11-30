@@ -15,8 +15,10 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: research/erdos77
-      - name: Verify the jump and interval certificates
-        run: python3 research/erdos77/verify_ramsey_jumps.py --fetch
+      - name: Verify jump, interval and multiplicity certificates
+        run: |
+          python3 research/erdos77/verify_ramsey_jumps.py --fetch
+          python3 research/erdos77/verify_multiplicity_transfer.py --fetch
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 55

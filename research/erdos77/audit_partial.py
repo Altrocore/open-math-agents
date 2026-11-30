@@ -1,9 +1,10 @@
-"""Check Lean's axiom reports for the three replayed endpoints."""
+"""Check Lean's axiom reports for the replayed endpoints."""
 import re
 import sys
 from pathlib import Path
 
 expected = {
+    "Erdos77.Multiplicity.dyadic_quadratic_transfer",
     "Erdos77.MixedRamsey.consecutive_density_bound",
     "Erdos77.ramseyRoot_iff_dyadic_tripling",
     "Erdos77.BradacBalance.liminf_of_diagonal_conjecture",
