@@ -9,6 +9,7 @@ on:
       - '!research/erdos77/CliqueIncidence.lean'
       - '!research/erdos77/ConsecutiveClasses.lean'
       - '!research/erdos77/ExtensionCertificate.lean'
+      - '!research/erdos77/CliqueDeletion.lean'
       - '.github/workflows/stability.yml'
 permissions:
   contents: read

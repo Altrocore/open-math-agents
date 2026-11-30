@@ -20,6 +20,8 @@ The counting argument reduces the candidate $\sqrt2$ to an explicit search targe
 
 Two further tests focus on what a proposed proof would have to achieve. A small maximal seed containing both clique colors would give a concrete upper bound at actual orders. A probabilistic proof can instead produce two near-largest inputs with at least $e^{-k^2}$ probability of avoiding $K_{k+o(k)}$ after fair gluing. If the upper root exceeds $\sqrt2$, every pair fails the latter test on certain records. Typical short samples can carry almost all vertex-identity information without imposing the needed extension constraints. [Small maximal seeds](BALANCED_SEEDS.md) · [Two different input colorings](RECORD_GLUING_UNEQUAL.md) · [Identical and multipartite inputs](RECORD_GLUE.md) · [Typical signatures](TYPICAL_SIGNATURES.md)
 
+A construction can now target only the red cliques of a fair graph. At an order within a subexponential factor of the true largest order, producing a repair using $o(n^2/k)$ edge deletions with probability $\exp[-o(n^2/k)]$ would suffice for the candidate answer $\sqrt2$. A fixed partition into $k-1$ parts gives an order $n^2/k$ repair. The missing improvement is a vanishing factor at those still-unknown orders. [One-color edit test and its quantitative inverse](AVOIDANCE_ENTROPY.md#a-one-color-edit-test-for-the-diagonal-root)
+
 ## Replaying this round
 
 From the directory containing this file, the finite checks require only Python's standard library.
@@ -33,6 +35,7 @@ python3 verify_prescribed_layers.py
 python3 verify_extension_growth.py
 python3 verify_twin_growth.py
 python3 verify_record_gluing.py
+python3 verify_ramsey_thresholds.py
 ~~~
 
 The first program checks an embedded public graph, exact rational bounds, and cited degree data. The second enumerates every labeled four-vertex coloring and checks the biased occupancy formula by an independent count. It also checks the first two levels of the cycle-power construction.

@@ -10,6 +10,7 @@ on:
       - 'research/erdos77/CliqueIncidence.lean'
       - 'research/erdos77/ConsecutiveClasses.lean'
       - 'research/erdos77/ExtensionCertificate.lean'
+      - 'research/erdos77/CliqueDeletion.lean'
       - '.github/workflows/finite.yml'
 permissions:
   contents: read
@@ -36,6 +37,8 @@ jobs:
         run: python3 research/erdos77/verify_twin_growth.py
       - name: Check unequal-clique gluing and the prescribed balanced seed
         run: python3 research/erdos77/verify_record_gluing.py
+      - name: Check clique deletion costs, star counts and entropy identities
+        run: python3 research/erdos77/verify_ramsey_thresholds.py
       - name: Replay one-vertex obstructions on the pinned 1660-vertex graph
         run: |
           curl --fail --location --retry 3 --output "$RUNNER_TEMP/ma1660.graph" \

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 SOURCE = Path(__file__).resolve().parent
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
 MODULES = ("ExactSignature", "RobustSignature", "MaximalSignature", "TwinGrowth", "CliqueIncidence",
-           "ConsecutiveClasses", "ExtensionCertificate")
+           "ConsecutiveClasses", "ExtensionCertificate", "CliqueDeletion")
 THEOREMS = (
     "ExactSignature.exactSignatureFin_lt",
     "ExactSignature.templateSignature_lt",
@@ -30,6 +30,8 @@ THEOREMS = (
     "ExtensionCertificate.exists_untouched",
     "ExtensionCertificate.Clause.forces_extension",
     "ExtensionCertificate.certificate_sound",
+    "CliqueDeletion.edits_per_clique",
+    "CliqueDeletion.weighted_clique_deletion_bound",
 )
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
