@@ -64,3 +64,31 @@ $$
 \liminf R(k,k)^{1/k}\ \ge\ 4.39^{1/4}>1.447.
 $$
 To see this, take any convergent subsequence of the roots with limit below $1.45$. For large indices $n_k\le1.45^{k-1}$, so the third row and the proposed upper bound imply $4.39^{k-1}\le n_k^{4+o(1)}$. Limits at or above $1.45$ already satisfy the conclusion. A quartic tree construction for one true extremizer at each large index would therefore improve the classical exponential lower base. The two finite examples do not supply that construction.
+
+## Fixed query orders
+
+Suppose the old coloring avoids $K_{r+1}$ in both colors. For any fixed $2<\lambda<4$, put $L=\lfloor\lambda r\rfloor$. A tree that queries vertices in a fixed order until it has a witness needs at least $(1-o(1))2^L$ leaves. The same bound holds if the sets of the first $L$ queried vertices belong to a family of $2^{o(r)}$ fixed $L$-sets, allowing unused queries to pad early terminal paths. We require $n\ge L$, which holds for true extremizers for large $r$ since a uniformly colored $K_L$ has expected monochromatic $K_{r+1}$ count $2\binom{L}{r+1}2^{-\binom{r+1}{2}}=o(1)$.
+
+Fix one such set $Q$ and draw a uniform random star. In the blue-edge graph induced by $Q$, a red witness is an independent set of size $r$ contained among the red answers. The independence number of the blue-edge graph is at most $r$, so we can assume it equals $r$. Write $\epsilon=r/L-1/4$, which tends to $1/\lambda-1/4\in(0,1/4)$. The expected independence number after taking the red answers is at most $r-\epsilon^2 L/3$ by Alon's Theorem 1.7. Changing one star bit changes that independence number by at most one. Bounded differences gives probability at most $\exp(-2\epsilon^4 L/9)$ of a red witness. Exchanging colors gives the same bound for a blue witness. [Alon, *Hitting all maximum independent sets*](https://arxiv.org/pdf/2103.05998)
+
+A union bound over the $2^{o(r)}$ sets shows that with probability $1-o(1)$ none contains a witness. These histories reach actual depth-$L$ nodes. Each such node has probability $2^{-L}$, and any two have disjoint leaf sets. In particular, fixed-order trees satisfy $\liminf_{r\to\infty}r^{-1}\log_2 T\ge 4$, where $T$ denotes the number of leaves.
+
+There is an elementary proof for $\lambda=5/2$. Each color on $Q$ has at most $(L/r)^r$ cliques of size $r$. Starting with unit vertex weights, sum the products of weights over the $r$-cliques. For each nonadjacent pair of positive weight, move the combined weight to the vertex with the larger coefficient. The sum cannot decrease because no product contains both. The final support is a clique of size at most $r$, so the sum is at most $(L/r)^r$ by arithmetic–geometric mean. Conditional on $s$ red answers in $Q$, a union bound over red $r$-cliques then gives witness probability at most $(L/r)^r\binom{s}{r}/\binom{L}{r}$. At $s=L/2+O(1)$ the exponent divided by $r$ tends to
+$$
+\log_2(5/2)+(5/4)H_2(4/5)-(5/2)H_2(2/5)
+=\tfrac14\log_2(729/1280)<0.
+$$
+The exponent stays negative for $|s-L/2|\le\delta r$ for a sufficiently small fixed $\delta>0$, and the binomial tail outside this interval is exponentially small.
+
+## Two successive mismatch thresholds
+
+For unrestricted query trees with $n\le 1.45^r$, applying the mismatch argument at two depths raises the eventual leaf lower bound to $4.46^r$. Multiply each table entry by $r$ and round down.
+
+| Row check depth $\alpha$ | Stop depth | Target mismatch count $\sigma$ |
+|---:|---:|---:|
+| $1.18$ | $1.47$ | $0.14$ |
+| $1.47$ | $1.67$ | $0.23$ |
+
+For each row, $\alpha[1-H_2(\sigma/\alpha)]>\log_2(1.45)$. Thus with probability $1-o(1)$ all vertices still unqueried at the row check depth have at least $\lfloor\sigma r\rfloor$ disagreements with the history. As in the one-stage argument, until $d$ reaches that target, at least one answer to each query increases $d$. In the first interval the number of fair designated answers has mean $(0.145+o(1))r$, so $d$ reaches $\lfloor0.14r\rfloor$ with probability $1-o(1)$. In the second interval there are $(0.10+o(1))r$ designated answers in expectation, and only $(0.09+o(1))r$ further increments are needed. Binomial concentration therefore gives $d\ge\lfloor0.23r\rfloor$ at depth $\lfloor1.67r\rfloor$ with probability $1-o(1)$. The balanced answer count and padding argument from the one-stage bound still apply.
+
+The calculation in (2) now gives a limiting lower bound of $1.67+0.56H_2(0.165/0.56)> \log_2(4.46)$ for the base-two logarithm of the number of leaves divided by $r$. Both row checks and the last comparison are strict integer-power inequalities after clearing denominators. Since $4.46>1.45^{4.02}$, the bound exceeds $n^{4.02}$ in this range. Thus if $T_k\le n_k^{4+o(1)}$ on an infinite subsequence, then $\liminf R(k,k)^{1/k}\ge 1.45$ on that subsequence. A quartic construction for true extremizers remains open here.
