@@ -128,4 +128,34 @@ theorem uniform_subsequence_bound {r : ℕ → ℝ} {c b u : ℝ} {m : ℕ}
 
 #print axioms uniform_subsequence_bound
 end Nested
+
+namespace Refined
+
+noncomputable abbrev exponent : ℝ := 623608101421 / 500000000000
+noncomputable abbrev upperBase : ℝ := 3480640063 / 1000000000
+
+theorem exp_exponent_lt : Real.exp exponent < upperBase := by
+  have h := Real.exp_bound' (x := exponent / 2)
+    (by norm_num [exponent]) (by norm_num [exponent]) (n := 16) (by norm_num)
+  have hdouble : Real.exp exponent = Real.exp (exponent / 2) ^ 2 := by
+    rw [pow_two, ← Real.exp_add]
+    congr 1
+    ring
+  rw [hdouble]
+  norm_num [exponent, Finset.sum_range_succ, Nat.factorial] at h
+  norm_num [exponent, upperBase]
+  nlinarith [Real.exp_pos (623608101421 / 1000000000000 : ℝ)]
+
+theorem consequences_of_bank_bound {C : ℝ} (hC : 1 ≤ C)
+    (hbank : ∀ᶠ k : ℕ in atTop,
+      diagonalRamsey k ≤ ⌈C * Real.exp (exponent * k)⌉₊) :
+    limsup (fun k : ℕ => (diagonalRamsey k : ℝ) ^ (1 / (k : ℝ))) atTop ≤
+      Real.exp exponent ∧
+    ∀ᶠ k : ℕ in atTop, (diagonalRamsey k : ℝ) < upperBase ^ k :=
+  consequences_of_bound (by norm_num [exponent]) exp_exponent_lt hC hbank
+
+#print axioms exp_exponent_lt
+#print axioms consequences_of_bank_bound
+
+end Refined
 end Erdos77.DiagonalCertificate

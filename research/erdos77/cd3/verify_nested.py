@@ -145,15 +145,23 @@ if __name__ == '__main__':
     parser.add_argument('checker', choices=['A', 'B'])
     parser.add_argument('repository', type=Path)
     parser.add_argument('zbs', type=Path)
+    parser.add_argument('--original', action='store_true',
+                        help='replay the earlier nested diagonal root')
     parser.add_argument('--write-delta', type=Path, help='save or compare the native checker input')
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit('run without -O so certificate assertions are checked')
     root = json.loads((HERE/'certificate.json').read_text())
     nested = json.loads((HERE/'nested.json').read_text())
-    root.update(nested['diagonal'])
     verify_sampling_profiles(nested)
     extra = nested['profiles']
+    diagonal = nested['diagonal']
+    if not args.original:
+        refined = json.loads((HERE/'refined.json').read_text())
+        diagonal = refined['diagonal']
+        assert Q(diagonal['exponent']) < Q(nested['diagonal']['exponent'])
+        extra = [*extra, *refined['profiles_append']]
+    root.update(diagonal)
     root['auxiliary_profiles'].extend(extra)
     root['additional_controls'].extend(nested['controls'])
     with tempfile.TemporaryDirectory() as directory:

@@ -21,7 +21,7 @@ In each row, any sufficiently large coloring on $n\ge e^{ah}$ vertices avoiding 
 
 If the low subsequence also satisfies $k_{i+1}\le300k_i$ eventually, those intervals cover all sufficiently large integers. The 300-fold row then gives the global bound $\limsup_k r_k\le e^{1.247215}<3.48063588$. With $k_{i+1}\le5k_i$ eventually the fivefold row gives $\limsup_k r_k<3.46876978$. Whether such a subsequence exists is open.
 
-The same appended profiles give $R(h)\le\lceil C e^{Zh}\rceil$ for a constant $C\ge1$, where $Z=1.247217191407$ and $e^Z<3.480643504$. The previous numerical base was $3.480786527$. This comparison uses the denser color at the diagonal. All rows have $a<Z$. The existence of a subsequence with $r_{k_i}\to\sqrt2$, the convergence of $r_k$, and its exact limit remain open. [Earlier numerical bound and input provenance](README.md)
+The refined certificate gives $R(h)\le\lceil C e^{Zh}\rceil$ for a constant $C\ge1$, where $Z=1.247216202842$ and $e^Z<3.480640063$. The original nested certificate gave $Z=1.247217191407$ and $e^Z<3.480643504$. This comparison uses the denser color at the diagonal. All rows have $a<Z$. The existence of a subsequence with $r_{k_i}\to\sqrt2$, the convergence of $r_k$, and its exact limit remain open. [Earlier numerical bound and input provenance](README.md)
 
 ## Controlling the number of cliques
 
@@ -44,7 +44,7 @@ A profile with threshold $p\le q$ and exponent $L(r)$ covers colorings of densit
 
 A rational endpoint $r_0$ of a profile can also cover ratios outside its domain. A clique of either enlarged forbidden size contains a clique of the corresponding original size. Choose enlarged sizes in ratio $r_0$ as the smallest common integer multiple of its numerator and denominator that dominates the requested pair coordinatewise. The larger scale costs at most $O(1)$ in the logarithmic bound, uniformly in $h,j$ for this fixed endpoint. The resulting normalized exponent is $L(r_0)\max\{1-x,1/r_0\}$. All profiles and endpoints in the certificate are finite in number, so a single constant absorbs these integer roundings, the bank's constants and its ceilings. The same reasoning works for either choice of the target color.
 
-The extension contains 22 extra controls, 507 extra direct profiles and a replacement diagonal route with 266 cells. Near density one half, the additional controls give smaller steps in the tradeoff between the required density and the size of the common neighborhood. A direct profile can serve both as a child in the global diagonal route and as a bound on a neighborhood during the extraction.
+The original nested extension contains 22 extra controls, 507 extra direct profiles and a replacement diagonal route with 266 cells. The refinement adds 28 direct profiles at active switches and uses a 301-cell diagonal route. It uses the same terminal control and source and keeps the original density schedules. [Append-only refinement](refined.json) Near density one half, the additional controls give smaller steps in the tradeoff between the required density and the size of the common neighborhood. A direct profile can serve both as a child in the global diagonal route and as a bound on a neighborhood during the extraction.
 
 The density thresholds may rise temporarily when one profile ends. The exact check integrates lower enclosures on $-\log q$ and subtracts an upper enclosure on $\lambda^2\log b$. On each cell this is a quadratic. Checking its endpoints and any interior minimum proves strict positivity throughout the required interval. The logarithm enclosures use the rational odd-power series in $(v-1)/(v+1)$ and a geometric tail bound. The direction of every rounding is explicit. [Exact schedule and native replay](verify_nested.py) · [Certificate extension](nested.json)
 
@@ -52,11 +52,13 @@ The density thresholds may rise temporarily when one profile ends. The exact che
 
 The extension reuses the pinned stock CD3 bank and the earlier local certificate. The original checker validates every new control and direct profile and the new complementary diagonal root. The Python replay then checks the density schedule and the integral inequalities as exact rational comparisons. The combinatorial transfer above is an ordinary mathematical proof. The CD3 analytic theorem has not been formalized end to end in Lean and its author describes it as awaiting external peer review. [Pinned inputs and environment setup](README.md#replaying-the-checks)
 
-Both stock checkers accepted the same native delta, SHA-256 `e4827e5a6cceb0b6dc321abecb826dc04196a45b194920aca82bd754eb0751ad`. The local rational replay took 352.7 seconds and the Arb replay took 56.7 seconds. Each used one worker and under 225 MiB peak resident memory. The seven density schedules span 470 intervals and require 2,886 rational height comparisons in addition to the quadratic checks.
+Both stock checkers accepted the same native delta for the original nested extension, SHA-256 `e4827e5a6cceb0b6dc321abecb826dc04196a45b194920aca82bd754eb0751ad`. The local rational replay took 352.7 seconds and the Arb replay took 56.7 seconds. Each used one worker and under 225 MiB peak resident memory. The seven density schedules span 470 intervals and require 2,886 rational height comparisons in addition to the quadratic checks.
 
 ~~~sh
 python3 -I verify_nested.py A quant zbs.json
 .replay/bin/python -I verify_nested.py B quant zbs.json
 ~~~
 
-Lean checks the decimal exponential comparison, the deduction of the limsup from the finite Ramsey bound, and the deduction of uniform subsequence bounds from a general cross-scale implication. The finite bank bound and the combinatorial extraction remain mathematical inputs to those deductions. [Lean endpoint](Endpoint.lean)
+The default replay uses the refined root. Pass `--original` to replay the original nested root and profiles. The refined route and its 28 appended profiles passed the exact rational route checks.
+
+The Lean endpoint states the decimal exponential comparisons for both certificates and checks the deduction of the limsup from the finite Ramsey bound, and the deduction of uniform subsequence bounds from a general cross-scale implication. The finite bank bound and the combinatorial extraction remain mathematical inputs to those deductions. [Lean endpoint](Endpoint.lean)
