@@ -44,4 +44,5 @@ jobs:
           python -I quant/research/tier2/ramsey-zbs/search/parse_zbs.py zbs/Solutions/P06/P0r12/T.lean "$RUNNER_TEMP/zbs.json"
           for checker in A B; do
             python -I research/erdos77/cd3/verify.py "$checker" quant "$RUNNER_TEMP/zbs.json" research/erdos77/cd3/certificate.json --write-delta "$RUNNER_TEMP/delta.json"
+            python -I research/erdos77/cd3/verify_nested.py "$checker" quant "$RUNNER_TEMP/zbs.json" --write-delta "$RUNNER_TEMP/nested-delta.json"
           done

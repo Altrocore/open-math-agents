@@ -8,6 +8,8 @@ $$
 
 Consequently $\limsup_{k\to\infty}R(k,k)^{1/k}\le e^Z<3.480786527$. The original CD3 exponent was $1.247786466924$, with exponential base approximately $3.482625512440$. A prior refinement in this project gave an upper base of $3.482292833$. This calculation lowers that last upper bound by 0.001506306. Existence and identification of the limit in Erdős #77 remain open. [Original theorem and analytic proof](https://github.com/arhancanli/quantavane-diagonal-ramsey/blob/1ea3344a24d995520927784329e0706eb1514bf9/papers/diagonal-ramsey-2026/SELF_CONTAINED.md) · [Certificate](certificate.json)
 
+A subsequent extension gives an upper base of $3.480643504$ and a bound on all clique sizes from $k$ to $300k$ along subsequences whose roots approach $\sqrt2$. [Extension, exact statements and replay](NESTED.md)
+
 ## Where the improvement comes from
 
 A source pair $(A,B)$ gives a global bound $R(k,b)\le\lceil C e^{Ak+Bb}\rceil$. It is used as a stopping condition in a diagonal argument. To improve a source at fixed intercept $A$, one must decrease $B$ while retaining an upper bound at every ratio $b/k$. The most useful source here keeps $A=1.08749630155$ and lowers $B$ to $0.31644857$. The corresponding stock pair has $A=1.087496301539$ and $B=0.317154045506$. The gain comes from new profiles near the reflected ratio $k/b=0.42$, where the old supporting line was nearly tight. A pair of density thresholds summing to at most one ensures that one of the two profiles applies. Each interval is checked at every point where either profile changes slope, including reciprocal knots. The source certificate also covers both infinite tails.

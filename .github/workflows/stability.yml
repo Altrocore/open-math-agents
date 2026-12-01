@@ -4,6 +4,7 @@ on:
     branches: [codex/erdos77-sampling-stability]
     paths:
       - 'research/erdos77/*.lean'
+      - 'research/erdos77/cd3/Endpoint.lean'
       - '!research/erdos77/*Signature.lean'
       - '!research/erdos77/TwinGrowth.lean'
       - '!research/erdos77/CliqueIncidence.lean'
@@ -59,11 +60,15 @@ jobs:
               echo "#print axioms Erdos77.$thm" >> "$audit_file"
             done
             lean "$audit_file" | tee "$1/axioms.log"
+            lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
           ' bash "$ramsey_obj" "$ramsey_src"
           python3 - "$ramsey_obj/axioms.log" <<'PYTHON'
           import pathlib, re, sys
           log = pathlib.Path(sys.argv[1]).read_text()
           names = ("threshold_log_ratio_le_twice_log_mean", "thresholdStability_rate_bounds", "tendsto_ramseyRoot_two_of_thresholdStability", "CycleStar.two_le_total", "CycleStar.exists_weighted_eq", "FourCliqueSavings.profile_certificate", "FourCliqueSavings.count_of_density", "ThresholdDeletion.add_card_sub_le_edgesWithin_card", "ThresholdDeletion.card_sub_le_edgesWithin_card_of_free", "ThresholdBranching.card_cleanSubsets_le", "ThresholdBranching.card_cleanSubsets_le_of_threshold")
+          names += ("DiagonalCertificate.Nested.exp_exponent_lt",
+                    "DiagonalCertificate.Nested.consequences_of_bank_bound",
+                    "DiagonalCertificate.Nested.uniform_subsequence_bound")
           for name in names:
               match = re.search(r"'Erdos77\." + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
               if "'Erdos77." + name + "' does not depend on any axioms" in log:
