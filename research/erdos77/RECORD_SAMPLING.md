@@ -49,3 +49,14 @@ $$
  \le 2\exp\bigl[t^2(\log A+\tfrac12\log p_+)+O(t)\bigr].
 $$
 Summing over $t\ge t_0(k)$ gives $o(1)$. In the tighter row one may take $A=1.413$. Conversely, for any sequence $t\to\infty$ and fixed $A>p_-^{-1/2}$ with $\lfloor A^t\rfloor\le\kappa k$, the lower comparison contains a red $K_t$ in that prefix with probability $1-o(1)$. In the tighter row $A=1.415$ suffices.
+
+
+## A comparison with the actual preceding Ramsey numbers
+
+Write $M_j=R(j,j)-1$. Under the same CD3 bank hypothesis, whenever $M_k\ge e^{1.2472k}$ for arbitrarily large $k$, along those indices with $t=\lfloor k/200\rfloor$ we have
+$$
+ M_{k-t}\ge (1-o(1))M_k(0.49)^{2t}.
+$$
+Thus the cost in the logarithm of the order is at most $2t\log(100/49)+o(1)<1.427t$ eventually across this linear change of clique thresholds.
+
+To see this, take any such host on $n=M_k$ vertices. Use profile 481 and the degree estimate above with the whole vertex set as the cell. All but $o(n)$ vertices have both color degrees at least $0.4997n$, since $3\delta=0.000297003$ and the threshold $Ce^{1.247176644896k}$ is $o(n)$. Diagonal entries can be excluded by taking the degree slack strictly smaller than $0.0003-3\delta$. Use these vertices as the target of the [two successive clique extractions](RECORD_NEIGHBORHOODS.md#finding-cliques-with-a-large-common-neighborhood), first in red, then blue, from the full source set. In both applications take $p=0.4997$ and $d=0.49$. The constant $c=\log(p/d)/\log(1/d)$ exceeds $0.027$. On the other hand $\log R(t,k)\le (k/200)\log(201e)<0.03152k<0.027\log n$. Both size hypotheses of the extraction lemma hold eventually. The resulting common neighborhood avoids both colors of $K_{k-t}$ and has at least $(1-o(1))n d^{2t}$ vertices. Whether the premise on $M_k$ holds infinitely often is open.
