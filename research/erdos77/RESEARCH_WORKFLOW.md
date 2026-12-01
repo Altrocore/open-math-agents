@@ -4,6 +4,12 @@ The target is convergence of the diagonal Ramsey roots **and their explicit limi
 
 The follow-up argument identifies an exponential threshold-multiplicity estimate that this conjecture would require. A separate experiment suggests comparing a random vertex extension to a perturbed copy of an existing vertex. The behavior of these means on largest avoiding colorings is still open. [Threshold proofs](THRESHOLD_OBSTRUCTIONS.md)
 
+## Convergence at a fixed coloring rule
+
+For a fixed graphon, the probability that a sampled clique is monochromatic has an exponential rate per edge. The proof covers arbitrary measurable color probabilities and identifies the fair graphon as the unique minimizer. A different statement holds when the graphon comes from a sequence of genuine largest Ramsey colorings. If $k$ is the forbidden size and $t$ is the sample size, the normalized probability tends to one precisely when $t/k$ tends to infinity. This locates the missing uniformity at the actual extremizers. [Limit and sharp finite approximation](GRAPHON_CLIQUE_LIMIT.md) · [Stability inequality and equality examples](GRAPHON_CLIQUE_STABILITY.md) · [Gap on every extremal sequence](RECORD_NEIGHBORHOODS.md#why-the-fixed-graphon-limit-fails-to-transfer-even-on-true-extremizers)
+
+A finite reduction preserves both the upper and lower Ramsey growth rates to arbitrary accuracy. It suffices to consider colorings in which each additional vertex of a monochromatic clique reduces the allowed size of its common neighborhood by a fixed factor in the bound. The subset maximization and the finite counting argument have Lean proofs. The asymptotic deductions are written in the linked notes. A separate sampling theorem describes small induced colorings near the conditional CD3 upper bound. [Uniform reduction](RECORD_NEIGHBORHOODS.md#a-uniform-reduction-for-both-exponential-growth-rates) · [Subset maximization](ReservoirExtraction.lean) · [Finite double count](AnchorCount.lean) · [Random-sample coupling](RECORD_SAMPLING.md)
+
 ## How to run a research round
 
 Use a lead and three GPT-6.2 Sol agents with separate starting briefs. Give the first the actual extremal graph inequality to prove, with the quantifiers and admissible inputs. Give the second the job of breaking the weakest hypothesis, using graph constructions where possible. Give the third the primary-source tables or exact graph witness, the output quantity, and a small evaluator. Pass a promising theorem to an independent agent to reconstruct the proof before compiling it. Assign each edited file to one owner.

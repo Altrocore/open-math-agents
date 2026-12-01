@@ -61,6 +61,9 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
+            for mod in AnchorCount ReservoirExtraction; do
+              lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
+            done
           ' bash "$ramsey_obj" "$ramsey_src"
           python3 - "$ramsey_obj/axioms.log" <<'PYTHON'
           import pathlib, re, sys
@@ -69,6 +72,10 @@ jobs:
           names += ("DiagonalCertificate.Nested.exp_exponent_lt",
                     "DiagonalCertificate.Nested.consequences_of_bank_bound",
                     "DiagonalCertificate.Nested.uniform_subsequence_bound")
+          names += ("AnchorCount.deletion_bound", "AnchorCount.anchor_count",
+                    "AnchorCount.exists_large_codegree", "ReservoirExtraction.exists_reservoir",
+                    "ReservoirExtraction.IsReservoir.card_le_at_difference",
+                    "ReservoirExtraction.exists_clique_reservoir")
           for name in names:
               match = re.search(r"'Erdos77\." + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
               if "'Erdos77." + name + "' does not depend on any axioms" in log:

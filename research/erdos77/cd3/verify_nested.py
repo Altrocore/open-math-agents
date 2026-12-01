@@ -95,6 +95,26 @@ def verify_schedule(scenario):
           f"{count} rational height tests", flush=True)
 
 
+def verify_sampling_profiles(nested):
+    """Check the two random-sample sandwiches against their exact source profiles."""
+    host_rate = Q('1.2472')
+    assert host_rate < Q(nested['diagonal']['exponent'])
+    rows = [
+        (196, '0.506249001', '1.243067056982', '0.005', '0.48'),
+        (481, '0.500099001', '1.247176644896', '0.00003', '0.4997'),
+    ]
+    for index, density, at_one, fraction, lower in rows:
+        profile = nested['profiles'][index]['profile']
+        p, z, kappa, p_lower = map(Q, (density, at_one, fraction, lower))
+        assert Q(profile['p']) == p
+        assert Q(profile['xs'][-1]) == 1 and Q(profile['ys'][-1]) == z
+        assert p_lower < Q(1, 2) - 3 * (p - Q(1, 2))
+        assert kappa * log_interval(1 / p_lower)[1] < host_rate - z
+    assert Q('1.413') ** 2 * Q('0.5003') < 1
+    assert Q('1.415') ** 2 * Q('0.4997') > 1
+    print("verified two sampling profiles, cell-size margins and clique thresholds", flush=True)
+
+
 def verify_scalar_projection(bank, root, zbs):
     """Check the scalar lower envelope used by the oscillating comparison table."""
     z = Q(root['exponent'])
@@ -132,6 +152,7 @@ if __name__ == '__main__':
     root = json.loads((HERE/'certificate.json').read_text())
     nested = json.loads((HERE/'nested.json').read_text())
     root.update(nested['diagonal'])
+    verify_sampling_profiles(nested)
     extra = nested['profiles']
     root['auxiliary_profiles'].extend(extra)
     root['additional_controls'].extend(nested['controls'])
