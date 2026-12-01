@@ -8,6 +8,7 @@ on:
       - 'research/erdos77/certificates/ma1660_*.json'
       - 'research/erdos77/certificates/uniform_clique_catalogue.json'
       - 'research/erdos77/certificates/mckay_r55_42some.g6'
+      - 'research/erdos77/certificates/consecutive_restriction_witnesses.json'
       - 'research/erdos77/certificates/extremal_counts/*.g6'
       - 'research/erdos77/*Signature.lean'
       - 'research/erdos77/TwinGrowth.lean'
@@ -47,6 +48,8 @@ jobs:
           python3 -B research/erdos77/verify_extremal_catalogue_counts.py
           python3 -B research/erdos77/verify_edge_noise.py
           python3 -I research/erdos77/verify_dependent_cliques.py
+      - name: Determine the largest (4,4) restriction in every pinned order-42 host
+        run: python3 -B research/erdos77/verify_consecutive_restrictions.py --limit 328
       - name: Check Ramsey joins, products and order-sensitive grid colorings
         run: |
           python3 -B research/erdos77/verify_ramsey_table_joins.py

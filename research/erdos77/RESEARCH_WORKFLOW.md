@@ -14,6 +14,12 @@ The target is convergence of the diagonal Ramsey roots **and their explicit limi
 
 The follow-up argument identifies an exponential threshold-multiplicity estimate that this conjecture would require. A separate experiment suggests comparing a random vertex extension to a perturbed copy of an existing vertex. The behavior of these means on largest avoiding colorings is still open. [Threshold proofs](THRESHOLD_OBSTRUCTIONS.md)
 
+## Testing consecutive thresholds
+
+A uniformly sampled valid coloring at Spencer’s lower-bound order almost always retains half its vertices when the forbidden clique size decreases by one. Almost every smaller seed at the corresponding benchmark can nevertheless be extended intact in one coloring through every later benchmark. [Infinite extension proof](TYPICAL_NESTED_EXTENSION.md) The proof gives the log probability of this exceptional event. On McKay’s 328 known 42-vertex inputs, independent exhaustive checking found 64 maxima of order 14 and 264 of order 15. One agent owned the catalogue calculation, one independently checked the overlap estimates, and one formalized the finite conditional probability inequality. A single low-priority Lean process used the cached local installation. [Theorem, proof and catalogue](CONSECUTIVE_RESTRICTIONS.md)
+
+Google Research’s controlled comparison of 180 agent configurations found that the benefit of delegation depended on whether tasks could be performed independently. This is why the three workers here had different mathematical outputs to check. The calculation provides a concrete test of the workflow. Its amplification to the actual Ramsey maxima remains open. [Agent scaling study](https://www.research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)
+
 ## Comparing an extremizer with earlier thresholds
 
 A sufficiently fast rise in the actual Ramsey numbers forces a positive fraction of the intervening indices to have exponentially small probabilities of completing a uniformly labeled avoider to extremal order. A pivot-tree estimate bounds the automorphisms of every avoider and relates those probabilities to the number of nonisomorphic extremizers. At threshold four only $12/6793$ of labeled 15-vertex avoiders extend to order 17, and each such host has two completions among $2^{31}$ possibilities. [Cross-scale counting proof](EXTREMAL_COUNT_TRANSFER.md) · [Symmetry bound](EXTREMIZER_SYMMETRY.md) · [Complete catalogue calculation](EXTREMAL_CATALOGUE_COUNTS.md)
