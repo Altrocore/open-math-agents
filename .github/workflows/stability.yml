@@ -61,7 +61,7 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
-            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights; do
+            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
           ' bash "$ramsey_obj" "$ramsey_src"
@@ -77,6 +77,10 @@ jobs:
                     "ReservoirExtraction.IsReservoir.card_le_at_difference",
                     "ReservoirExtraction.exists_clique_reservoir")
           names += ("PatternAlignment.sum_pow_count_le_aligned",)
+          names += ("PairedThinning.double_count", "PairedThinning.exists_large_retained",
+                    "PairedThinning.mass_near_mean", "CommonCliqueMarginals.common_weights",
+                    "CommonCliqueMarginals.clique_families_common_marginal",
+                    "CommonCliqueMarginals.clique_families_common_marginal_unequal")
           for name in names:
               match = re.search(r"'Erdos77\." + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
               if "'Erdos77." + name + "' does not depend on any axioms" in log:

@@ -23,6 +23,10 @@ jobs:
           persist-credentials: false
       - name: Check matched-clique transfer inequalities and scale bounds
         run: python3 -I research/erdos77/verify_matched_transfer.py
+      - name: Check the weighted clique transfer against the pinned off-diagonal source
+        run: python3 -B research/erdos77/verify_weighted_spines.py
+      - name: Check mixed decrements on Paley colorings and a comparison table
+        run: python3 -I research/erdos77/verify_mixed_decrements.py
       - name: Check the finite four-clique bound and witness
         run: python3 research/erdos77/verify_critical_four_cliques.py
       - name: Enumerate biased blow-ups and cycle extensions independently

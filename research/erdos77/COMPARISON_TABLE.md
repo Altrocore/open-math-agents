@@ -132,3 +132,29 @@ To reproduce (2), use the pinned ZBS tables, stock CD3 bank, and local appended 
 Every finite deduction that alternates those upper bounds with the upper Pascal recurrence and coordinatewise monotonicity remains valid for $T$, including stopping a recurrence on an arbitrary lattice boundary. Consequently even the pair of diagonal endpoints $\sqrt2,e^Z$ is compatible with these scalar estimates and (1). The earlier comparison based on a power of a binomial table addressed mixed-clique and dependent-random-choice tests at bounded aspect ratios. The construction here addresses the full affine sources, the stored unconditional profile estimates, and quantitative agreement with genuine Ramsey entries far from the diagonal. A proof for Erdős #77 still needs a condition that rules out these numerical oscillations for realizable colorings.
 
 The comparison also respects the new fixed-factor subsequence bounds. If $T(n_i,n_i)^{1/n_i}\to\sqrt2$, property 2 gives the same limit at $\lfloor t n_i\rfloor$ for each fixed $t\ge1$. The convergence is uniform for $t$ in each compact interval $[1,m]$. Indeed, subdivide the interval by a finite geometric mesh of ratio at most $1+\epsilon$. Monotonicity bounds an intervening logarithm by its value at the upper mesh point, and changing the normalization from the lower to the upper point costs a factor at most $1+\epsilon+o(1)$. Let $\epsilon$ decrease to zero. Consequently the particular table stays near the lower endpoint on those windows even though it reaches the upper endpoint along other subsequences. [Cross-scale bounds for actual Ramsey colorings](cd3/NESTED.md)
+
+## A prescribed range of index factors growing without bound
+
+Let $\Lambda(n)\ge1$ be any given finite nondecreasing function on the positive integers, with $\Lambda(n)\to\infty$. One can choose the table above so its diagonal exponents $a_n=\log T(n,n)/n$ obey
+$$
+                 \sup_{n\le m\le n\Lambda(n)}|a_m-a_n|\longrightarrow0
+$$
+and still have lower and upper limits $\log L$ and $\log U$. The choice of table depends on $\Lambda$.
+
+In the construction of $f$, replace $\log\log(C+x)$ by a phase $\phi(x)$. Choose integer knots $X_j$ starting at a sufficiently large index $j=J$, with $X_{j+1}>\max(e X_j,X_j\Lambda(X_j))$. Start the phase at zero, keep it constant below $X_J$, and increase it by $1/j$ on $[X_j,X_{j+1}]$. Interpolate in the normalized logarithmic coordinate $u=\log(x/X_j)/\log(X_{j+1}/X_j)$ using $3u^2-2u^3$. The phase and derivative match at both ends, and $x|\phi'(x)|\le 3/(2j)$. Choosing $J$ large keeps the term $v'$ times the bracket in the proof of the Pascal inequality as small as required. The phase tends to infinity, with vanishing increments on the integers, so both endpoint values are still attained in the limit.
+
+For $X_j\le n<X_{j+1}$, monotonicity gives $n\Lambda(n)\le X_{j+1}\Lambda(X_{j+1})<X_{j+2}$. The phase changes by at most $1/j+1/(j+1)$ throughout this entire window. The polynomial term in $f(x)/x$ is uniformly $o(1)$ for $x\ge n$, as is the effect of rounding on the diagonal. These observations prove the displayed bound. Thus even a growing range of local comparisons, with errors tending to zero, can coexist with oscillation for tables satisfying the estimates in the comparison theorem.
+
+## An oscillation excluded by extremal colorings
+
+For $U>2$, the particular table constructed from $P$ and the width-$w$ function $J$ fails a necessary inequality for true Ramsey numbers. This holds for both the original phase and the phase adapted to $\Lambda$. Choose integers $t$ tending to infinity at which $v(t)\to1$, and put $j=\lfloor\sqrt{t}\rfloor$. Both phases satisfy $xv'(x)\to0$. Hence $v(x)\to1$ and $f'(x)\to\log U$ uniformly on $[t-j,t]$ along these integers.
+
+In the predecessor rectangle $[0,t-j]\times[0,t]$, every point of the support of $J$ has mean coordinate at most $t-j+w/2$. By monotonicity of $f$ and $P$ this gives
+$$
+ T(t-j,t)\le \max\{P(t,t),\lceil c\exp f(t-j+w/2)\rceil\}.
+$$
+Here $P(t,t)=O_m((1+t)(\sqrt2)^t)$, whereas $T(t,t)=\lceil c\exp f(t)\rceil$ and $f(t)/t\to\log U$. The first term is exponentially negligible. Integrating the derivative on the remaining interval, and absorbing the fixed width and rounding, gives
+$$
+ \limsup\left(\frac{T(t-j,t)-1}{T(t,t)-1}\right)^{1/j}\le\frac1U.
+$$
+For actual Ramsey numbers, taking $k=t+1$ in the one-color clique comparison gives a lower limit at least $1/2$ for the same ratio. Thus the table fails this comparison whenever $U>2$, even if its diagonal exponent changes arbitrarily slowly on the prescribed windows. In particular the table with $L=\sqrt2$ and $U=e^{1.247217191407}$ cannot realize all the orders of genuine colorings. This argument leaves open which other oscillations are compatible with the Ramsey orders. [Proof for genuine extremal colorings, inequalities (5) and (6)](WEIGHTED_SPINE_TRANSFER.md#a-direct-comparison-with-unequal-clique-thresholds)
