@@ -140,3 +140,17 @@ The pieces join continuously, obey $\ell z\le g(z)\le2\ell z$, and extend to zer
 Taking the pointwise maximum with the classical biased-random lower profile preserves the comparisons and leaves the diagonal unchanged, as above. The new profile also lies below the classical directional upper exponent $H(x,y)$. This is a barrier for the mixed-clique and dependent-random-choice recurrences, including their finite rate grids. The exact integer table in the preceding section is a separate construction with the smaller dyadic peak.
 
 Lean checks the polynomial comparison for $s>y$, the sharp normalized dyadic exponent $8/5$, its unique maximizing argument $5/4$, and the identity of the extension on the diagonal. The construction and the application to the recurrences are proved above. The integer replay independently compares an upper enclosure of the dyadic example with every one of the 90,000 positive entries of the computed Ramsey grid. [Lean certificates](CheckpointGap.lean) · [Grid comparison](checkpoint_gaps.hpp)
+
+## Including stronger off-diagonal lower bounds
+
+The same obstruction survives Bradač's fixed-ratio lower bound. Let $p_0=1-1/\sqrt2$ and take the supremum $J(x,y)$ of
+$$
+\min\{x\log(1/p),y\log(1/(1-p))\}
+$$
+over $0<p\le p_0$ and $1-p_0\le p<1$. Each component passes the comparisons by the preceding argument for the biased profiles with the factor $1/2$ removed. Indeed, writing $\alpha=\log(1/p)$ and $\beta=\log(1/(1-p))$, the mixed-clique costs cover the coordinate slopes $\alpha,\beta$. For a density cutoff $d>p$ the blue descent covers $\beta$. For $d\le p$ the pivot cost covers $\alpha$ and the active dependent-random-choice product is at most $I\alpha\le I\log(1/d)$. Each component lies below $H(x,y)$. If $p\ge x/(x+y)$ use the first branch of the minimum, and otherwise use the second. Restricting the biases ensures $J(x,x)=\ell x$.
+
+For $x\le y$, put $C=y/x$ and $C_0=\log(1/p_0)/\ell$. Throughout $1\le C\le C_0$ one has **$J(x,y)=\ell y$**. The bias $p_0$ attains it. Smaller biases give at most $\ell y$ and the opposite biases give at most $\ell x$. For $C>C_0$ the maximum occurs at the unique $p_C<p_0$ where $\log(1/p_C)=C\log(1/(1-p_C))$. This follows by intersecting the decreasing and increasing branches of the minimum. Hence $J=x\log(1/p_C)$. In this range it is twice the optimized biased first-moment exponent. In the smaller range that first-moment exponent is at most $\ell y$, since its optimizing bias is at most $1/2$.
+
+Bradač's Theorem 1.4 gives the fixed-ratio lower exponent $\ell(2x-x^2/y)$. For $C\le C_0$ this is at most $\ell y$ because $(y-x)^2\ge0$. For $C>C_0$, the bias $p_0$ alone gives $x\log(1/p_0)>2\ell x$. As $C\to\infty$, setting $v=\log(1/p_C)$ gives $C=v/[-\log(1-e^{-v})]$ and hence $v/\log C\to1$. Thus $J$ also has the leading scale $x\log C$ of Theorem 1.3 at large aspect ratios. These comparisons concern exponential rates. [Bradač, Theorems 1.3 and 1.4](https://arxiv.org/html/2605.28793v3#S1)
+
+Taking the pointwise maximum of $J$ with the dyadic profile preserves all the indicated upper comparisons and keeps the peak $2^{4/5}$. In the cone $1\le C\le C_0$, any uniform directional lower rate strictly above $\ell y$ would already imply $\liminf_k\log r_k>\ell$ for the actual diagonal by monotonicity. Thus lower estimates on individual rays in that cone cannot discard this numerical example while remaining consistent with the classical diagonal lower endpoint.
