@@ -46,9 +46,21 @@ The right side exceeds $2$ because $(2h+\sigma)H_2(h/(2h+\sigma))$ equals $2h$ a
 |---:|---:|---:|---:|---:|
 | $3.81^r$ | 1.978 | 1.988 | 0.0047 | $4.01^r$ |
 | $3.49^r$ | 1.932 | 1.964 | 0.015 | $4.03^r$ |
+| $1.45^r$ | 1.30 | 1.67 | 0.183 | $4.39^r$ |
+| $1.42^r$ | 1.28 | 1.67 | 0.189 | $4.40^r$ |
 
 All strict inequalities for these rows reduce to comparisons of integer powers. The first row applies to true extremizers by the published diagonal upper bound, since $r=k-1$. The second row also applies using the stronger upper bound from the project's certified profile calculation, conditional on its analytic inputs. [Exact parameter checks](verify_star_query_bounds.py) · [Stronger upper-bound inputs](cd3/README.md)
 
 At the first two nontrivial exact orders, the pentagon has a six-leaf optimal tree for $r=2$. The Paley graph on 17 vertices has a **22-leaf** optimal tree for $r=3$, exceeding the basic Pascal bound of 20. The finite replay minimizes the sum of the child costs over every fresh query. Square multipliers preserve the Paley coloring, while a nonsquare multiplier fixing the first query exchanges its two branches. Child binomial lower bounds let the exact minimization visit just 24 nonterminal states after symmetry reduction. [Paley replay](verify_star_tree_paley.py)
 
 The tree certifies that a single fixed host cannot accept another vertex. A comparison between maximum orders at different forbidden clique sizes is still missing. Gyárfás identifies the corresponding vertex partition obstruction in maximum Ramsey colorings. The separate resolution results of Lauria, Pudlák, Rödl and Thapen concern certifying that the *old graph itself* has no large clique or independent set, with a different formula. [Gyárfás on split-critical graphs](https://doi.org/10.1006/jcta.1997.2833) · [Related proof-complexity result](https://arxiv.org/abs/1303.3166)
+
+## What short trees would imply about Ramsey numbers
+
+Let $n_k=R(k,k)-1$ and let $T_k$ be the smallest possible number of leaves, allowing the choice of any maximum-order avoiding host. Along any subsequence with $R(k,k)^{1/k}\to\sqrt2$, every sufficiently large index satisfies $T_k>n_k^{4.27}$. Indeed $n_k^{1/(k-1)}\to\sqrt2$ too. The last row gives $T_k\ge4.40^{k-1}$, and $\log(4.40)/\log(\sqrt2)>4.27$.
+
+Conversely, suppose on some infinite subsequence there exist trees with $T_k\le n_k^{4+o(1)}$. Then on that subsequence
+$$
+\liminf R(k,k)^{1/k}\ \ge\ 4.39^{1/4}>1.447.
+$$
+To see this, take any convergent subsequence of the roots with limit below $1.45$. For large indices $n_k\le1.45^{k-1}$, so the third row and the proposed upper bound imply $4.39^{k-1}\le n_k^{4+o(1)}$. Limits at or above $1.45$ already satisfy the conclusion. A quartic tree construction for one true extremizer at each large index would therefore improve the classical exponential lower base. The two finite examples do not supply that construction.

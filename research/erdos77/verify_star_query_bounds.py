@@ -21,4 +21,9 @@ def check_exponents(host_hundredths, alpha, beta, sigma, leaf_hundredths):
 if __name__ == "__main__":
     check_exponents(381, 19_780, 19_880, 47, 401)
     check_exponents(349, 19_320, 19_640, 150, 403)
-    print("Star query trees: host bases 3.81 and 3.49 force leaf bases 4.01 and 4.03.")
+    check_exponents(145, 13_000, 16_700, 1830, 439)
+    check_exponents(142, 12_800, 16_700, 1890, 440)
+    assert 439 * 1000**4 > 100 * 1447**4
+    assert 440**200 > 100**200 * 2**427
+    print("Star query trees: host bases 3.81, 3.49, 1.45, 1.42 "
+          "force leaf bases 4.01, 4.03, 4.39, 4.40.")
