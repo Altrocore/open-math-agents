@@ -76,3 +76,15 @@ $$
 in expected bits per $k$. Here $x-\sqrt{x[-\ln(0.98)]/2}$ increases for $x\ge a$ and information in nats is at most $\ln2$ times expected transcript length. This is conditional on the indicated side orders. It does not establish that there exist diagonal colorings of that size.
 
 The missing step for Erdős #77 is control of the exponential order for unrestricted colorings, including those whose cut colors require substantial information. The numerical ceilings in this note apply only to the specified cut class. The finite incidence identity and its conditional counting inequality in (3) are formalized in Lean. The extraction, Ramsey deletion argument and asymptotic consequences are mathematical proofs in this note. [Lean declarations](RichCut.lean) · [Finite replay](verify_predictable_cuts.py) · [Three nearly monochromatic pairs](THREE_DENSE_BLOCKS.md)
+
+## Why direct substitution in an extremal block has limited growth
+
+There is a finite comparison on the lower side of (1). In a coloring of order $R(s,k)-1$ avoiding red $K_s$ and blue $K_k$, every vertex $v$ belongs to both a red $(s-1)$-clique and a blue $(k-1)$-clique. Otherwise append a twin of $v$ with its edge to $v$ in the missing clique's color. A new forbidden clique must contain both twins, and removing one would exhibit the missing clique through $v$.
+
+Replace every base vertex by a nonempty fiber, and keep its edge colors between fibers. If the result avoids monochromatic $K_k$, every fiber is all red. A blue edge in the fiber over $v$ would extend along the blue $(k-1)$-clique through $v$. The red $(s-1)$-clique through $v$ then bounds the fiber's order by $k-s+1$. For $s=\lceil k/2\rceil$, this rules out any exponential enlargement by substitutions that retain all base vertices. It allows nonuniform fiber sizes.
+
+For even $k=2m\ge4$ one obtains the finite lower bound
+$$
+ R(k,k)-1\ \ge\ 2\bigl(R(m,k)-1\bigr)+k-1 .
+$$
+Choose any blue $(k-1)$-clique in an extremal $(m,k)$-coloring. Give its vertices red fibers of size three and every other vertex a red fiber of size two. A red clique uses base vertices forming a red clique and meets at most one enlarged fiber. Its size is at most $2(m-1)+1=k-1$. Blue cliques use at most one vertex in every fiber and are bounded by the blue cap of the base. This inequality concerns the unrestricted diagonal order.
