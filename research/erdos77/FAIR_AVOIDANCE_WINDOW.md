@@ -42,6 +42,41 @@ We show $H=o(1)$. For $2\le j\le t/2$, the summand is at most $\mu(t^2/m)^j2^{\b
 
 The ordered sum of joint probabilities over distinct dependent red clique events is $\mu H$. The first Janson inequality bounds the probability of no red clique by $\exp(-\mu+\mu H/2)$. The event of no red clique is decreasing in the red edges, while the event of no blue clique is increasing in them. Harris's inequality bounds their intersection by the product of the marginal probabilities. By symmetry $-\log A_t(m)\ge\mu(2-H)$. Combining the bounds proves the count. For one specified color the same argument gives $-\log\Pr(\text{no red }K_t)=(1+o(1))\mu$, with the probability lower bound obtained by positive correlation of the decreasing individual miss events. [Janson's inequality](https://doi.org/10.1002/rsa.3240010209) · [Harris's correlation inequality](https://doi.org/10.1017/S0305004100034241)
 
+## How many extensions does an individual avoiding coloring have?
+
+At the displayed $x$-window, draw an old labeled coloring $G$ uniformly from all $t$-avoiders on $m$ vertices. For an integer $d\ge1$ let $S_d(G)$ be the fraction of assignments of all the new edge colors that successfully extend it to an avoider on $m+d$ vertices. If $d=o(m/t^5)$, define
+$$
+\lambda_d=2p\left(\binom{m+d}{t}-\binom mt\right).
+$$
+Then $\mathbb E[(S_d(G)e^{\lambda_d}-1)^2]\to0$. For one new vertex this says that almost every old avoider has $(1+o(1))2^m\exp[-2p\binom m{t-1}]$ admissible stars, in the sense of relative convergence in probability. The exponential cost per forbidden vertex satisfies $\lambda_1/t\to 2e^{x+1}/\sqrt{2\pi}$. This concerns genuine avoiding hosts sampled uniformly at the indicated order. Spencer's construction already supplies larger hosts.
+
+To prove it, work temporarily on $N=m+2d$ vertices with fair independent edge colors and define $B,D,H,\rho,y$ at order $N$ as above. Write $E_Q$ for the event that a particular support $Q$ is monochromatic. If $\mathcal C$ is any family of other supports whose bad events are being avoided, the local lemma gives
+$$
+2p[1-(1-y)^{-2(D+1)}H]\le
+\Pr(E_Q\mid\text{no event in }\mathcal C)\le y.
+$$
+For the lower bound first condition only on the far supports in $\mathcal C$, those sharing no edge with $Q$. Their joint avoidance is independent of $E_Q$. Subtract from $2p$ the sum over the near supports $T$ of $\Pr(E_Q\cap E_T\mid\text{no far event})$. Dividing the resulting joint probability by the conditional probability of no near event can only increase it. For each subtracted term, the local-lemma conditioning bound multiplies the unconditioned joint probability by at most $(1-y)^{-2(D+1)}$: at most $2(D+1)$ supports touch an edge variable used by the joint event. Conditional on $E_Q$, the shared edge forces $T$ to have the color of $Q$; the remaining edges give exactly the summands of $H$. This proves the lower bound. The usual local-lemma induction gives the stated upper bound. [Arbitrary-event conditioning bound](NESTED_RAMSEY_WITNESSES.md#conditioning-on-the-nested-prefixes)
+
+At $N=m+2d$ we have $N/m=1+o(t^{-5})$ and $\binom Nt p=\Theta(m)$. For the large-overlap sum a sharper bound on its $i$th term is $u_i=(tN2^{-t})^i2^{i(i+1)/2}$. For $1\le i\le t/2$, $u_i/u_1=[tN2^{-t+(i+2)/2}]^{i-1}$. The sum is thus $O(tN2^{-t})=O(t^3/m)$. Together with the small-overlap estimate this gives $H+\rho=O(t^4/m)$. Hence every remaining support has conditional failure probability $2p[1+O(t^4/m)]$, uniformly over $\mathcal C$.
+
+For the first moment, impose avoidance on the old graph first and then on all additional $t$-sets in the first new batch together with the old graph. For the second moment use two disjoint batches of $d$ new vertices, each required to extend the same old graph. Given $G$, their extension trials are independent, and edges between the two batches play no role. For $r=1,2$ this tests exactly $r[\binom{m+d}{t}-\binom mt]$ additional supports. Multiplying the conditional survival probabilities and taking logarithms yields
+$$
+\log\mathbb E[S_d(G)^r]=-r\lambda_d+O(\lambda_d t^4/m).
+$$
+Here $\lambda_d=O(dt)$ by the binomial increment and $dt/m=o(1)$. The logarithmic error tends to zero by hypothesis. The two moment estimates give the asserted mean-square convergence. The same conditioning bound also gives an effective finite calculation of the first moment.
+
+## Extending the host by resampling the edges of a violating clique
+
+Work at the same fixed-$x$ window with one new vertex. A fair star has $m$ independent bits. Each old monochromatic clique $C$ of order $r=t-1$ gives one bad event: every bit indexed by $C$ takes its color. The probability of that event is $2^{-r}$. When a bad event occurs, resample just those $r$ bits and repeat until the coloring is valid. The Moser–Tardos theorem gives a bound on the number of these updates when the dependencies among the constraints are small. Applying it here requires a bound on the old host, which is drawn uniformly from the avoiding graphs. [Moser and Tardos, Theorem 1.2](https://arxiv.org/abs/0903.0544)
+
+Let $Y_v=2^{-r}\#\{C:v\in C\}$ and $\lambda=\lambda_1$. With probability $1-O(t^6/m)$, every old vertex satisfies $Y_v\le1/(4r)$. Here are the estimates. In an unconditioned fair host $\mathbb E Y_v=r\lambda/m$. Conditioning on old avoidance increases the probability of any pair of specified $r$-sets both being monochromatic by at most $(1-y)^{-2(D+1)}$, taking the parameters on $m$ vertices. Enlarge each support to a $t$-set to bound the number of neighboring constraints. The analogous bound for an individual set has exponent $D+1$.
+
+For two uniform $r$-sets through $v$, write $J$ for their intersection size. Their fair joint monochromatic probability divided by the product of the marginals is at most $2^{\binom J2}$. We have $\mathbb E 2^{\binom J2}=1+o(1)$. At $J=1+i\le 1+r/2$, the contribution for $i\ge1$ is at most $[r^2/(m-1)]^i2^{i(i+1)/2}$ by sampling without replacement. Its sum is $o(1)$ by a geometric bound. At $J=r-i$ the contribution relative to the identical-set term is at most $[rm2^{-3r/4+1/2}]^i$ for $0\le i\le r/2$. The identical-set term itself is $2^{\binom r2}/\binom{m-1}{r-1}=2m/(r\lambda 2^r)=o(1)$. Thus under old avoidance $\mathbb E\sum_v Y_v^2\le(1+o(1))r^2\lambda^2/m$. Markov's inequality with cutoff $1/(4r)$ proves the claim.
+
+On a host passing the cutoff, give every star constraint local-lemma weight $2\cdot2^{-r}$. The sum of the weights of the constraints meeting any fixed $C$ is at most $2\sum_{v\in C}Y_v\le1/2$. The product condition therefore holds. The algorithm terminates almost surely, with expected updates at most $2\sum_C2^{-r}/(1-2^{1-r})$. Averaged over the qualifying hosts this is at most $(2+o(1))\lambda=O(t)$ by the individual-set conditioning bound. This counts updates given a way to find a currently violated constraint. Generating the old avoiding host, examining its cliques and finding violations have their own costs. The new coloring need not have the uniform larger-host distribution.
+
+If the list of its monochromatic $r$-cliques is supplied with the host, violations can be maintained explicitly. Build for each vertex a list of its incident constraints, keep the number of disagreeing bits in each constraint, and keep an indexed array of constraints whose count is zero. An update to $r$ bits visits at most $2^r/4$ incidences on a qualifying host, by the cutoff on $Y_v$. Each visit updates a count and its membership in the array in constant time. Reading the lists and building the index costs $O(m+r\#\{C\})$ operations with expected value $O(t^2 2^t)=O(m^2)$ over qualifying hosts. The expected work of the subsequent updates is $O(t2^t)$. Hence with the list supplied the whole extension costs $O(m^2)$ expected word operations, counting initialization. Constructing that list from the adjacency matrix is outside this estimate.
+
 ## Exact finite checks
 
 The inequalities $\mu(2-H)/m\le-\log A_t(m)/m\le By/[m(1-y)]$ have rational endpoints. These are outward-rounded enclosures at two orders near $x=0$. Computing them uses integer binomial coefficients and rational arithmetic.
@@ -51,4 +86,9 @@ The inequalities $\mu(2-H)/m\le-\log A_t(m)/m\le By/[m(1-y)]$ have rational endp
 | 64 | 111475055301 | 1.964741545 | 1.966009138 |
 | 128 | 919452032291764814586 | 2.047660408 | 2.047660409 |
 
-The computation includes the local-lemma weight check and all nonidentical overlap sizes. Its inputs are the displayed integers and are independent of any floating-point approximation to the center. The one-color version also bounds the number of vertex types required by a random model to find avoiders with at least exponentially small probability. [Exact replay](verify_fair_avoidance_window.py) · [Application to type counts](TYPE_ENTROPY.md)
+At the displayed order for $t=128$, two more conclusions follow with rational error bounds.
+
+- For all but a fraction $0.0000077162$ of the old avoiding colorings, the probability of a successful independent star is within $1\%$ of $e^{-\lambda}$, where $\lambda=2p\binom m{127}\simeq262.100532312$ and $e^{-\lambda}\simeq1.48315\cdot10^{-114}$. To check this, use the two-moment proof with $N=m+2$. Write $h_-=2p[1-H/(1-2(D+1)y)]$. Bernoulli's inequality makes this a lower bound for the conditional hazard. Put $u=2\binom m{127}(2p-h_-)$ and $v=\binom m{127}(y/(1-y)-2p)$. The mean-square error is at most $e^u-2e^{-v}+1\le u/(1-u)+2v$, since $0\le u<1$ and $v\ge0$. Multiply by $10^4$ for the stated tail bound.
+- A fraction at most $0.0000003110$ of those old hosts can fail the resampling cutoff. Averaging over the qualifying hosts and the algorithm's random bits, the expected number of updates is at most $524.201228$. The check evaluates the finite rooted-overlap sum, uses $(1-y)^{-k}\le(1-ky)^{-1}$ where $ky<1$, and divides the unconditional expected weight bound by the certified qualifying fraction.
+
+The computation includes the local-lemma weight check and all required overlap sizes. Its inputs are the displayed integers and are independent of any floating-point approximation to the center. The one-color version also bounds the number of vertex types required by a random model to find avoiders with at least exponentially small probability. [Exact replay](verify_fair_avoidance_window.py) · [Application to type counts](TYPE_ENTROPY.md)
