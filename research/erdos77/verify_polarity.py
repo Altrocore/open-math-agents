@@ -126,6 +126,25 @@ def check_channel_characters():
     return cases
 
 
+def check_mixed_quotient(dim, rank):
+    """Condition on the red/blue evaluations on the first rank basis elements."""
+    mask = 2**rank - 1
+    z = 1
+    records = []
+    for a, b in labels(dim, 1):
+        if a <= mask or (b & mask) != z:
+            continue
+        quotient = (a >> rank, (b ^ z) >> rank, 1 ^ pairing(a, z))
+        records.append(((a, b), quotient))
+    counts = Counter(quotient for _, quotient in records)
+    expected = {(a, b, pairing(a, b))
+                for a in range(1, 2**(dim - rank)) for b in range(2**(dim - rank))}
+    assert set(counts) == expected and set(counts.values()) == {2**(rank - 1)}
+    for ((a, _), (qa, _, diagonal)), ((_, b), (_, qb, _)) in product(records, repeat=2):
+        assert bool(pairing(a, b)) == (pairing(qa, qb) == diagonal)
+    return len(counts)
+
+
 if __name__ == "__main__":
     for dim, size, diagonal in [(3, 3, 1), (3, 2, 0), (3, 3, 0)]:
         count = check_residual(dim, size, diagonal)
@@ -133,3 +152,6 @@ if __name__ == "__main__":
     for dim in (3, 4):
         print(f"dimension {dim}, completions with a unique blue edge: {check_anchors(dim)}")
     print(f"noisy input rows with exact character sums: {check_channel_characters()}")
+    for dim, rank in [(4, 1), (4, 2), (5, 3)]:
+        count = check_mixed_quotient(dim, rank)
+        print(f"dimension {dim} after rank {rank} prefix: {count} equiprobable projected labels")
