@@ -7,6 +7,7 @@ on:
       - 'research/erdos77/certificates/ma1660_*.json'
       - 'research/erdos77/certificates/uniform_clique_catalogue.json'
       - 'research/erdos77/certificates/mckay_r55_42some.g6'
+      - 'research/erdos77/certificates/extremal_counts/*.g6'
       - 'research/erdos77/*Signature.lean'
       - 'research/erdos77/TwinGrowth.lean'
       - 'research/erdos77/CliqueIncidence.lean'
@@ -29,6 +30,14 @@ jobs:
         run: python3 -B research/erdos77/verify_weighted_spines.py
       - name: Check mixed decrements on Paley colorings and a comparison table
         run: python3 -I research/erdos77/verify_mixed_decrements.py
+      - name: Check cross-scale extension probabilities and labeled extremal counts
+        run: |
+          python3 -B research/erdos77/verify_extremal_count_transfer.py
+          python3 -B research/erdos77/verify_extremal_catalogue_counts.py
+      - name: Check Ramsey joins, products and order-sensitive grid colorings
+        run: |
+          python3 -B research/erdos77/verify_ramsey_table_joins.py
+          python3 -B research/erdos77/verify_order_sensitive_grid.py
       - name: Replay fractional clique factors, growth witnesses and catalogue certificates
         run: |
           python3 -I research/erdos77/verify_clique_factors.py
