@@ -15,6 +15,8 @@ Write $r_k=R(k,k)^{1/k}$ and $\ell=\log(2)/2$. Take pairs $m\le n$ with $m\to\in
 
 In particular, a rise to roots tending to at least 2 and a return to $\sqrt2$ requires $\liminf n/m>2.4$. The argument uses the actual diagonal and off-diagonal Ramsey numbers. Whether low sequences of this kind exist is open.
 
+There is an obstruction to pushing the bound for $\Lambda=2$ all the way to $\sqrt2$. A numerical profile passes the mixed-clique and dependent-random-choice rate comparisons, has root $\sqrt2$ at every power of two, and reaches $2^{4/5}\approx1.7411$ in each intervening interval. Thus these comparisons allow persistent oscillation even with low dyadic values prescribed. [Construction and proof](PLATEAU_COMPARISON.md#a-sharper-dyadic-obstruction-for-the-mixed-upper-recurrences)
+
 ## Using both endpoints
 
 Put $M_h=R(h,h)-1$. The difference between $\log M_h$ and $\log R(h,h)$ tends to zero. Use the [asymmetric Ramsey grid](CHECKPOINT_ENVELOPE.md) with $D=160$, $N=300$, $u=\lceil m/D\rceil$. Its entry $F_{ii}$ bounds $\limsup m^{-1}\log R(iu,iu)$. Also $M_{k+1}/M_k<24$ for all sufficiently large $k$ by the [consecutive-ratio estimate](WEIGHTED_SPINE_TRANSFER.md).
@@ -32,7 +34,7 @@ More generally, suppose a preceding low value gives $\limsup\max_{m\le h\le dm}\
 $$
 \limsup\max_{m\le h\le n}\log r_h\le\max\{a,\Lambda\ell/d\}.
 $$
-Thus the [fivefold bound](CHECKPOINT_ENVELOPE.md) $a=1.24344918$ still gives an upper base of 3.467554 when $\Lambda\le17.9$. Under the cited CD3 bank theorem, the [thousandfold bound](cd3/NESTED.md) $a=1.24721613$ remains valid for $\Lambda\le3598$. Each follows by substituting the indicated rational number in $\Lambda\ell<da$.
+Thus the [fivefold bound](CHECKPOINT_ENVELOPE.md) $a=1.24344918$ still gives an upper base of 3.467554 when $\Lambda\le17.9$. Under the cited CD3 bank theorem, the [thousandfold bound](cd3/NESTED.md) $a=1.24721613$ remains valid for $\Lambda\le3598$. Each follows by substituting the indicated rational number in $\Lambda\ell<da$. Lean proves the interval extension, including its asymptotic form with arbitrary positive slack, and the two numerical comparisons. [Formal statements](CheckpointGap.lean)
 
 There is also a consequence without a spacing assumption. For the thousandfold result, take $b'=1.41421358$, strictly between $\sqrt2$ and the certified extraction base $1.4142136$. Write $A=\limsup_h\log r_h$ and suppose $A>1.24721613$. Along a sequence of peaks with $\log r_h\to A$, the same extraction theorem applied to a coloring on $M_h$ vertices excludes $r_j\le b'$ for every integer $h/1000\le j\le h$ once $h$ is sufficiently large. For $j\ge h$, monotonicity also excludes $r_j\le b'$ whenever $j<h\log r_h/\log b'$. Take $T=\lceil h\log r_h/\log b'\rceil-1$. At most $h/1000+1$ integers up to $T$ can be near-low. Consequently their lower natural density satisfies
 $$

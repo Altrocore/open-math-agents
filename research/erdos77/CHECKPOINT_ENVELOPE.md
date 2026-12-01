@@ -19,6 +19,8 @@ R(t,t)\le
 +2\sum_{j=2}^q \binom{2t-q-j-1}{t-j}R(q,j).
 $$
 
+Lean verifies this exact binomial formula for the canonical diagonal Ramsey numbers used in Erdős #77. The proof establishes the Pascal inequality for the off-diagonal Ramsey table by partitioning the neighbors of a vertex by color. It also gives a finite bound for unequal starting thresholds. [Finite stopped-Pascal theorem](StoppedPascal.lean)
+
 Take $D=160$, $u=\lceil m/D\rceil$ and $q=su$ for a grid index $D\le s\le300$. Use the mixed-clique and dependent-random-choice recurrences of [DOUBLING](DOUBLING.md) with grid spacing $u$, 96 density bins and 300 grid indices in each coordinate. Write $F_{s,j}$ for the resulting enclosure of $\limsup_m m^{-1}\log R(su,ju)$. The formulas in that proof use $u/m\to1/D$ and the density bin count. They apply to these grid parameters. The checker retains the smaller of $F_{s,j}$ and $F_{j,s}$ since the two orders are equal.
 
 Put $a=s/D$. If a boundary threshold has $j_0/m\to x$ with $(j-1)/D<x\le j/D$, then monotonicity and the binomial bound supply the boundary exponent at most

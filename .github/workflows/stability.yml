@@ -61,6 +61,8 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
+            lean -j1 "$2/StoppedPascal.lean" | tee -a "$1/axioms.log"
+            lean -j1 "$2/CheckpointGap.lean" | tee -a "$1/axioms.log"
             for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel GraphonOverlap EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity ConditionalCliqueWindow OrbitSignature RigidDepth StarShattering TopCubeCompatibility StarQuery; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
@@ -78,6 +80,12 @@ jobs:
                     "DiagonalCertificate.Refined.consequences_of_bank_bound",
                     "DiagonalCertificate.Tightened.exp_exponent_lt",
                     "DiagonalCertificate.Tightened.consequences_of_bank_bound")
+          names += ("StoppedPascal.rectangle", "StoppedPascal.diagonal", "StoppedPascal.classical_diagonal",
+                    "CheckpointGap.extend_cap", "CheckpointGap.eventually_extend_cap",
+                    "CheckpointGap.eventually_max_cap", "CheckpointGap.checkpoint_constants")
+          names += tuple("CheckpointGap.Plateau." + theorem for theorem in
+                         ("drc_comparison", "dyadic_rate_le", "dyadic_rate_eq_iff",
+                          "extension_on_diagonal"))
           names += ("AnchorCount.deletion_bound", "AnchorCount.anchor_count",
                     "AnchorCount.exists_large_codegree", "ReservoirExtraction.exists_reservoir",
                     "ReservoirExtraction.IsReservoir.card_le_at_difference",

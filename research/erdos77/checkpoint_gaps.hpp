@@ -1,9 +1,34 @@
 #pragma once
 
+// Rates in this profile are rational multiples of log(2)/2. The finer
+// denominator represents both the averaging grid and every dyadic
+// endpoint that occurs in the 300 by 300 replay.
+void check_dyadic_profile(const Table& f, const std::vector<Interval>& logs) {
+    constexpr Int subdivision = 1024;
+    constexpr Int unit = 2 * D * subdivision;
+    for (int i = 1; i <= N; ++i) for (int j = 1; j <= N; ++j) {
+        const Int midpoint = (i+j) * subdivision;
+        Int dyadic = unit;
+        while (dyadic > midpoint) {
+            if (dyadic % 2) throw std::logic_error("inexact dyadic endpoint");
+            dyadic /= 2;
+        }
+        while (2 * dyadic <= midpoint) dyadic *= 2;
+        const Int diagonal = std::min(2 * dyadic, dyadic + 4 * (midpoint-dyadic));
+        const Int profile = std::min(4 * subdivision * std::min(i,j), diagonal);
+        const Int upper = ceil_ratio(Wide(logs[2].hi) * profile * scale,
+                                     2 * log_scale * unit);
+        if (upper > f[i][j])
+            throw std::logic_error("recurrence grid excluded the dyadic profile");
+    }
+    std::cout << "Dyadic profile fits all " << N * N << " positive grid cells\n";
+}
+
 // For x=h/m in [left,right], M_h is bounded by the right grid cell,
 // by the future low endpoint and by 24^((right-cell_start)m) times
 // the order at the left grid endpoint. All three caps use logs per m.
 void check_checkpoint_gaps(const Table& f, Int seed, const std::vector<Interval>& logs) {
+    check_dyadic_profile(f, logs);
     constexpr int parts = 64;
     constexpr int steps = D * parts;
     struct Claim {
