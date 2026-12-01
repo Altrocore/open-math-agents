@@ -12,6 +12,8 @@ A subsequent extension gives an upper base of $3.480643504$ and a bound on all c
 
 The combined certificate lowers the diagonal exponent to $1.247216134592$, giving $\limsup_k R(k,k)^{1/k}<3.480639825$ under the same bank theorem. It reuses 241 previously unused profiles with the certified controls and sources. Their combination gives a 447-cell diagonal route. The previous exponent was $1.247216202842$. The gain in the exponent is $0.000000068250$. Both the finite certificate and its reproducible conversion to the native checker format are public. [Certificate](improved_diagonal.json) · [Replay](improved_diagonal.py)
 
+The remote rational and Arb checkers agreed on the native delta with SHA-256 `0e831f9f19073d7a1bca63ffbf8451008737707c3b864e90fcf33dd5fbd43260`. Both checked 447 root cells and 58,072 auxiliary cells. [Checker logs](https://github.com/Altrocore/open-math-agents/actions/runs/46743227468)
+
 ## Where the improvement comes from
 
 A source pair $(A,B)$ gives a global bound $R(k,b)\le\lceil C e^{Ak+Bb}\rceil$. It is used as a stopping condition in a diagonal argument. To improve a source at fixed intercept $A$, one must decrease $B$ while retaining an upper bound at every ratio $b/k$. The most useful source here keeps $A=1.08749630155$ and lowers $B$ to $0.31644857$. The corresponding stock pair has $A=1.087496301539$ and $B=0.317154045506$. The gain comes from new profiles near the reflected ratio $k/b=0.42$, where the old supporting line was nearly tight. A pair of density thresholds summing to at most one ensures that one of the two profiles applies. Each interval is checked at every point where either profile changes slope, including reciprocal knots. The source certificate also covers both infinite tails.

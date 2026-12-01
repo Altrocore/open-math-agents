@@ -92,7 +92,7 @@ $$
  \mathop{\rm ess\,sup}\tau_t=R(t,t),\qquad
  \Pr\left[\lim_{t\to\infty}\tau_t^{1/t}=\sqrt2\right]=1.
 $$
-The first identity follows because every coloring on $R(t,t)-1$ vertices has positive probability and at least one such coloring avoids the clique. Every ordering contains one by length $R(t,t)$. Erdős #77 asks for the growth rate of these essential suprema. The almost-sure rate allows exceptional prefixes at each finite $t$.
+The first identity follows because every coloring on $R(t,t)-1$ vertices has positive probability and at least one such coloring avoids the clique. Every ordering contains one by length $R(t,t)$. Erdős #77 asks for the growth rate of these essential suprema. The almost-sure rate allows exceptional prefixes at each finite $t$. In fact a deterministic ordering can attain $\tau_t=R(t,t)$ along subsequences approaching both the lower and upper Ramsey rates. If the upper Ramsey rate exceeds $\sqrt2$, the set of orderings attaining that upper rate has probability zero under every vertex-exchangeable coloring law. [Nested extremizers realizing both rates](RICH_EXTREMIZER_COPIES.md#one-nested-chain-realizing-both-limiting-rates)
 
 When $\Lambda<1$, the individual color clique numbers also have almost-sure limits after division by $\log n$. In color $U$ the limit is $2/\log(1/D_\infty(U))$. The same partition supplies $\eta>0$ inside each part, so $D_\infty(U)\ge\eta$. Apply the occurrence argument to a tuple approaching that color's own $D_s(U)$, and the avoidance argument to its own first moment.
 

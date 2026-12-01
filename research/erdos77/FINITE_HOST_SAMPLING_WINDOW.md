@@ -1,9 +1,9 @@
 # A narrow interval for random prefixes of finite Ramsey witnesses
 
-Write $R(h)=R(h,h)$. Assume the analytic CD3 bank theorem and its checked profiles. Let $G$ be any red-blue coloring of $n\ge\exp(1.24721613h)$ vertices with no monochromatic $K_h$. For any $T(h)\to\infty$, with probability tending to one a **single uniform ordering** has both properties below for all three rows below, simultaneously for every integer $T(h)\le t\le h/m$ in the respective row.
+Write $R(h)=R(h,h)$. Assume the analytic CD3 bank theorem and its checked profiles. Let $G$ be any red-blue coloring of $n\ge\exp(1.24721613h)$ vertices with no monochromatic $K_h$. For any $T(h)\to\infty$, with probability tending to one a **single uniform ordering** satisfies both assertions in all three rows simultaneously, for every integer $T(h)\le t\le h/m$ in the respective row.
 
-* The first $\lfloorb_-^t\rfloor$ vertices contain no monochromatic $K_t$.
-* The first $\lfloorb_+^t\rfloor$ vertices contain both a red $K_t$ and a blue $K_t$.
+* The first $\lfloor b_-^t\rfloor$ vertices contain no monochromatic $K_t$.
+* The first $\lfloor b_+^t\rfloor$ vertices contain both a red $K_t$ and a blue $K_t$.
 
 | $m$ | Avoidance base $b_-$ | Occurrence base $b_+$ | Profile |
 | ---: | ---: | ---: | ---: |
@@ -27,7 +27,7 @@ For each row use the nested profile with the stated zero-based index. Its densit
 
 Write $a=1.24721613$. There is a constant $C$ for which every induced set of size at least $E=\lceil C e^{zh}\rceil+1$ has each color density between $1-p$ and $p$. Indeed, applying the profile to the denser set in that color would force a monochromatic $K_h$. If $S$ has size much greater than $E$, fewer than $2E$ vertices have degree into $S$ in a specified color outside $[l|S|,u|S|]$.
 
-For the last assertion, sets $X,Y$ of the same size $s\ge E$ and disjoint have cross density in $[1/2-3(p-1/2),1/2+3(p-1/2)]$, by subtracting their two internal counts from the count in $X\cup Y$. If $E$ vertices violate the upper degree bound, use them as $X$ and take $Y$ uniformly of size $E$ in $S\setminus X$. The expected cross density exceeds the allowed upper bound, because removing $X$ changes the normalized degrees by $O(E/|S|)$ and $u>1/2+3(p-1/2)$. The lower degree bound follows from the lower discrepancy inequality in the same way; the slack also absorbs the missing self-edge. [Profile data](cd3/nested.json) · [Discrepancy derivation](RECORD_SAMPLING.md#from-large-set-densities-to-signature-splits)
+For the last assertion, sets $X,Y$ of the same size $s\ge E$ and disjoint have cross density in $[1/2-3(p-1/2),1/2+3(p-1/2)]$, by subtracting their two internal counts from the count in $X\cup Y$. If $E$ vertices violate the upper degree bound, use them as $X$ and take $Y$ uniformly of size $E$ in $S\setminus X$. The expected cross density exceeds the allowed upper bound, because removing $X$ changes the normalized degrees by $O(E/|S|)$ and $u>1/2+3(p-1/2)$. The lower degree bound follows from the lower discrepancy inequality. Its strict slack absorbs the missing self-edge. [Profile data](cd3/nested.json) · [Discrepancy derivation](RECORD_SAMPLING.md#from-large-set-densities-to-signature-splits)
 
 ## Counting and spreading cliques
 
@@ -59,12 +59,14 @@ The removed vertices need never appear in the random prefix.
 
 ## Sampling a uniform prefix
 
-Let $m=\lfloorb_+^t\rfloor$. Select vertices independently with probability $q=m/(2n)$. Normalize the number of contained residual sets by its mean. For two such sets, the normalized joint inclusion probability is $q^{-s}$ if they overlap in $s$ vertices. Conditional on the first set, an overlap of size $s$ has probability at most $\binom ks R^{-s}$. Consequently the relative variance is at most $(1+1/(qR))^k-1$. Since
+Let $M=\lfloor b_+^t\rfloor$. Select vertices independently with probability $q=M/(2n)$. Normalize the number of contained residual sets by its mean. For two such sets, the normalized joint inclusion probability is $q^{-s}$ if they overlap in $s$ vertices. Conditional on the first set, an overlap of size $s$ has probability at most $\binom ks R^{-s}$. Consequently the relative variance is at most $(1+1/(qR))^k-1$. Since
 $$
  \log b_+>\frac{\log\beta}{1-\varepsilon},
 $$
 $qR$ grows exponentially in $t$ and the variance is $\exp[-\Omega(t)]$. Chebyshev's inequality implies that the sample contains a clique with this same bound on failure probability. Couple the sample to the first positions of a uniform permutation by first drawing its binomial size. Its probability of exceeding $M$ is $\exp[-\Omega(M)]$, so the uniform $M$-prefix contains a clique with the asserted probability. Apply the argument in each color.
 
-For the smaller prefix, the hereditary upper density $p$ bounds the number of $t$-cliques in either color by $n^t p^{e_t}$. In a candidate vertex set, successively remove a vertex of minimum degree and charge each clique to its first removed vertex. At depth $i$ the candidate set has at most $n p^i$ vertices. While more than $np^{i+1}$ remain, this remaining set has size at least $E$ and its minimum degree is at most $p$ times its order. Once fewer remain, the desired forward-degree bound is automatic, including equality at the boundary. Induction gives the count because $np^t\gg E$ in the given range. With $m'=\lfloorb_-^t\rfloor$, the expected number of monochromatic $t$-cliques in the first $m'$ positions is at most $2(m')^t p^{e_t}=\exp[-\Omega(t^2)]$, using $(b_-)^2p<1$.
+For the smaller prefix, the hereditary upper density $p$ bounds the number of $t$-cliques in either color by $n^t p^{e_t}$. In a candidate vertex set, successively remove a vertex of minimum degree and charge each clique to its first removed vertex. At depth $i$ the candidate set has at most $n p^i$ vertices. While more than $np^{i+1}$ remain, this remaining set has size at least $E$ and its minimum degree is at most $p$ times its order. Once fewer remain, the desired forward-degree bound is automatic, including equality at the boundary. Induction gives the count because $np^t\gg E$ in the given range. With $m'=\lfloor b_-^t\rfloor$, the expected number of monochromatic $t$-cliques in the first $m'$ positions is at most $2(m')^t p^{e_t}=\exp[-\Omega(t^2)]$, using $(b_-)^2p<1$.
 
 Sum the two failure estimates over $t\ge T(h)$. The resulting geometric tails tend to zero and require no independence between prefix lengths. The height and logarithmic inequalities in this proof have an exact rational replay. [Numerical checks](verify_finite_sampling_window.py)
+
+The larger prefix in fact contains exponentially many *vertex-disjoint* $K_t$'s in each color. Fix any $0<c<\log b_+-(\log\beta)/(1-\varepsilon)$ and choose $b_0$ strictly between $\beta^{1/(1-\varepsilon)}$ and $b_+e^{-c}$. Split the larger prefix into consecutive disjoint blocks of $\lfloor b_0^t\rfloor$ vertices, ignoring its remainder. Each block is a uniform subset of the host. The proof at base $b_0$ gives probability $\exp[-\Omega(t)]$ that a block misses a clique in either color. The expected fraction of such blocks has the same bound. By Markov's inequality at least half the blocks contain both colors except with probability $\exp[-\Omega(t)]$. There are more than $2e^{ct}$ blocks eventually. Taking one clique of each specified color per successful block gives the claim, simultaneously over the same range of $t$ by summation.
