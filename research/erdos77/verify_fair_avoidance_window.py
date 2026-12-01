@@ -35,6 +35,28 @@ def avoidance_bounds(t, m):
     return lower, upper
 
 
+def check_global_samplers():
+    """Compare one approximate and one exact sampler at the same Ramsey order."""
+    t, m = 128, 790_000_000_000_000_000_000
+    supports, mono_probability, neighbors, weight, overlap = clique_parameters(t, m)
+    p = mono_probability / 2
+    mu = supports * p
+    load = neighbors * mono_probability
+    tv_bound = mu * overlap + 8 * mu * load + supports * weight**2 / (2 * (1 - weight))
+    updates = supports * weight / (1 - weight)
+    assert tv_bound < Fraction(206, 100_000) and updates < 6_910_000_000_000
+
+    exterior_supports = Fraction(comb(m, t - 2) * (t - 2) * (t - 3), t * (t - 1))
+    exterior_degree = comb(t, 2) * comb(m - 2, t - 4)
+    assert 4 * p * exterior_degree < Fraction(8, 10**59)
+    exterior_log_cost = 4 * p * exterior_supports / (1 - 4 * p)
+    assert exterior_log_cost < Fraction(349, 10**27)
+    log_trials_lower = 2 * mu - mu * overlap - exterior_log_cost
+    assert log_trials_lower > Fraction("6907689859810.6324401053")
+    print(f"Global resampling: TV <= {outward_decimal(tv_bound, 8, upper=True)}. "
+          f"Exact partial rejection: log expected trials >= {outward_decimal(log_trials_lower, 10)}.")
+
+
 def star_second_moment_bound(t, m):
     """Bound E[(S exp(lambda) - 1)^2] for the uniform old avoiding graph."""
     _, mono_probability, neighbors, weight, overlap = clique_parameters(t, m + 2)
@@ -93,6 +115,7 @@ def outward_decimal(value, places, upper=False):
 
 
 if __name__ == "__main__":
+    check_global_samplers()
     # Integers near the center x=0. The bounds use the displayed orders exactly.
     cases = [
         (64, 111475055301, "1.964741545", "1.966009138"),

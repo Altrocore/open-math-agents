@@ -46,6 +46,8 @@ jobs:
         run: python3 -I research/erdos77/verify_mixed_decrements.py
       - name: Check cross-scale extension probabilities and labeled extremal counts
         run: |
+          python3 -I research/erdos77/verify_star_query_bounds.py
+          python3 -I research/erdos77/verify_star_tree_paley.py
           python3 -B research/erdos77/verify_fair_avoidance_window.py
           python3 -B research/erdos77/verify_two_type_distance.py
           python3 -B research/erdos77/verify_extremal_count_transfer.py

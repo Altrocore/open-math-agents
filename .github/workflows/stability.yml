@@ -61,7 +61,7 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
-            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel GraphonOverlap EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity ConditionalCliqueWindow OrbitSignature RigidDepth StarShattering TopCubeCompatibility; do
+            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel GraphonOverlap EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity ConditionalCliqueWindow OrbitSignature RigidDepth StarShattering TopCubeCompatibility StarQuery; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
             lean -j1 --root="$2" -o "$1/ThresholdClone.olean" "$2/ThresholdClone.lean" | tee -a "$1/axioms.log"
@@ -106,6 +106,7 @@ jobs:
                     "TopCubeCompatibility.full_cubes_common_center")
           names += ("shattered_starRows_avoid", "card_starRows_le_card_avoidingSets",
                     "card_starRows_le_sauerShelah")
+          names += ("card_starQueryDisagreements_le", "card_starQueryDisagreements_le_of_double_extension")
           names += ("eq_id_of_depthDistinguishes", "eq_of_depthPreservingEquivs")
           names += ("directedOrbitDifference_avoids", "card_directedOrbitDifference_mul_le",
                     "orbitSignatures_eq_of_large_orbit")
