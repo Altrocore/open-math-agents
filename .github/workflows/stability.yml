@@ -61,7 +61,7 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
-            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals; do
+            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
             lean -j1 --root="$2" -o "$1/ThresholdClone.olean" "$2/ThresholdClone.lean" | tee -a "$1/axioms.log"
@@ -88,6 +88,12 @@ jobs:
                     "ThresholdClone.sum_nonpos_of_cliques", "ThresholdClone.uniform_mem_convexHull",
                     "RamseyUniformFactor.noProfitableBlowup_of_ramsey",
                     "RamseyUniformFactor.uniform_mem_convexHull_of_ramsey")
+          names += tuple("PrimeCoreBounds." + lemma for lemma in
+                         ("redJoinCopies_lower_example", "redJoinCopies_red_cap", "redJoinCopies_blue_cap",
+                          "redJoinCopies_side_module", "redJoinCopies_prime_card_le",
+                          "joined_cliques_card_le", "no_same_color_clique_outside", "module_outside_bound",
+                          "quotient_clique_union", "sum_module_clique_ranks_le", "rich_quotient_cap",
+                          "descendant_rank_cost", "path_rank_budget", "expensive_descents_bound", "frontier_bound"))
           for name in names:
               match = re.search(r"'Erdos77\." + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
               if "'Erdos77." + name + "' does not depend on any axioms" in log:

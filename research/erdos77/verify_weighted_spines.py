@@ -112,6 +112,9 @@ def main():
     if not profile_upper(cubic, R(".12")) < R(".344") < log2 / 2:
         raise ValueError("proportional clique factor threshold fails at aspect .12")
     print("Lu–Wang f(.12) < .344 < log(2)/2 for the fractional clique factors")
+    if profile_upper(cubic, R(1, 2)) >= log_bounds(R("2.406821"))[0]:
+        raise ValueError("prime subgraph threshold fails at aspect 1/2")
+    print("Lu–Wang exp(f(1/2)) < 2.406821 for the prime subgraph bound")
     jump = R(6, 5)
     if R(2)**100 / jump**200 <= (R("23.4581") / jump)**11:
         raise ValueError("lower density of 20-percent jumps does not exceed .055")
