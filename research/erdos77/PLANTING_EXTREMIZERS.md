@@ -79,3 +79,25 @@ uniformly in $h$. Averaging this inequality over $h=1,\ldots,s-1$ again cancels 
 The conclusions concern induced copies of genuine smaller extremizers inside a constructed larger coloring. They supply no comparison with all true extremizers at the larger index, and the ambient order is at the classical lower-bound scale.
 
 A simultaneous version places optimal blocks at proportional indices in one infinite coloring. The finite replay checks position partitions, both color weights and every cross-block anchor in a prescribed example. [Nested construction](NESTED_EXTREMAL_BLOCKS.md) · [Finite replay](verify_spencer_planting.py)
+
+## Beyond half the host index along a low-root subsequence
+
+Suppose $j\to\infty$ along indices where $M_j^{1/j}\to\sqrt2$. One can then use any list of $j$-avoiding blocks in a Spencer-order host with $j\le0.51 k$, provided their total order fits. This includes any choices of genuine $j$-extremizers. The gain over one half uses the loss of common-neighborhood choices near the end of a long clique. Existence of the indicated low-root subsequence is a hypothesis.
+
+Use base-two logarithms and set $B(x)=(1+x)\log_2(1+x)-x\log_2 x$, with $B(0)=0$. The entry $R(j-h,j)-1$ is at most both $M_j$ and $2^{jB(1-h/j)}$. The latter follows from the binomial entropy bound. The previous rooted-product estimate therefore gives
+$$
+ \limsup\frac{\log_2 D}{j}\le
+ \max_{0\le x\le1}\frac1x\int_0^x g(t)\,dt,\qquad
+ g(t)=t+\min(1/2,B(1-t)),
+$$
+using the continuous value at $x=0$. Indeed, for $s-1$ steps the bound is the discrete mean of $h/j+\min((\log_2 M_j)/j,B(1-h/j))$ over $1\le h<s$. On any subsequence of maximizers pass to a limit $x$ of $(s-1)/j$. At $x>0$ the means are Riemann sums and at $x=0$ continuity gives $g(0)$ directly. One can take the upper bound as applying to every $D_s$, including a zero count by ignoring that term.
+
+The maximum of these means is at $x=1$. Before $B(1-t)$ drops to $1/2$, $g(t)=t+1/2$ increases. Afterward $g$ decreases to $g(1)=1$, since $B'(z)=\log_2((1+z)/z)\ge1$ for $0<z\le1$. The mean up to $x$ never exceeds $1$, using $g(t)\le t+1/2$. Thus on this latter interval its derivative $(g(x)-x^{-1}\int_0^x g)/x$ is nonnegative. Consequently the bound is
+$$
+ 1-I,\qquad I=\int_0^1(1/2-B(z))_+\,dz\ \ge\ 167/8000.
+$$
+Here is an integer check of the last inequality. For $N=200$, choose $b_r$ to be the least nonnegative integer satisfying $2^{b_r}N^N r^r\ge(N+r)^{N+r}$. Thus $b_r/N\ge B(r/N)$. Monotonicity gives the lower sum $I\ge N^{-2}\sum_{r=1}^N(N/2-b_r)_+$. Its positive numerators, in order, are
+$$
+90, 83, 77, 71, 66, 60, 55, 51, 46, 41, 37, 33, 29, 25, 21, 17, 14, 10, 6, 3.
+$$
+Their sum is $835$, giving the claimed rational bound. Finally $(51/100)(1-167/8000)=399483/800000<1/2$, so $k^2D/(n-k)$ tends to zero exponentially in the stated range. The rooted local lemma again applies at the near-endpoint host order.
