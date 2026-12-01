@@ -34,3 +34,20 @@ $$
 for a sufficiently large $k_0$, uniformly in $K$ and in the prescribed colorings. Every $p_E$ is small by (1). The elementary product bound $\prod(1-x_{E'})\ge1-\sum x_{E'}$ verifies the asymmetric local lemma. Thus there is an acceptable coloring through every finite $K$. The finite nonempty sets of acceptable prefix colorings form the levels of a finitely branching tree under restriction. An infinite branch gives the asserted single coloring.
 
 Finally, the prefix before the most recent $\lceil\sqrt k\rceil$ intervals has size $o(N_k)$ by the formula for $N_k$. The total vertices omitted from the copies in these intervals are at most $O(\sqrt k)\exp[(\ln(\sqrt2)-d)k]=o(N_k)$, which proves the covering statement. Along any subsequence on which $R(k,k)^{1/k}\to\sqrt2$, these constructed prefixes also have $\ln(M_k/N_k)=o(k)$. Establishing that for every index, or otherwise identifying the unrestricted growth rate, remains open.
+
+## The same orders can exclude every prescribed block
+
+For the same sequence $F_j$, there is a second infinite coloring with the same prefix orders $N_k$ and clique avoidance, in which $[N_k]$ contains **no induced copy** of $F_{j(k)}$ for any sufficiently large $k$. Thus at each proportional smaller index the same prescribed extremizer can either cover a positive fraction of the prefix by disjoint copies or be entirely absent, depending on the chosen coloring. These two infinite constructions have identical orders and forbidden clique sizes at the larger indices.
+
+For the exclusion proof, use fair independent edges everywhere before conditioning, with no preassigned blocks. In a finite top prefix $[N_K]$, condition on avoiding the retained monochromatic events at all levels $k_0\le i\le K$ as above. For an event $A$ specified by values of a set of edges, its conditional probability is at most
+$$
+ \Pr(A)\prod_{E:\, E\text{ shares a variable with }A}(1-x_E)^{-1}.
+$$
+Indeed separate the constraints disjoint from the variables of $A$; their joint avoidance is independent of $A$. Then expose the avoidances of the remaining constraints successively in the denominator. Each has conditional probability at least $1-x_E$ by the usual local-lemma induction. All weights are eventually below $1/2$, so the logarithm of the product is at most twice the summed weights. [Conditional local lemma](https://arxiv.org/abs/1001.1231)
+
+For one fixed labeled injection of an $m$-vertex prescribed coloring this gives a conditional occurrence probability at most
+$$
+ 2^{-\binom m2}\exp\!\left[O\!\left(\binom m2\sum_{i\ge k_0} i^{-11/2}\right)\right]
+ \le 2^{-\binom m2/2},
+$$
+after increasing $k_0$. Here (1), without prescriptions, bounds the total weight through each fixed edge uniformly in $K$. At level $k$ put $m=M_{j(k)}$. The ordinary random lower bound gives $m\ge\exp(c_\beta k)$ for some $c_\beta>0$. There are at most $N_k^m$ labeled injections to check; allowing all injections includes every isomorphic copy. Thus $m\ln N_k=o(m^2)$ and the conditional probability of any occurrence at that level is at most $\exp(-c m^2)$ for some $c>0$. The sum over all levels starting at $k_0$ is smaller than one for $k_0$ sufficiently large, independently of $K$. Finite existence and the finitely branching tree argument produce the second infinite coloring. The argument also works for prescribed patterns whose orders grow faster than $k$ at a rate making the same tail summable. This exclusion result concerns the constructed Spencer-order hosts. The corresponding claims for all largest hosts are outside the argument.
