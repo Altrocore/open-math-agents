@@ -61,7 +61,7 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
-            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity ConditionalCliqueWindow OrbitSignature RigidDepth StarShattering TopCubeCompatibility; do
+            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel GraphonOverlap EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity ConditionalCliqueWindow OrbitSignature RigidDepth StarShattering TopCubeCompatibility; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
             lean -j1 --root="$2" -o "$1/ThresholdClone.olean" "$2/ThresholdClone.lean" | tee -a "$1/axioms.log"
@@ -109,6 +109,8 @@ jobs:
           names += ("eq_id_of_depthDistinguishes", "eq_of_depthPreservingEquivs")
           names += ("directedOrbitDifference_avoids", "card_directedOrbitDifference_mul_le",
                     "orbitSignatures_eq_of_large_orbit")
+          names += ("overlap_quadratic_le_of_row_bounds", "overlap_quadratic_le_of_rounded_quotas",
+                    "conditional_subpool_inclusion_le")
           names += ("finiteEventProb_avoid_neighbors_le_loss", "finiteEventProb_avoid_neighbors_ge")
           names += tuple("EdgeNoiseTail." + lemma for lemma in
                          ("logOverlap_le_of_cutoff", "exp_logOverlap_two_ranges", "sum_exp_logOverlap_two_ranges"))
