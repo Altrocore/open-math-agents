@@ -60,6 +60,8 @@ jobs:
           python3 -B research/erdos77/verify_extremal_catalogue_counts.py
           python3 -B research/erdos77/verify_edge_noise.py
           python3 -I research/erdos77/verify_dependent_cliques.py
+      - name: Enumerate ordered polarity clique certificates and pivotal edges
+        run: python3 -I research/erdos77/verify_polarity.py
       - name: Check split markings and pentagon counts
         run: python3 -I research/erdos77/verify_split_faces.py
       - name: Check asymmetric Ramsey extensions and rigid-order catalogues

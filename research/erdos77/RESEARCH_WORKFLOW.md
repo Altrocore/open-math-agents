@@ -1,5 +1,9 @@
 # Working on Erdős 77
 
+## Testing a construction under adversarial recoloring
+
+For Bradač’s ordered binary model, we split the work into proving clique existence, finding red completions of a single blue edge, and trying to invalidate the argument when an adversary can see the whole sample. The referee checked independence after conditioning on a subspace, the number of subspaces in the union bound, and the rank gained at each step. Python enumerates small instances of the two label laws and the four-vertex construction. The pinned Lean job checks the logical implication from a blue clique and its red witnesses. The probability estimates are written proofs. [Independent noise](NOISY_ORDERED_POLARITY.md) · [Single-edge threshold](POLARITY_PIVOTAL_EDGES.md) · [Adaptive recoloring in several dimensions](POLARITY_RANK_DEFICIT.md) · [Exact enumeration](verify_polarity.py) · [Lean theorems](PolarityRepair.lean)
+
 ## Choosing an evaluator for the one-vertex problem
 
 For a given maximum Ramsey coloring, every assignment of new edges creates a monochromatic clique. To test the cost of identifying one, the prover tracked the largest compatible clique in each answer class. The referee checked the probability argument for an adaptive query order and the relation to earlier proof complexity work. The exact search on Paley(17) prunes a candidate query as soon as its child lower bounds exceed the incumbent. It settles the minimum of 22 leaves in 24 searched states. The asymptotic lower bound uses this counting principle and the published diagonal upper bound. A finite lemma about disagreement counts has a separate Lean check. [Proof and finite data](STAR_QUERY_TREES.md)
