@@ -16,6 +16,9 @@ $$
 | 100 | 1.24719 | 3.48054887 | 1.41423 |
 | 200 | 1.247205 | 3.48060107 | 1.41422 |
 | 300 | 1.247215 | 3.48063588 | 1.414217 |
+| 365 | 1.24721615 | 3.48063988 | 1.4142136 |
+
+The 365-fold row replaces the first interval of the 300-fold schedule. [Additional interval proof and replay](WINDOW365.md)
 
 In each row, any sufficiently large coloring on $n\ge e^{ah}$ vertices avoiding a monochromatic $K_h$ has a single ordering whose first $\lfloor b^t\rfloor$ vertices avoid a monochromatic $K_t$ for **every** integer $h/m\le t\le h$. The table gives $m,a,b$. Apply this assertion at $t=k_i$ to a coloring on $R(h)-1$ vertices. If its order reaches $e^{ah}$ at infinitely many eligible $h$, then $r_{k_i}\ge b-o(1)$ on that subsequence. All the specified values of $b$ strictly exceed $\sqrt2$. This proves the displayed uniform bound, including when the index attaining the maximum varies with $i$. The same proof applies to any subsequence for which $\limsup_i r_{k_i}<b$.
 

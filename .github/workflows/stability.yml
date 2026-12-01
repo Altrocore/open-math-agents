@@ -73,7 +73,9 @@ jobs:
           names = ("threshold_log_ratio_le_twice_log_mean", "thresholdStability_rate_bounds", "tendsto_ramseyRoot_two_of_thresholdStability", "CycleStar.two_le_total", "CycleStar.exists_weighted_eq", "FourCliqueSavings.profile_certificate", "FourCliqueSavings.count_of_density", "ThresholdDeletion.add_card_sub_le_edgesWithin_card", "ThresholdDeletion.card_sub_le_edgesWithin_card_of_free", "ThresholdBranching.card_cleanSubsets_le", "ThresholdBranching.card_cleanSubsets_le_of_threshold")
           names += ("DiagonalCertificate.Nested.exp_exponent_lt",
                     "DiagonalCertificate.Nested.consequences_of_bank_bound",
-                    "DiagonalCertificate.Nested.uniform_subsequence_bound")
+                    "DiagonalCertificate.Nested.uniform_subsequence_bound",
+                    "DiagonalCertificate.Refined.exp_exponent_lt",
+                    "DiagonalCertificate.Refined.consequences_of_bank_bound")
           names += ("AnchorCount.deletion_bound", "AnchorCount.anchor_count",
                     "AnchorCount.exists_large_codegree", "ReservoirExtraction.exists_reservoir",
                     "ReservoirExtraction.IsReservoir.card_le_at_difference",

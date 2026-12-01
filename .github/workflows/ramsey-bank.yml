@@ -46,3 +46,5 @@ jobs:
             python -I research/erdos77/cd3/verify.py "$checker" quant "$RUNNER_TEMP/zbs.json" research/erdos77/cd3/certificate.json --write-delta "$RUNNER_TEMP/delta.json"
             python -I research/erdos77/cd3/verify_nested.py "$checker" quant "$RUNNER_TEMP/zbs.json" --write-delta "$RUNNER_TEMP/nested-delta.json"
           done
+      - name: Check the three-cell extension to the 365-fold window
+        run: python -I research/erdos77/cd3/verify_window365.py
