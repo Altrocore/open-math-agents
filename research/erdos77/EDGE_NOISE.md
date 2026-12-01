@@ -77,3 +77,11 @@ Call an edge pivotal if its flip invalidates the coloring. The replay checks eac
 | 4 | 17 | 2615348736000 | 136 | $1$ |
 
 In particular, every single-edge flip is invalid at the true extremal orders $M_3=5$ and $M_4=17$, and also at $n=M_4-1=16$.
+
+Deleting vertices from the unique largest coloring gives a different answer for the same edge-flip experiment. At $k=3,n=4$ its pivotal probability is $2/3$, compared with $5/9$ under the uniform law. At $k=4,n=15$ it is $34/35$, exceeding the uniform result by $1915/47551$, or about 4.03 percentage points. The replay tests every one of the 136 ways to delete two vertices from the largest order-17 coloring. [Exact replay](verify_edge_noise.py)
+
+In fact, in the order-17 coloring, for every pair the common neighbors in the proposed new edge color induce the four-vertex path. A flip in a restriction fails exactly when the retained vertices contain an edge of that path. Conditional on retaining the two endpoints, the other $n-2$ vertices are a uniform subset of the remaining 15. The path has one empty independent set, four singleton sets and three independent pairs. Therefore the pivotal probability after uniform restriction to any $2\le n\le17$ is
+$$
+1-\frac{\binom{11}{n-2}+4\binom{11}{n-3}+3\binom{11}{n-4}}{\binom{15}{n-2}},
+$$
+where out-of-range binomial coefficients are zero. The finite data show a difference in the statistic itself. The asymptotic [restriction-support bound](RESTRICTION_SUPPORT.md) concerns total variation and by itself makes no prediction about this particular statistic.

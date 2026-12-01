@@ -7,7 +7,7 @@ from itertools import combinations
 from math import comb
 
 from verify_catalogue_factors import clique_masks
-from verify_extremal_catalogue_counts import catalogue, labeled_size
+from verify_extremal_catalogue_counts import catalogue, induced, labeled_size
 
 
 def color_rows(red):
@@ -56,6 +56,34 @@ def all_labeled_avoiders(n, k):
             yield red
 
 
+def check_deletion_bias(uniform_results):
+    """Compare paired experiments on the same small Ramsey thresholds."""
+    cycle = [(1 << ((v - 1) % 5)) | (1 << ((v + 1) % 5)) for v in range(5)]
+    top, = catalogue(17)
+    for graph, k, n, predicted, gap in (
+        (cycle, 3, 4, Fraction(2, 3), Fraction(1, 9)),
+        (top, 4, 15, Fraction(34, 35), Fraction(1915, 47551)),
+    ):
+        counts = [check_graph(induced(graph, subset), k)
+                  for subset in combinations(range(len(graph)), n)]
+        measured = Fraction(sum(counts), len(counts) * comb(n, 2))
+        assert measured == predicted
+        assert measured - uniform_results[k, n][-1] == gap
+        print(f"k={k}, n={n}: uniform deletion gives {measured}, "
+              f"excess over uniform avoiders {gap}")
+
+    # On the 17-vertex extremizer each recolored pair has four common
+    # neighbors in its target color. The target graph they induce is P4.
+    # Its independent vertex subsets have sizes 0, 1, 2 with counts 1, 4, 3.
+    rows = color_rows(top)
+    for x, y in combinations(range(17), 2):
+        target = rows[1 ^ ((top[x] >> y) & 1)]
+        common = target[x] & target[y]
+        degrees = sorted((target[z] & common).bit_count()
+                         for z in range(17) if common >> z & 1)
+        assert degrees == [1, 1, 2, 2]
+
+
 def main():
     results = {}
     for k, n in ((3, 4), (3, 5), (4, 15), (4, 16), (4, 17)):
@@ -81,6 +109,7 @@ def main():
         (4, 16): (5230697472000, 120, 120, Fraction(1)),
         (4, 17): (2615348736000, 136, 136, Fraction(1)),
     }
+    check_deletion_bias(results)
 
 
 if __name__ == "__main__":

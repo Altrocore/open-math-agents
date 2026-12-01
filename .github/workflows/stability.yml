@@ -61,7 +61,7 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
-            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel EdgeNoiseTail CliqueMoment; do
+            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
             lean -j1 --root="$2" -o "$1/ThresholdClone.olean" "$2/ThresholdClone.lean" | tee -a "$1/axioms.log"
@@ -80,7 +80,9 @@ jobs:
                     "AnchorCount.exists_large_codegree", "ReservoirExtraction.exists_reservoir",
                     "ReservoirExtraction.IsReservoir.card_le_at_difference",
                     "ReservoirExtraction.exists_clique_reservoir")
-          names += ("PatternAlignment.sum_pow_count_le_aligned",)
+          names += ("PatternAlignment.sum_pow_count_le_aligned", "blockConflict_has_rowDisagreement",
+                    "card_blockConflicts_le_card_rowDisagreements",
+                    "eq_of_cellParity_eq_of_eq_off_reps", "card_cellParity_fiber_le")
           names += ("PairedThinning.double_count", "PairedThinning.exists_large_retained",
                     "PairedThinning.mass_near_mean", "CommonCliqueMarginals.common_weights",
                     "CommonCliqueMarginals.clique_families_common_marginal",
