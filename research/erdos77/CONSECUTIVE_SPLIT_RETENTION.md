@@ -56,6 +56,12 @@ $$
 $$
 Indeed set every free vertex red and keep the fixed red vertices. Their union avoids the smaller red clique by legality and the larger blue clique by the upper host condition. Its order is at most $N(a,B)$. Setting every free vertex blue gives the bound $N(A,b)$ for the fixed blue vertices together with $S$. Adding counts every vertex in $U$ once and each vertex of $S$ once more. For $|S|=N(a,b)$ ordinary shattering already implies strong shattering. In particular if $|U|>N(a,B)+N(A,b)-N(a,b)$, the number of legal rows on $U$ is at most $\sum_{d<N(a,b)}\binom{|U|}{d}$ by the sandwich theorem.
 
+There is a version when only two opposite traces on $S$ are needed. Let $X$ be a legal red-mark set containing $S$ and $Y$ one disjoint from $S$. As before $|X|\le N(a,B)$ and $|U\setminus Y|\le N(A,b)$. Since $|X|-|Y|=|X\setminus Y|-|Y\setminus X|$, these bounds give
+$$
+ |Y\setminus X|\ge |U|+|S|-N(a,B)-N(A,b).
+$$
+Every vertex counted on the left is outside $S$ and must switch in the reverse direction. This quantity measures how much the surrounding marking must be allowed to change even to realize the two constant assignments. Fixed surroundings give (3).
+
 For the diagonal step from a true $k$-extremizer to threshold $k-1$, deleting any single vertex always gives at least one legal lower marking. Mark each survivor by the color of its edge to the deleted vertex. At the original maximum a lower marking on the entire host would extend it at threshold $k$, so one is the minimum number of deletions for this task.
 
 If instead all markings of a set of $M_{k-1}$ vertices are to be realizable, (3) shows that the required number of deletions is at least
