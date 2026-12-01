@@ -3,13 +3,15 @@
 Let $N=M_k=R(k,k)-1$ and $k\ge3$. Fix any labeled red-blue graph $H$ on $N-m$ vertices, $1\le m\le N$. Add $m$ labeled vertices, coloring every new edge independently with equal probabilities. There is an absolute $c>0$ such that
 $$
  \Pr[\text{the completed graph avoids monochromatic }K_k]
- \le \min\{1/2,\exp[-c m/\ln(2m)]\}.                              \tag{1}
+ \le \min\{1/4,\exp[-c m/\ln(2m)]\}.                              \tag{1}
 $$
 This bound holds separately for each $H$. An averaged bound later gives a sufficient condition for the Ramsey root to converge to $\sqrt2$.
 
 ## Proof by counting vertex covers
 
-First reveal every edge except those incident to one specified new vertex. Pair each remaining star with its color complement. If both stars were valid completions, append both vertices to the common $(N-1)$-vertex graph and give their mutual edge either color. No third vertex could lie in a monochromatic clique containing both, and a clique using at most one would already be present in a valid completion. This would give a $k$-avoider on $N+1$ vertices. At most one star per pair is valid, proving the $1/2$ bound for every $m$.
+First reveal every edge except those incident to one specified new vertex. On the resulting $N-1$ vertex host, identify an admissible star with its set of red neighbors. Any two admissible sets $X,Y$ have a common vertex. Indeed, add both proposed vertices and color their mutual edge red. The resulting graph on $N+1$ vertices contains a monochromatic $K_k$. It must use both new vertices since either one alone gives a valid completion. Its other $k-2\ge1$ vertices lie in $X\cap Y$. Giving the mutual edge the color blue shows that the complements of $X$ and $Y$ also intersect. These statements include $X=Y$.
+
+Let $U$ and $D$ be the upward and downward closures of the admissible stars. Members of $U$ intersect pairwise, and complements of members of $D$ intersect pairwise. Pairing each subset with its complement gives both closures fair measure at most $1/2$. Since $U$ is increasing and $D$ decreasing, Harris's inequality gives $\Pr(U\cap D)\le\Pr(U)\Pr(D)\le1/4$. All admissible stars lie in this intersection. The same bound holds after averaging the revealed edges for every $m$. [Opposite-color clique overlaps, “Two admissible replacements”](OPPOSITE_CLIQUE_OVERLAPS.md#two-admissible-replacements)
 
 For sufficiently large $m$, set
 $$
@@ -34,7 +36,7 @@ There are at most $\ell^h$ covers of size $h$. Starting with no chosen vertices,
 $$
  \ell^h/\binom{|W|}{h}\le(\ell h/|W|)^h\le8^{-h}\le8^{-u/2}.
 $$
-Here $\binom wh\ge(w/h)^h$ follows by multiplying the $h$ successive ratios in the binomial coefficient. Adding the probability of the exceptional marker graphs gives (1) for sufficiently large $m$. Decreasing $c$ covers the finitely many smaller $m$ by the $1/2$ bound.
+Here $\binom wh\ge(w/h)^h$ follows by multiplying the $h$ successive ratios in the binomial coefficient. Adding the probability of the exceptional marker graphs gives (1) for sufficiently large $m$. Decreasing $c$ covers the finitely many smaller $m$ by the $1/4$ bound.
 
 ## Exact check at $R(3,3)-1$
 
