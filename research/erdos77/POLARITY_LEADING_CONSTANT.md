@@ -35,7 +35,7 @@ In the residual pool keep $a\notin W$ and $b|_W=z|_W$. Each label qualifies with
 $$
 2^{-d}\frac{2^p-2^d}{2^p-1}.
 $$
-Given qualification, its projection $a'$ to $V/W$ is uniform nonzero and $e=1+z(a)$ is a fair bit independent of $a'$. Indeed $z|_W\ne0$, so half the lifts in each coset give each bit, and the qualification probability given $a\notin W$ is the same for all such lifts. The covector $u=b+z$ descends to the quotient and is uniform subject to $u(a')=e$. The dimension is $P=p-d$, and the blue condition between residual vertices $i<j$ is $u_j(a_i')=e_i$. All residual vertices see the prefix in blue.
+Given qualification, its projection $a'$ to $V/W$ is uniform nonzero and $e=1+z(a)$ is a fair bit independent of $a'$. Indeed $z|_W\ne0$, so half the lifts in each coset give each bit, and the qualification probability given $a\notin W$ is the same for all such lifts. The covector $u=b+z$ descends to the quotient and is uniform subject to $u(a')=e$. The dimension is $P=p-d$, and the blue condition between residual vertices $i<j$ is $u_j(a_i')=e_i$. All residual vertices see the prefix in blue. The descended functional, color equivalence, and equal counts of the two types of lifts have [Lean proofs](PolarityQuotient.lean).
 
 For a prescribed residual $t$-set, call it certified if it is blue and both lists of projected vectors and covectors are independent. The first vectors are independent with probability at least $c_0=\prod_{i\ge1}(1-2^{-i})>0$. Conditional on independent first vectors and the bits, the forward constraints cost $2^{-\binom t2}$. Each $u_j$ is then uniform on an affine space of dimension $P-j$. Reveal the covectors in reverse order. At position $j$ the span of the $t-j$ later covectors meets the affine space in at most $2^{t-j}$ points, so the chance of independence is at least $(1-2^{t-P})^t$. Here $P-t=d-1\ge\log_2 k$, so this factor stays bounded away from zero. Thus the certification probability is at least a constant times $2^{-\binom t2}$.
 
@@ -66,3 +66,16 @@ For an edge $xy$ of that clique with $a_x\ne a_y$, use the pre-reservoir and the
 All anchor choices leave the post-reservoir untouched. For rank three, filtering by annihilation of the anchor span retains a fraction $1/8+o(1)$ and gives the ordinary unit-diagonal label law in dimension $k-4$. The desired clique size is $t'=k-4$, and the filtered order divided by $t'2^{t'/2}$ tends to $c_R/2>\alpha_0$. For rank one the fraction is $1/2+o(1)$ and the corresponding ratio for $t'=k-2$ tends to $c_R>\alpha_0$. The full-rank red witness probability is at least $c_0 2^{-\binom{t'}2}$. Its overlap bound is the same as above, so the conditional failure probability per edge is $2^{-\Omega(k)}$. A union bound gives a pivotal completion for every edge of the chosen blue clique. [Full-rank red witnesses](POLARITY_PIVOTAL_EDGES.md#a-full-rank-red-clique)
 
 If all edges of the chosen clique stay blue, it survives. If any edge is recolored, its completion becomes a red $K_k$ and survives all further blue-to-red edits.
+
+## Red cliques after a bounded expected number of recolorings
+
+Let $N=(c+o(1))kH$, $p=k-1$, and recolor each blue edge red independently with probability $q$. If $c<2\alpha_0$ and $qN^2=O(1)$, then the probability of a red $K_k$ tends to zero. This includes the interval $\alpha_0<c<2\alpha_0$, where an original blue $K_k$ already exists with high probability.
+
+Indeed, the less specialized [rank-schedule upper bound](POLARITY_CRITICAL_ORDER.md#avoidance-below-the-critical-order) works for any prescribed pattern on a $k$-set. Requiring prescribed values on a basis costs at most $2^{-r}$ on a rank increase and at most $2^{1-r}$ conditional on a dependent first vector. Inconsistent equations only reduce these bounds. Each pattern therefore has probability at most $2^{-m+O((\log k)^2)}$ for $m=\binom k2$, uniformly in the pattern. The all-red pattern has probability zero. To become red, an original pattern with $h$ blue edges needs all $h$ independent flips. The expected red-clique count after recoloring is at most
+$$
+\binom Nk 2^{-m+O((\log k)^2)}\big[(1+q)^m-1\big]
+\le (c/\alpha_0)^k 2^{o(k)} O(k^2/N^2).
+$$
+Because $N^2=2^{k+o(k)}$, this tends to zero for the claimed range. Counting the patterns with one blue edge also shows that the expected proportion of red-pivotal edges tends to zero there.
+
+At the other end, take fixed $c>6\alpha_0$ and $qN^2\to\lambda\in[0,\infty]$. The probability of a red $K_k$ tends to $1-\exp(-\lambda/4)$. In the [three-interval proof](POLARITY_CRITICAL_ORDER.md#typical-pivotal-edges-at-the-critical-order), the largest interval has at least $(N-2)/3$ positions. For the middle quotient the retained fraction is $1/4+o(1)$ and the clique size is $k-2$. For the outer interval it is $1/8+o(1)$ and the clique size is $k-4$. In both cases the filtered order divided by $t2^{t/2}$ is at least $c/6-o(1)$ for the relevant $t$. Using the sharp ordinary-set overlap bound above supplies the required full-rank red clique with probability tending to one. The argument there counts almost all blue edges as pivotal and yields the stated limit.

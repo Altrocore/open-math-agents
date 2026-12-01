@@ -91,7 +91,7 @@ $$
 $$
 by Stirling's formula. It tends to zero, and Markov's inequality gives the stated avoidance.
 
-## Typical pivotal edges at order $k2^{k/2}$
+## Typical pivotal edges at the critical order
 
 Let $p=k-1$ and $N\ge64k2^{k/2}$. With probability tending to one, all but $o(N^2)$ original blue edges are red-pivotal. Consequently, if each original blue edge is independently recolored red with probability $q_k$ and $q_kN^2\to c\in[0,\infty]$, the probability of a red $K_k$ tends to $1-e^{-c/4}$.
 
