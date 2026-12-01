@@ -48,6 +48,8 @@ jobs:
           python3 -B research/erdos77/verify_extremal_catalogue_counts.py
           python3 -B research/erdos77/verify_edge_noise.py
           python3 -I research/erdos77/verify_dependent_cliques.py
+      - name: Check split markings and pentagon counts
+        run: python3 -I research/erdos77/verify_split_faces.py
       - name: Check asymmetric Ramsey extensions and rigid-order catalogues
         run: python3 -B research/erdos77/verify_rigid_extension.py
       - name: Classify Ramsey colorings with order-17 symmetry at the largest possible order

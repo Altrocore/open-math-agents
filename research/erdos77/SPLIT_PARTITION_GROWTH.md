@@ -16,6 +16,8 @@ $$
 $$
 Indeed $d_k/t\ge2^k$ by the binomial Ramsey bound and the upper sum is at most $(e d_k/t)^t$ (for example by the binomial generating function). Hence the $k$th root of this log count divided by $R(k,k)^{1/k}$ tends to one. Either side still requires quantitative estimation.
 
+The normalized leading coefficient exists and recovers the upper and lower exponential Ramsey rates. For matching triangle caps its value is $24/625$. [Proof, pentagon characterization and finite checks](SPLIT_FACE_COUNTS.md)
+
 ## Optimal number of added vertices for a prescribed clique allowance
 
 Call a $k$-avoiding seed saturated if no one-vertex extension at this threshold exists. For fixed $s\ge2$, let $g_s(k)$ be the least bound on the number of added vertices that works for **every** saturated $k$-avoiding seed, under all three requirements below.

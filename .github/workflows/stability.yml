@@ -61,7 +61,7 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
-            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity ConditionalCliqueWindow OrbitSignature RigidDepth StarShattering; do
+            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity ConditionalCliqueWindow OrbitSignature RigidDepth StarShattering TopCubeCompatibility; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
             lean -j1 --root="$2" -o "$1/ThresholdClone.olean" "$2/ThresholdClone.lean" | tee -a "$1/axioms.log"
@@ -102,6 +102,8 @@ jobs:
                          ("normalize_copied_row", "switchedColor_same", "Cotree.order_le_rank_product",
                           "one_parity_bound", "two_parity_bound"))
           names += ("RichCut.sum_commonCount_eq_sum_degree_pow", "RichCut.dependentRandomChoice_count")
+          names += ("TopCubeCompatibility.outside_agreement_of_extremes",
+                    "TopCubeCompatibility.full_cubes_common_center")
           names += ("shattered_starRows_avoid", "card_starRows_le_card_avoidingSets",
                     "card_starRows_le_sauerShelah")
           names += ("eq_id_of_depthDistinguishes", "eq_of_depthPreservingEquivs")
