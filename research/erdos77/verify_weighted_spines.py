@@ -109,6 +109,13 @@ def main():
     log2 = log_bounds(R(2))[0]
     log3 = log_bounds(R(3))[0]
     log33 = log_bounds(R("3.3"))[0]
+    if not profile_upper(cubic, R(".12")) < R(".344") < log2 / 2:
+        raise ValueError("proportional clique factor threshold fails at aspect .12")
+    print("Lu–Wang f(.12) < .344 < log(2)/2 for the fractional clique factors")
+    jump = R(6, 5)
+    if R(2)**100 / jump**200 <= (R("23.4581") / jump)**11:
+        raise ValueError("lower density of 20-percent jumps does not exceed .055")
+    print("lower density of 20-percent jumps > .055")
     tails = [
         ("sqrt(2)", log2 / 2, ".0446203", ".04762", "23.4581", ".0000003217"),
         ("2", log2, ".1202", ".1416", "9.457", ".0001128"),

@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/erdos77/*.py'
       - 'research/erdos77/certificates/ma1660_*.json'
+      - 'research/erdos77/certificates/uniform_clique_catalogue.json'
       - 'research/erdos77/*Signature.lean'
       - 'research/erdos77/TwinGrowth.lean'
       - 'research/erdos77/CliqueIncidence.lean'
@@ -27,6 +28,10 @@ jobs:
         run: python3 -B research/erdos77/verify_weighted_spines.py
       - name: Check mixed decrements on Paley colorings and a comparison table
         run: python3 -I research/erdos77/verify_mixed_decrements.py
+      - name: Replay fractional clique factors, growth witnesses and catalogue certificates
+        run: |
+          python3 -I research/erdos77/verify_clique_factors.py
+          python3 -I research/erdos77/verify_catalogue_factors.py
       - name: Check the finite four-clique bound and witness
         run: python3 research/erdos77/verify_critical_four_cliques.py
       - name: Enumerate biased blow-ups and cycle extensions independently

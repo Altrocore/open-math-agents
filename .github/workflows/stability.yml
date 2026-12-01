@@ -64,6 +64,8 @@ jobs:
             for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
+            lean -j1 --root="$2" -o "$1/ThresholdClone.olean" "$2/ThresholdClone.lean" | tee -a "$1/axioms.log"
+            lean -j1 --root="$2" "$2/RamseyUniformFactor.lean" | tee -a "$1/axioms.log"
           ' bash "$ramsey_obj" "$ramsey_src"
           python3 - "$ramsey_obj/axioms.log" <<'PYTHON'
           import pathlib, re, sys
@@ -81,6 +83,11 @@ jobs:
                     "PairedThinning.mass_near_mean", "CommonCliqueMarginals.common_weights",
                     "CommonCliqueMarginals.clique_families_common_marginal",
                     "CommonCliqueMarginals.clique_families_common_marginal_unequal")
+          names += ("ThresholdClone.small_of_high", "ThresholdClone.cap_of_threshold_clones",
+                    "ThresholdClone.weighted_clique_cap", "ThresholdClone.layer_count_bound",
+                    "ThresholdClone.sum_nonpos_of_cliques", "ThresholdClone.uniform_mem_convexHull",
+                    "RamseyUniformFactor.noProfitableBlowup_of_ramsey",
+                    "RamseyUniformFactor.uniform_mem_convexHull_of_ramsey")
           for name in names:
               match = re.search(r"'Erdos77\." + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
               if "'Erdos77." + name + "' does not depend on any axioms" in log:
