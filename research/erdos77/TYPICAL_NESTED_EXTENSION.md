@@ -54,3 +54,22 @@ $$
  C\sum_{s>k}\min(s,t)^2 s^{-7/2}=O(k^{-1/2}).
 $$
 Each possible event has at least one future edge. For every finite top level the asymmetric local lemma, with weights twice the individual conditional probabilities, gives a simultaneous completion. The finite completions form a finitely branching tree when restricted to earlier prefixes. An infinite branch supplies the required single coloring. All probability assertions about the seed precede this existence argument. It supplies no efficient sampler for the valid seed or its completions.
+
+## How often does a fair one-step completion succeed?
+
+Put $h=k+1$, $N=N_h$, and $\mu_t=\binom{N_t}{t}p_t$. For a valid seed $H$ let $Z(H)$ be the probability that independently coloring its unassigned pairs on $[N]$ gives a valid upper host. Under the uniform valid seed law,
+$$
+ -\frac{\ln Z(H)}{\mu_h}\ \longrightarrow\ 2\qquad\text{in probability}.
+$$
+In particular an extendible seed typically has a doubly exponentially small success probability on one blind trial. The count of its labeled valid completions is $2^{\binom N2-\binom m2}Z(H)$.
+
+For the upper bound on $Z$, write $q_t$ for the probability a fair coloring on $N_t$ avoids monochromatic $K_t$. At each single level $\log q_t=-(2+o(1))\mu_t$ by the one-level dependency estimates in the reverse sampling proof. Conditioning in the other order gives
+$$
+ \mathbb E_H Z(H)
+ =q_h\,\frac{\Pr([m]\text{ valid at }k\mid[N]\text{ valid at }h)}{q_k}.
+$$
+The numerator in this fraction has log $-(2+o(1))\mu_k$ by the fixed-set estimate there. Since $\mu_h\sim2\mu_k$, Markov's inequality gives $Z(H)\le\exp[-(2-\epsilon)\mu_h]$ with high probability for every fixed $\epsilon>0$.
+
+For the lower bound, sum the conditional event probabilities over all upper cliques and both colors. With high probability this sum is at most $(2+o(1))\mu_h$. Indeed the proof for at most $0.99h$ planted vertices applies with **no fixed endpoints**, with reference sum $2\mu_h$ in place of $w_h$. For $i$ shared vertices the possible edge gain is then only $2^{\binom i2}$, and the same $k$th moment bounds the chance of exceeding $(1+k^{-1/3})2\mu_h$ by $o(1)$. For the remaining supports the first moment is $O(\mu_h e^{-h/4})$ by the planted-position bound and the comparison of planted laws.
+
+On the same high-probability event, the sum of probabilities of neighbors of any constraint is at most $\eta=O(h^2h^{-7/2})=o(1)$, and each individual probability is $o(1)$ since each possible clique involves a future pair. If $u$ is a constraint's probability, assign it weight $(1+2\eta)u$. For all large $k$, the neighboring product is at least $1-(1+2\eta)\eta\ge1/(1+2\eta)$. The local-lemma product lower bound for avoiding every constraint therefore gives $Z(H)\ge\exp[-(2+o(1))\mu_h]$ as claimed. [Fixed-set and single-level estimates](CONSECUTIVE_RESTRICTIONS.md)
