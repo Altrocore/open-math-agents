@@ -48,26 +48,40 @@ def star_second_moment_bound(t, m):
     return upper_error / (1 - upper_error) + 2 * lower_error
 
 
-def resampling_bounds(t, m):
-    """Bound the exceptional old-host fraction and mean updates on good hosts."""
-    _, mono_probability, neighbors, weight, _ = clique_parameters(t, m)
+def resampling_bounds(t, first_m, last_m):
+    """Bound qualifying-host errors uniformly from first_m through last_m."""
+    assert first_m <= last_m
+    _, mono_probability, neighbors, weight, _ = clique_parameters(t, last_m)
     r = t - 1
-    expected_violations = mono_probability * comb(m, r)
-    rooted_sets = comb(m - 1, r - 1)
+    expected_violations = mono_probability * comb(last_m, r)
+    rooted_sets = comb(first_m - 1, r - 1)
+    # Adding positions outside the first fixed r-set decreases the intersection
+    # size stochastically when the second rooted r-set is sampled uniformly.
     rooted_overlap = Fraction(sum(
-        comb(r - 1, j - 1) * comb(m - r, r - j) * (1 << comb(j, 2))
+        comb(r - 1, j - 1) * comb(first_m - r, r - j) * (1 << comb(j, 2))
         for j in range(1, r + 1)
     ), rooted_sets)
     one_support_load = (neighbors + 1) * weight
     assert 2 * one_support_load < 1
-    mean_rooted_weight = r * expected_violations / m
-    bad_fraction = ((4 * r) ** 2 * m * mean_rooted_weight ** 2
-                    * rooted_overlap / (1 - 2 * one_support_load))
+    rooted_square_sum = ((r * expected_violations) ** 2 * rooted_overlap
+                         / (first_m * (1 - 2 * one_support_load)))
+    bad_fraction = (4 * r) ** 2 * rooted_square_sum
     assert 0 <= bad_fraction < 1
     event_weight = Fraction(2, 1 << r)
-    mean_updates = (2 * expected_violations
-                    / ((1 - event_weight) * (1 - one_support_load) * (1 - bad_fraction)))
-    return bad_fraction, mean_updates
+    old_mean_bound = expected_violations / (1 - one_support_load)
+    mean_updates = 2 * old_mean_bound / ((1 - event_weight) * (1 - bad_fraction))
+
+    # Upper bound log E[S] via the lower conditional hazard at order m+1.
+    _, _, new_neighbors, new_weight, new_overlap = clique_parameters(t, last_m + 1)
+    correction = 1 - 2 * (new_neighbors + 1) * new_weight
+    assert correction > 0
+    assert new_overlap < correction
+    log_mean_star_upper = -mono_probability * comb(first_m, r) * (1 - new_overlap / correction)
+    conditional_tv = (log_mean_star_upper + bad_fraction / (1 - bad_fraction)
+                      + (old_mean_bound + 4 * rooted_square_sum)
+                      / ((1 - event_weight) * (1 - bad_fraction)))
+    assert conditional_tv >= 0
+    return bad_fraction, mean_updates, conditional_tv
 
 
 def outward_decimal(value, places, upper=False):
@@ -91,11 +105,21 @@ if __name__ == "__main__":
         high = outward_decimal(upper, 9, upper=True)
         assert (low, high) == (expected_low, expected_high)
         print(f"t={t} m={m}  [{low}, {high}]")
-    max_bad_fraction = 10000 * star_second_moment_bound(128, cases[-1][1])
+    moment_error = star_second_moment_bound(128, cases[-1][1])
+    max_bad_fraction = 10000 * moment_error
     assert max_bad_fraction <= Fraction(77162, 10 ** 10)
     print("Fraction of old 128-avoiders outside a 1 percent relative star error "
           f"is at most {outward_decimal(max_bad_fraction, 10, upper=True)}")
-    bad_hosts, updates = resampling_bounds(128, cases[-1][1])
+    first_m = cases[-1][1]
+    last_m = first_m + 99
+    bad_hosts, updates, conditional_tv = resampling_bounds(128, first_m, last_m)
     assert bad_hosts <= Fraction(3110, 10 ** 10) and updates <= Fraction(524201228, 10 ** 6)
     print(f"Star resampling: exceptional host fraction <= {outward_decimal(bad_hosts, 10, upper=True)}"
           f", mean updates on other hosts <= {outward_decimal(updates, 6, upper=True)}")
+    # The moment error terms (load and conditional overlap) increase with order.
+    assert star_second_moment_bound(128, last_m) < Fraction(1, 35001 ** 2)
+    old_marginal_tv = Fraction(1, 70000)
+    total_tv = 2 * bad_hosts + conditional_tv + old_marginal_tv
+    assert total_tv < Fraction(1, 10000)
+    print(f"Each of 100 steps has total variation error <= {outward_decimal(total_tv, 9, upper=True)}"
+          f"; cumulative bound <= {outward_decimal(100 * total_tv, 7, upper=True)}")
