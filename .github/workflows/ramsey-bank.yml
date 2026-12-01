@@ -51,7 +51,7 @@ jobs:
           case "${{ matrix.certificate }}" in
             base)     script=verify.py; args=("$cd3/certificate.json") ;;
             nested)   script=verify_nested.py; args=() ;;
-            improved) script=improved_diagonal.py; args=(--window1000) ;;
+            improved) script=improved_diagonal.py; args=(--window1000 --tightened-root) ;;
           esac
           for checker in A B; do
             python -I "$cd3/$script" "$checker" quant "$RUNNER_TEMP/zbs.json" "${args[@]}" --write-delta "$RUNNER_TEMP/delta.json"
