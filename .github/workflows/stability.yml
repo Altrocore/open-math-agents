@@ -75,7 +75,9 @@ jobs:
                     "DiagonalCertificate.Nested.consequences_of_bank_bound",
                     "DiagonalCertificate.Nested.uniform_subsequence_bound",
                     "DiagonalCertificate.Refined.exp_exponent_lt",
-                    "DiagonalCertificate.Refined.consequences_of_bank_bound")
+                    "DiagonalCertificate.Refined.consequences_of_bank_bound",
+                    "DiagonalCertificate.Tightened.exp_exponent_lt",
+                    "DiagonalCertificate.Tightened.consequences_of_bank_bound")
           names += ("AnchorCount.deletion_bound", "AnchorCount.anchor_count",
                     "AnchorCount.exists_large_codegree", "ReservoirExtraction.exists_reservoir",
                     "ReservoirExtraction.IsReservoir.card_le_at_difference",

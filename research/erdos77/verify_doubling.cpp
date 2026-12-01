@@ -10,7 +10,12 @@
 
 using Int = std::int64_t;
 using Wide = __int128_t;
-constexpr int D = 96, bins = 96, N = 2 * D;
+#ifndef ERDOS77_CHECKPOINT_GRID
+constexpr int D = 96, N = 2 * D;
+#else
+constexpr int D = 160, N = 300;
+#endif
+constexpr int bins = 96;
 constexpr Int scale = 100000000, log_scale = 1000000000000;
 constexpr Int infinity = 100 * scale;
 using Table = std::array<std::array<Int, N+1>, N+1>;
@@ -25,7 +30,7 @@ struct Interval { Int lo, hi; };
 
 // 2 atanh(num/den) for 0 <= num/den <= 1/3, at log_scale.
 Interval log_series(Int num, Int den) {
-    Int z_lo = num*log_scale/den, z_hi = ceil_ratio(Wide(num)*log_scale, den);
+    Int z_lo = Wide(num)*log_scale/den, z_hi = ceil_ratio(Wide(num)*log_scale, den);
     Int z2_lo = Wide(z_lo)*z_lo/log_scale, z2_hi = ceil_ratio(Wide(z_hi)*z_hi, log_scale);
     Int l = z_lo, u = z_hi, lower = 0, upper = 0;
     for (int j=1; j<=31; j+=2) {
@@ -137,6 +142,7 @@ Table bounds(Int seed, const std::vector<Interval>& logs, const Costs& costs,
     return f;
 }
 
+#ifndef ERDOS77_CHECKPOINT_GRID
 void check(const Table& f, Int seed, int upto, int numerator, int denominator,
            bool uniform, const std::vector<Interval>& logs) {
     Int max_rate = uniform ? seed : ceil_ratio(Wide(D)*f[upto][upto],upto);
@@ -169,3 +175,4 @@ int main() {
     std::cout << "Seed 2.11\n";
     check(f,seed,2*D,33,10,false,logs);
 }
+#endif

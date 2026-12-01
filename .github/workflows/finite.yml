@@ -5,6 +5,8 @@ on:
     paths:
       - 'research/erdos77/*.py'
       - 'research/erdos77/verify_doubling.cpp'
+      - 'research/erdos77/verify_checkpoint_envelope.cpp'
+      - 'research/erdos77/checkpoint_gaps.hpp'
       - 'research/erdos77/certificates/ma1660_*.json'
       - 'research/erdos77/certificates/uniform_clique_catalogue.json'
       - 'research/erdos77/certificates/mckay_r55_42some.g6'
@@ -38,6 +40,10 @@ jobs:
         run: |
           c++ -std=c++17 -O2 -Wall -Wextra research/erdos77/verify_doubling.cpp -o "$RUNNER_TEMP/check-doubling"
           "$RUNNER_TEMP/check-doubling"
+      - name: Check the one-sided and two-sided Ramsey bounds
+        run: |
+          c++ -std=c++17 -O2 -Wall -Wextra research/erdos77/verify_checkpoint_envelope.cpp -o "$RUNNER_TEMP/check-checkpoints"
+          "$RUNNER_TEMP/check-checkpoints"
       - name: Check matched-clique transfer inequalities and scale bounds
         run: python3 -I research/erdos77/verify_matched_transfer.py
       - name: Check the weighted clique transfer against the pinned off-diagonal source
