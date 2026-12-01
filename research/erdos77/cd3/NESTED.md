@@ -62,6 +62,6 @@ python3 -I verify_nested.py A quant zbs.json
 .replay/bin/python -I verify_nested.py B quant zbs.json
 ~~~
 
-The default replay uses the refined root. Pass `--original` to replay the original nested root and profiles. The refined route and its 28 appended profiles passed the exact rational route checks.
+The default replay uses the refined root. Pass `--original` to replay the original nested root and profiles. Both native programs accepted the refined root with 301 route cells and 52,868 auxiliary cells. They agreed byte for byte on the native delta with SHA-256 `bae5528d1c4822ee60ea4f5637967f703018211bcc7bef559dbd85741b7dddba`. [Remote rational and interval checker log](https://github.com/Altrocore/open-math-agents/actions/runs/46688043834)
 
 The Lean endpoint states the decimal exponential comparisons for both certificates and checks the deduction of the limsup from the finite Ramsey bound, and the deduction of uniform subsequence bounds from a general cross-scale implication. The finite bank bound and the combinatorial extraction remain mathematical inputs to those deductions. [Lean endpoint](Endpoint.lean)
