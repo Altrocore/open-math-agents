@@ -95,3 +95,18 @@ $$
 The first identity follows because every coloring on $R(t,t)-1$ vertices has positive probability and at least one such coloring avoids the clique. Every ordering contains one by length $R(t,t)$. Erdős #77 asks for the growth rate of these essential suprema. The almost-sure rate allows exceptional prefixes at each finite $t$.
 
 When $\Lambda<1$, the individual color clique numbers also have almost-sure limits after division by $\log n$. In color $U$ the limit is $2/\log(1/D_\infty(U))$. The same partition supplies $\eta>0$ inside each part, so $D_\infty(U)\ge\eta$. Apply the occurrence argument to a tuple approaching that color's own $D_s(U)$, and the avoidance argument to its own first moment.
+
+## Limits of large finite Ramsey witnesses
+
+Consider a sequence of finite colorings avoiding a monochromatic $K_h$ with orders $n_h\ge e^{a h}$ and $h\to\infty$. Pass to any subsequence with cut limit $W$. The density profiles in the CD3 bank imply the following explicit restrictions on the almost-sure first-hit base of a sample from $W$. These statements use the analytic bank theorem as an additional hypothesis.
+
+| Host exponent $a$ | Profile index in nested.json | Density threshold $p$ | Certified exponent $z$ at ratio one | Interval for $\lim_t\tau_t^{1/t}$ |
+| ---: | ---: | ---: | ---: | :--- |
+| 1.2472 | 477 | 0.500049001 | 1.247197268618 | $[1/\sqrt{0.500049001},\sqrt2]$ |
+| 1.24721613 | 475 | 0.500009001 | 1.247213786907 | $[1/\sqrt{0.500009001},\sqrt2]$ |
+
+Indeed any vertex subset of size at least a fixed positive fraction of $n_h$ has both color densities below $p$ eventually. A denser color would give a monochromatic $K_h$ in that set once its size exceeds $\lceil C e^{zh}\rceil$, since $z<a$. This transfers to every positive-measure square $A^2$ of the cut limit: its mean in either color is at most $p$. For precision, after cut relabeling let each finite vertex be selected independently with probability equal to the fraction of its cell lying in $A$. The subset size divided by $n_h$ converges in probability to $|A|$, and its rescaled edge sum converges to the graphon's integral on $A^2$. The variance is $O(1/n_h)$ after scaling since disjoint vertex pairs are independent. A violation in the limit would give a violating finite subset. [Nested profiles](cd3/nested.json) · [Bank theorem and provenance](cd3/README.md) · [Cut convergence and sampling](https://arxiv.org/abs/math/0702004)
+
+For any fixed $s$, localize a typical near-optimal tuple for $D_s(U)$ on disjoint equal-length intervals. On the square of their union the off-diagonal rectangles have total relative weight $1-1/s$. Their average tends to the arithmetic mean of the tuple's edge probabilities, which is at least their geometric mean. Nonnegativity on the diagonal rectangles yields $p\ge(1-1/s)D_s(U)$. Thus $\Lambda\le p$. In the second row the lower endpoint exceeds $1.41420083$. The finite hosts are taken to their limit before the sample threshold grows; a separate counting argument gives a quantitative finite-host comparison for specified ranges of proportional indices. [Finite-host sampling window](FINITE_HOST_SAMPLING_WINDOW.md)
+
+Above the exact sampling threshold, vertex-disjoint cliques and resilience to sparse edge changes follow by controlling the candidate distributions in all large residual subsets. With a fixed finite list of types, allowing their weights to vary exponentially with the threshold changes the formula. [Clique packings and edge changes](GRAPHON_CLIQUE_PACKING_RATE.md) · [Varying type probabilities](VARYING_TYPE_SAMPLING.md)

@@ -30,6 +30,8 @@ jobs:
         run: |
           python3 -I research/erdos77/verify_hard_cuts.py
           python3 -I research/erdos77/verify_spencer_planting.py
+      - name: Check the three finite-host sampling windows
+        run: python3 -I research/erdos77/verify_finite_sampling_window.py
       - name: Replay predictable cuts and terminal extensions
         run: python3 -I research/erdos77/verify_predictable_cuts.py
       - name: Check diagonal Ramsey bounds over the doubling interval
