@@ -7,7 +7,9 @@ $$
 $$
 for an absolute constant $C$. In particular $A_k^{1/k}/R(k,k)^{1/k}\to1$, even if the Ramsey roots oscillate. The restricted and unrestricted problems have exactly the same subsequential limits, and an explicit limiting value for either sequence transfers to the other.
 
-The lower bound follows from an induced extension: **every** largest $k$-avoiding coloring embeds, with all its edges intact, in an explicitly constructed asymmetric coloring avoiding $K_{k+2}$ after the addition of $O(\sqrt k)$ vertices. The proof also applies to any $k$-avoiding coloring to which no vertex can be added at the same threshold. The constant-factor comparison then follows by applying twice the bounded consecutive-ratio theorem to complete graphs. [Conlon, Fox and Sudakov, Lemma 5.5 and the following remark](https://people.math.ethz.ch/~sudakovb/essays-in-combinatorics3.pdf)
+A sharper construction gives $O(k^{1/5})$ added vertices at the same allowance, and a matching exponent under a per-vertex constraint on the new edges. [Sharp extension cost](SPLIT_PARTITION_GROWTH.md)
+
+The elementary lower bound follows from an induced extension: **every** largest $k$-avoiding coloring embeds, with all its edges intact, in an explicitly constructed asymmetric coloring avoiding $K_{k+2}$ after the addition of $O(\sqrt k)$ vertices. The proof also applies to any $k$-avoiding coloring to which no vertex can be added at the same threshold. The constant-factor comparison then follows by applying twice the bounded consecutive-ratio theorem to complete graphs. [Conlon, Fox and Sudakov, Lemma 5.5 and the following remark](https://people.math.ethz.ch/~sudakovb/essays-in-combinatorics3.pdf)
 
 ## Distinguishing the old vertices
 
