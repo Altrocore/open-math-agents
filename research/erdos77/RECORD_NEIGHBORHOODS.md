@@ -114,3 +114,23 @@ $$
 Here $e_t-e_{t-d}\le td$. The ratio is exponentially small uniformly for $t\le k$. For every sequence $t\to\infty$ in that range, taking $e_t$-th roots gives the same upper bound $q+o(1)$, proving (6) at $t=k$. Thus the obstruction persists over a growing range of sizes in genuinely extremal finite colorings. The [fixed-graphon limit](GRAPHON_CLIQUE_LIMIT.md) can coexist with this gap.
 
 For any fixed $C>0$, the same recursion works up to $t\le Ck$ after increasing $q=q(a,C)<1$ so that $-C\log q<a/2$. Thus along every subsequence with $t/k$ bounded and $t\to\infty$ the root stays bounded away from one. In the other direction the binomial Ramsey bound gives $n\le4^{h_k}\le4^k$, hence $h_k\ge ak/\log4$. For a balanced allocation of $t$ positions on a monochromatic clique of size $h_k$, the number of within-class pairs is at most $t^2/(2h_k)+h_k/2$ by rounding the equal occupancies to integers. Prescribing the labels costs $n^{-t}$. The logarithm of the normalized root is therefore at least $-O_a(k/t+1/k)$ for $t\ge k$. This proves (7), including its uniformity over the given hosts.
+
+## The next term recovers the finite Ramsey order
+
+At sample sizes $t/k\to\infty$, equation (7) gives a limiting root of one. The first-order correction still contains the order of the original graph. For any finite coloring $H$ of order $n$ with largest monochromatic clique size $h$, let $W_H$ use fair edges inside its $n$ equal classes as above. For $t\ge h$, put $B_h(t)=(\log 2)(t^2/h-t)/2$. Then
+$$
+ \frac{2^{-h/8}}{(t+1)^h}\left(\frac hn\right)^t e^{-B_h(t)}
+ \ \le\ p_t(W_H)\ \le\
+ 2\binom nh\left(\frac hn\right)^t e^{-B_h(t)}. \tag{8}
+$$
+For the upper bound, labels compatible with one color occupy at most $h$ classes, and are therefore contained in some set of $h$ classes. Each such event has probability $(h/n)^t$. On compatible labels the probability of the required internal edges is at most $e^{-B_h(t)}$ by the sum of squared occupancies. Sum over the two colors. For the lower bound, require all labels to come from one fixed monochromatic $h$-clique. Conditional on this event, a particular balanced occupancy vector has probability at least $(t+1)^{-h}$. It maximizes the multinomial mass among the at most $(t+1)^h$ occupancy vectors. If $u$ is the fractional part of $t/h$, the sum of squared deviations from $t/h$ in this balanced vector is $hu(1-u)\le h/4$. Its internal edge cost is at most $B_h(t)+(h/8)\log 2$. This proves (8).
+
+Define $m(k,t)$ as the minimum of $p_t(W_H)$ over both-color $K_k$-avoiding finite colorings $H$ which contain a monochromatic $K_{k-1}$. This definition does not require a largest witness as input. The family is finite up to isomorphism. Any largest witness belongs to it: adding a vertex joined to everyone in red creates a red $K_k$, so there was already a red $K_{k-1}$. Write $h=k-1$. For every $t\ge k$,
+$$
+ \frac{-\log m(k,t)-B_h(t)}{kt}
+ =\frac{\log(M_k/h)}{k}
+ + O\!\left(\frac{k}{t}+\frac{\log(t+1)}{t}\right). \tag{9}
+$$
+Indeed, the lower bound in (8) holds with $n$ replaced by $M_k$ for every eligible coloring. The upper bound in (8) can be evaluated on an $M_k$-vertex extremizer. Its overhead has logarithm at most $\log 2+h\log M_k=O(k^2)$ by the binomial Ramsey bound. Dividing by $kt$ gives (9). For $t=k^2$ the error in (9) is $O(1/k)$.
+
+In particular, along **any** choice $t/k\to\infty$, the lower and upper limits of the left-hand side of (9) are exactly those of $k^{-1}\log R(k,k)$. To settle the original problem by this route one still needs an independent estimate of the minimum $m(k,t)$ at precision $o(kt)$ in its logarithm. The fixed-graphon convergence theorem supplies the quadratic term only.
