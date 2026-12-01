@@ -55,7 +55,11 @@ There is also a chromatic-number consequence. If every edge is absent with proba
 
 ## Relation to earlier bounds
 
+A second estimate also recovers the logarithm-of-logarithm correction and the sharp loss as the average degree of the dependency graph grows. A signed construction attains the bound for a specified color. [Second-order threshold](DEPENDENT_CLIQUE_THRESHOLD.md) · [Matching example](DEPENDENT_CLIQUE_EXAMPLE.md)
+
 Brody and Sanchez proved that homogeneous edge marginal $p\in(0,1/4)$ and maximum dependence $d=n^{o(1)}$ guarantee a clique of order $(1-o(1))\log_{1/p}n$. Their Theorem 17 also treats growing $d$ and varying $p$. [Brody and Sanchez, Theorem 17](https://drops.dagstuhl.de/storage/00lipics/lipics-vol040-approx-random2015/LIPIcs.APPROX-RANDOM.2015.606/LIPIcs.APPROX-RANDOM.2015.606.pdf)
+
+Fox announced the leading coefficient $2$ in an overlapping model in which the exceptions to independence for each edge form a bounded-degree graph on the original vertices. That condition can allow a linear number of exceptional edges. Here the hypothesis controls the mean number of exceptions per edge and allows individual exception graphs with high vertex degrees. [Fox, Stanford talk on joint work with Conlon, Pham and Yepremyan](https://statistics.stanford.edu/events/independence-random-graph-models) · [Description of the exception graphs in Section 6](https://arxiv.org/html/2412.21194v1#S6)
 
 Brody, Devlin, Dudeja and Rivkin give a subgraph-containment estimate $10\Phi(H)$ that applies to growing $H$. For $H=K_r$, fixed $p\in(0,1)$ and $d=n^{o(1)}$, their formula already guarantees one clique when $r\le(2-\epsilon)\ln n/\ln(1+1/p)$. Indeed a subgraph with $v$ nonisolated vertices has an edge cover of size at most $v$. Summing its edge weights over all subgraphs on a fixed support gives at most $(1+1/p)^{\binom v2}$. Thus their sum is at most
 $$

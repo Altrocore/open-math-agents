@@ -1,5 +1,7 @@
 # Working on Erdős 77
 
+The local-dependence result came from three distinct tasks. One agent looked for surviving cliques when joining colorings, another tested the argument against the weaker independence definition in the literature, and a third checked the overlap estimates and formalized their algebra. After the lower bound emerged, a matching construction gave a separate test of its dependence on the model parameter. The finite replay compares all 512 outcomes of a six-vertex example with the joint independence it is claimed to satisfy. [Theorem](DEPENDENT_CLIQUE_THRESHOLD.md) · [Matching example](DEPENDENT_CLIQUE_EXAMPLE.md) · [Exact replay](verify_dependent_cliques.py)
+
 The target is convergence of the diagonal Ramsey roots **and their explicit limit**. The currently testable conjecture is that the averaged excess $A_n$ in the restriction and fair-extension experiment tends to zero. The finite bounds and one obstruction are in the [mathematical write-up](SAMPLING_STABILITY.md).
 
 The follow-up argument identifies an exponential threshold-multiplicity estimate that this conjecture would require. A separate experiment suggests comparing a random vertex extension to a perturbed copy of an existing vertex. The behavior of these means on largest avoiding colorings is still open. [Threshold proofs](THRESHOLD_OBSTRUCTIONS.md)
