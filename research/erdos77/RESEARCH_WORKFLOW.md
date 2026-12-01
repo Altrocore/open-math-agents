@@ -107,3 +107,7 @@ Inspect later runs with the following command.
 ~~~sh
 gh run list --repo Altrocore/open-math-agents --branch codex/erdos77-sampling-stability
 ~~~
+
+## Checking predictable cuts
+
+Three independent tasks looked for limits on how large Ramsey colorings can be assembled, checked the probabilistic arguments, and attacked the passage from two blocks to three. A finite inequality from the resulting proof was isolated for Lean. A standard-library Python replay checks the two incidence counts and clique deletion on all balanced cuts obtained by omitting a vertex of the 17-vertex Paley graph, in both colors, and checks the terminal extension counts for the five-cycle. These checks run on the public fork when the corresponding files change. One remaining difficulty is that a pair of large common neighborhoods can have a much larger error density after conditioning. The three-block result specifies how fast the original density must decrease to pay for that loss. [Two-block theorem](PREDICTABLE_CUTS.md) · [Three-block theorem](THREE_DENSE_BLOCKS.md) · [Communication on many block pairs](BLOCK_COMMUNICATION.md) · [Terminal extension probabilities](TERMINAL_EXTENSION.md) · [Finite replay](verify_predictable_cuts.py) · [Lean counting lemmas](RichCut.lean)

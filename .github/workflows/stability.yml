@@ -61,7 +61,7 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
-            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension; do
+            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
             lean -j1 --root="$2" -o "$1/ThresholdClone.olean" "$2/ThresholdClone.lean" | tee -a "$1/axioms.log"
@@ -99,6 +99,7 @@ jobs:
           names += tuple("SwitchCloneBound." + lemma for lemma in
                          ("normalize_copied_row", "switchedColor_same", "Cotree.order_le_rank_product",
                           "one_parity_bound", "two_parity_bound"))
+          names += ("RichCut.sum_commonCount_eq_sum_degree_pow", "RichCut.dependentRandomChoice_count")
           names += tuple("RichExtension." + lemma for lemma in
                          ("splitCell_partition", "validRoots_card", "mem_validRoots_iff", "exists_valid_split"))
           names += tuple("PanelCorrelation." + lemma for lemma in
