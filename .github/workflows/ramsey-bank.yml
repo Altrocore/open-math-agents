@@ -13,6 +13,10 @@ jobs:
   certificate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        certificate: [base, nested, improved]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,21 +47,15 @@ jobs:
       - name: Verify the source tables and replay both upstream checkers
         run: |
           python -I quant/research/tier2/ramsey-zbs/search/parse_zbs.py zbs/Solutions/P06/P0r12/T.lean "$RUNNER_TEMP/zbs.json"
-          replay() {
-            local script="$1" delta="$2"
-            shift 2
-            for checker in A B; do
-              python -I "$script" "$checker" quant "$RUNNER_TEMP/zbs.json" "$@" --write-delta "$delta" || return 1
-            done
-          }
           cd3=research/erdos77/cd3
-          replay "$cd3/verify.py" "$RUNNER_TEMP/delta.json" "$cd3/certificate.json" &
-          base_pid=$!
-          replay "$cd3/verify_nested.py" "$RUNNER_TEMP/nested-delta.json" &
-          nested_pid=$!
-          status=0
-          wait "$base_pid" || status=1
-          wait "$nested_pid" || status=1
-          exit "$status"
+          case "${{ matrix.certificate }}" in
+            base)     script=verify.py; args=("$cd3/certificate.json") ;;
+            nested)   script=verify_nested.py; args=() ;;
+            improved) script=improved_diagonal.py; args=() ;;
+          esac
+          for checker in A B; do
+            python -I "$cd3/$script" "$checker" quant "$RUNNER_TEMP/zbs.json" "${args[@]}" --write-delta "$RUNNER_TEMP/delta.json"
+          done
       - name: Check the three-cell extension to the 365-fold window
+        if: matrix.certificate == 'nested'
         run: python -I research/erdos77/cd3/verify_window365.py

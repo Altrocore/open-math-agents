@@ -10,6 +10,8 @@ Consequently $\limsup_{k\to\infty}R(k,k)^{1/k}\le e^Z<3.480786527$. The original
 
 A subsequent extension gives an upper base of $3.480643504$ and a bound on all clique sizes from $k$ to $300k$ along subsequences whose roots approach $\sqrt2$. [Extension, exact statements and replay](NESTED.md)
 
+The combined certificate lowers the diagonal exponent to $1.247216134592$, giving $\limsup_k R(k,k)^{1/k}<3.480639825$ under the same bank theorem. It reuses 241 previously unused profiles with the certified controls and sources. Their combination gives a 447-cell diagonal route. The previous exponent was $1.247216202842$. The gain in the exponent is $0.000000068250$. Both the finite certificate and its reproducible conversion to the native checker format are public. [Certificate](improved_diagonal.json) · [Replay](improved_diagonal.py)
+
 ## Where the improvement comes from
 
 A source pair $(A,B)$ gives a global bound $R(k,b)\le\lceil C e^{Ak+Bb}\rceil$. It is used as a stopping condition in a diagonal argument. To improve a source at fixed intercept $A$, one must decrease $B$ while retaining an upper bound at every ratio $b/k$. The most useful source here keeps $A=1.08749630155$ and lowers $B$ to $0.31644857$. The corresponding stock pair has $A=1.087496301539$ and $B=0.317154045506$. The gain comes from new profiles near the reflected ratio $k/b=0.42$, where the old supporting line was nearly tight. A pair of density thresholds summing to at most one ensures that one of the two profiles applies. Each interval is checked at every point where either profile changes slope, including reciprocal knots. The source certificate also covers both infinite tails.
