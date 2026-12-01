@@ -46,3 +46,25 @@ $$
 With $j=k-1$, whenever $M_k/M_{k-1}\ge4/3$ this forces deletion of at least one eighth of the vertices in the limit. Such indices have positive lower density. Indeed the ratios are bounded above by an absolute $B$ while $\liminf k^{-1}\ln M_k\ge\ln\sqrt2$. Telescoping the logs gives a lower density at least $(\ln\sqrt2-\ln(4/3))/(\ln B-\ln(4/3))$. The constructive bounds above leave both the convergence and the value asked for in Erdős 77 open. [Conlon, Fox and Sudakov, Lemma 5.5 and its consequence for complete graphs](https://people.math.ethz.ch/~sudakovb/essays-in-combinatorics3.pdf)
 
 The exhaustive replay at $(j,k)=(2,3)$ gives $f=(1,1,2,2,2,3)$ and $D=(1,2,3,3,4,4)$ for orders one through six. The difference is two at order five, equal to $R(2,3)-1$. [Executable replay](verify_split_faces.py)
+
+## A sharp bound inside actual Ramsey colorings
+
+Let an upper host $H$ avoid red $K_{A+1}$ and blue $K_{B+1}$. Write $N(a,b)=R(a+1,b+1)-1$. Suppose a set $S$ is strongly shattered at caps $(a,b)$ on an induced subgraph $U$ of this host. Then
+$$
+ |U|+|S|\le N(a,B)+N(A,b).
+ \tag{3}
+$$
+Indeed set every free vertex red and keep the fixed red vertices. Their union avoids the smaller red clique by legality and the larger blue clique by the upper host condition. Its order is at most $N(a,B)$. Setting every free vertex blue gives the bound $N(A,b)$ for the fixed blue vertices together with $S$. Adding counts every vertex in $U$ once and each vertex of $S$ once more. For $|S|=N(a,b)$ ordinary shattering already implies strong shattering. In particular if $|U|>N(a,B)+N(A,b)-N(a,b)$, the number of legal rows on $U$ is at most $\sum_{d<N(a,b)}\binom{|U|}{d}$ by the sandwich theorem.
+
+For the diagonal step from a true $k$-extremizer to threshold $k-1$, deleting any single vertex always gives at least one legal lower marking. Mark each survivor by the color of its edge to the deleted vertex. At the original maximum a lower marking on the entire host would extend it at threshold $k$, so one is the minimum number of deletions for this task.
+
+If instead all markings of a set of $M_{k-1}$ vertices are to be realizable, (3) shows that the required number of deletions is at least
+$$
+ M_k+M_{k-1}-2\big(R(k-1,k)-1\big).
+ \tag{4}
+$$
+This is a finite comparison between three actual Ramsey numbers. It can apply even when their relative asymptotics are unknown.
+
+At $k=4$ the bound is $17+5-2\cdot8=6$, and it is attained in Paley(17). Color an edge red when its nonzero difference is a quadratic residue modulo 17. Deleting vertex zero gives exactly one legal marking at the triangle threshold on the other 16 vertices. For a shattered five-set the largest possible retained order is 11. To see attainment, fix the induced pentagon $S=\{0,1,3,7,8\}$. The outsider witness test in the [common marking proof](SPLIT_FACE_COUNTS.md) excludes three vertices and gives unique default colors to the other nine. Among each of the two default classes one can retain three vertices with no matching triangle on their union with $S$. The two choices are independent since all other vertices of a matching clique must have the same mark. For instance keep vertices $5,9,16$ fixed blue and $12,14,15$ fixed red. This realizes all $2^5$ assignments on $S$ in an 11-vertex restriction. All 272 induced pentagons are in its orbit under the affine maps $x\mapsto ax+b$ allowing color exchange. The replay checks the orbit, the retained sizes in both colors and the marked 16-vertex restriction. [Finite verification](verify_split_faces.py)
+
+At $k=5$, equation (3) bounds the retained order by $2(R(4,5)-1)-17=31$, so a 42-vertex $(5,5)$-avoider would need at least 11 deletions for such a 17-set. In the 328 known 42-vertex colorings in McKay’s tested file the largest induced $(4,4)$-avoiders have order 14 or 15, which precludes a 17-set even after arbitrary deletions. [Catalogue, witnesses and exhaustive exclusion](CONSECUTIVE_RESTRICTIONS.md)

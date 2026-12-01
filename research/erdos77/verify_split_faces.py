@@ -267,8 +267,90 @@ def check_mixed_hosts():
           "no top face in a monochromatic host")
 
 
+def submasks(mask):
+    sub = mask
+    while True:
+        yield sub
+        if not sub:
+            return
+        sub = (sub - 1) & mask
+
+
+def triangle_free_by_mask(adj):
+    """Test all induced subsets by removing their least vertex."""
+    anchored = [[] for _ in adj]
+    for triangle in clique_masks(adj, 3):
+        bit = triangle & -triangle
+        anchored[bit.bit_length() - 1].append(triangle ^ bit)
+    free = bytearray(1 << len(adj))
+    free[0] = 1
+    for mask in range(1, len(free)):
+        bit = mask & -mask
+        rest = mask ^ bit
+        if free[rest]:
+            free[mask] = not any(rest & pair == pair for pair in anchored[bit.bit_length() - 1])
+    return free
+
+
+def check_paley_host():
+    n = 17
+    residues = {x * x % n for x in range(1, n)}
+    red = graph(n, ((u, v) for u, v in combinations(range(n), 2) if (v - u) % n in residues))
+    blue = complement(red)
+    assert all(not clique_masks(color, 4) for color in (red, blue))
+    red_triangles = clique_masks(red, 3)
+    blue_triangles = clique_masks(blue, 3)
+
+    def avoids(mask, forbidden):
+        return not any(mask & edge == edge for edge in forbidden)
+
+    avoiding = {mask for mask in subsets_of_size(n, 5)
+                if avoids(mask, red_triangles) and avoids(mask, blue_triangles)}
+    support = (0, 1, 3, 7, 8)
+    orbit = {sum(1 << ((a * x + b) % n) for x in support)
+             for a, b in product(range(1, n), range(n))}
+    assert len(avoiding) == pentagons(red) == 272 and avoiding == orbit
+
+    face = sum(1 << x for x in support)
+    red_pairs = clique_masks(red, 2)
+    blue_pairs = clique_masks(blue, 2)
+    both = red_default = blue_default = 0
+    for v in bits(((1 << n) - 1) ^ face):
+        forces_blue = not avoids(face & red[v], red_pairs)
+        forces_red = not avoids(face & blue[v], blue_pairs)
+        assert forces_red or forces_blue
+        if forces_red and forces_blue:
+            both |= 1 << v
+        elif forces_red:
+            red_default |= 1 << v
+        else:
+            blue_default |= 1 << v
+    assert both.bit_count() == 3
+    group_sizes = (red_default.bit_count(), blue_default.bit_count())
+    assert sorted(group_sizes) == [4, 5]
+    retained_red = max((s for s in submasks(red_default) if avoids(face | s, red_triangles)),
+                       key=int.bit_count)
+    retained_blue = max((s for s in submasks(blue_default) if avoids(face | s, blue_triangles)),
+                        key=int.bit_count)
+    assert retained_red.bit_count() == retained_blue.bit_count() == 3
+    for trace in submasks(face):
+        assert avoids(trace | retained_red, red_triangles)
+        assert avoids((face ^ trace) | retained_blue, blue_triangles)
+
+    # Translation makes every one-vertex deletion equivalent to deleting 16.
+    full = (1 << (n - 1)) - 1
+    red_restricted = tuple(row & full for row in red[:-1])
+    red_free = triangle_free_by_mask(red_restricted)
+    blue_free = triangle_free_by_mask(complement(red_restricted))
+    rows = [marks for marks in range(full + 1) if red_free[marks] and blue_free[full ^ marks]]
+    assert rows == [red[-1]]
+    print(f"Paley(17): {len(orbit)} pentagons in one orbit; default groups {group_sizes}; "
+          "maximum shattered host order 11; one row on deleting a vertex")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("run without -O so certificate assertions are checked")
     check_small_hosts()
     check_mixed_hosts()
+    check_paley_host()
