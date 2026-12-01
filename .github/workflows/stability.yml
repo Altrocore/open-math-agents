@@ -61,7 +61,7 @@ jobs:
             done
             lean "$audit_file" | tee "$1/axioms.log"
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
-            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds; do
+            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
             lean -j1 --root="$2" -o "$1/ThresholdClone.olean" "$2/ThresholdClone.lean" | tee -a "$1/axioms.log"
@@ -94,6 +94,9 @@ jobs:
                           "joined_cliques_card_le", "no_same_color_clique_outside", "module_outside_bound",
                           "quotient_clique_union", "sum_module_clique_ranks_le", "rich_quotient_cap",
                           "descendant_rank_cost", "path_rank_budget", "expensive_descents_bound", "frontier_bound"))
+          names += tuple("SwitchCloneBound." + lemma for lemma in
+                         ("normalize_copied_row", "switchedColor_same", "Cotree.order_le_rank_product",
+                          "one_parity_bound", "two_parity_bound"))
           for name in names:
               match = re.search(r"'Erdos77\." + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
               if "'Erdos77." + name + "' does not depend on any axioms" in log:

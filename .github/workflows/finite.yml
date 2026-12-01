@@ -6,6 +6,7 @@ on:
       - 'research/erdos77/*.py'
       - 'research/erdos77/certificates/ma1660_*.json'
       - 'research/erdos77/certificates/uniform_clique_catalogue.json'
+      - 'research/erdos77/certificates/mckay_r55_42some.g6'
       - 'research/erdos77/*Signature.lean'
       - 'research/erdos77/TwinGrowth.lean'
       - 'research/erdos77/CliqueIncidence.lean'
@@ -33,7 +34,14 @@ jobs:
           python3 -I research/erdos77/verify_clique_factors.py
           python3 -I research/erdos77/verify_catalogue_factors.py
       - name: Check prime subgraphs and exact parameter bounds
-        run: python3 -B research/erdos77/verify_prime_cores.py
+        run: |
+          python3 -B research/erdos77/verify_prime_cores.py
+          python3 -B research/erdos77/verify_prime_extension.py
+      - name: Replay signed vertex copying and antipodal lifts
+        run: |
+          python3 -B research/erdos77/verify_switch_lifts.py
+          python3 -B research/erdos77/verify_critical_switch.py
+          python3 -B research/erdos77/verify_critical_switch.py --catalogue research/erdos77/certificates/mckay_r55_42some.g6
       - name: Check the finite four-clique bound and witness
         run: python3 research/erdos77/verify_critical_four_cliques.py
       - name: Enumerate biased blow-ups and cycle extensions independently
