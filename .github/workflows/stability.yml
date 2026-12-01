@@ -103,7 +103,7 @@ jobs:
           names += tuple("LocalMantel." + lemma for lemma in
                          ("four_mul_sum_edges_le_near_pairs", "near_card_le_offDiag_add_order",
                           "sum_four_edges_le_sum_near_add_diagonal", "normalized_average_bound",
-                          "normalized_distinct_position_bound"))
+                          "normalized_distinct_position_bound", "count_first_pair_relation"))
           names += tuple("RichExtension." + lemma for lemma in
                          ("splitCell_partition", "validRoots_card", "mem_validRoots_iff", "exists_valid_split"))
           names += tuple("PanelCorrelation." + lemma for lemma in

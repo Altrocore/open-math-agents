@@ -2,8 +2,9 @@
 
 from collections import Counter
 from fractions import Fraction
+from functools import cache
 from itertools import combinations, permutations, product
-from math import comb, perm
+from math import comb, factorial, perm
 
 
 def compositions(total, slots):
@@ -228,6 +229,113 @@ def check_forests():
     return len(anchors), len(forests)
 
 
+def position_partition(labels):
+    parts = {}
+    for i, label in enumerate(labels):
+        parts.setdefault(label, []).append(i)
+    return tuple(tuple(part) for part in parts.values())
+
+
+def check_partition_forests():
+    partitions = [()]
+    bells = (1, 2, 5, 15, 52, 203, 877)
+    for k, expected in enumerate(bells, 1):
+        # Restricted-growth sequences enumerate each position partition once.
+        partitions = [p + (v,) for p in partitions for v in range(2 + max(p, default=-1))]
+        assert len(partitions) == expected
+        pairs = list(combinations(range(k), 2))
+        masks, counts = set(), Counter()
+        for labels in partitions:
+            parts = position_partition(labels)
+            rank = k - len(parts)
+            forest = sum(1 << pairs.index((part[0], i)) for part in parts for i in part[1:])
+            decoded, acyclic = partition(k, pairs, forest)
+            assert acyclic and position_partition(decoded) == parts and forest.bit_count() == rank
+            assert forest not in masks
+            masks.add(forest)
+            counts[rank] += 1
+        assert all(count <= comb(len(pairs), rank) for rank, count in counts.items())
+
+
+@cache
+def enumerate_local_completions(k, fixed_red, fixed_blue):
+    # Exhaust the edge colorings on these k positions subject to both masks.
+    full = 2**comb(k, 2) - 1
+    allowed = [g for g in range(full + 1) if g & fixed_red == fixed_red and not g & fixed_blue]
+    return tuple(Fraction(2**comb(k, 2) * allowed.count(g), len(allowed)) for g in (0, full))
+
+
+def check_rooted_blocks(blocks, red, k, j, D):
+    vertices = tuple(v for block in blocks for v in block)
+    n = len(vertices)
+    owner = {v: b for b, block in enumerate(blocks) for v in block}
+    top = Counter()
+    rooted = Counter()
+    attained = False
+    for v in vertices:
+        rest = [x for x in blocks[owner[v]] if x != v]
+        for size in range(2, k + 1):
+            for color in (0, 1):
+                def mono(others):
+                    return all((tuple(sorted((x, y))) in red) == color
+                               for x, y in combinations((v, *others), 2))
+                count = sum(mono(group) for group in combinations(rest, size - 1))
+                ordered = sum(mono(group) for group in permutations(rest, size - 1))
+                assert ordered == factorial(size - 1) * count
+                gain = ordered * 2**comb(size, 2)
+                rooted[v, size, color] = gain
+                top[size, color] = max(top[size, color], gain)
+                assert gain <= D**(size - 1) and (size < j or not gain)
+                attained |= size < j and gain == D**(size - 1)
+    assert attained or D == 0
+
+    weights = {}
+    for support in combinations(vertices, k):
+        masks = [0, 0]
+        for i, (x, y) in enumerate(combinations(support, 2)):
+            if owner[x] == owner[y]:
+                masks[(x, y) in red] |= 1 << i
+        weights[support] = enumerate_local_completions(k, masks[1], masks[0])
+        for color in (0, 1):
+            expected = 0 if masks[1 - color] else 2**masks[color].bit_count()
+            assert weights[support][color] == expected
+
+    example = None
+    anchors = 0
+    total = perm(n - 2, k - 2)
+    for x, y in combinations(vertices, 2):
+        if owner[x] == owner[y]:
+            continue
+        anchors += 1
+        mass = Counter()
+        rest = [v for v in vertices if v not in (x, y)]
+        for extra in permutations(rest, k - 2):
+            sample = (x, y, *extra)
+            parts = position_partition(owner[v] for v in sample)
+            w = weights[tuple(sorted(sample))]
+            for color in (0, 1):
+                mass[parts, color] += int(w[color])
+        for (parts, color), amount in mass.items():
+            rank = k - len(parts)
+            class_product = 1
+            for part in parts:
+                if len(part) > 1:
+                    first = part[0]
+                    class_product *= (rooted[(x, y)[first], len(part), color] if first < 2
+                                      else top[len(part), color])
+            assert amount * (n-k)**rank <= total * class_product <= total * D**rank
+        means = []
+        for color in (0, 1):
+            ordered_mean = Fraction(sum(z for (_, c), z in mass.items() if c == color), total)
+            subset_mean = sum(weights[tuple(sorted((x, y, *g)))][color]
+                              for g in combinations(rest, k - 2)) / comb(n - 2, k - 2)
+            assert ordered_mean == subset_mean <= (1 + Fraction(D, n-k))**comb(k, 2)
+            means.append(ordered_mean)
+        if example is None:
+            example = (x, y, means)
+    return anchors, example
+
+
 if __name__ == '__main__':
     templates = list(triangle_free_templates())
     profiles = [a for w in range(1, 8) for a in compositions(w, 5)]
@@ -246,3 +354,11 @@ if __name__ == '__main__':
     anchors, forests = check_forests()
     print(f"Forest ranks: 1024 position graphs, {forests} separated forests, "
           f"{anchors} anchor placements with 720 injections each.")
+    check_partition_forests()
+    blocks = ((0, 1, 2, 3, 4), (5, 6, 7), (8,), (9,), (10,))
+    red = {(0, 1), (1, 2), (2, 3), (3, 4), (0, 4), *combinations((5, 6, 7), 2)}
+    anchors, (x, y, means) = check_rooted_blocks(blocks, red, k=5, j=4, D=4)
+    assert means == [Fraction(13, 84), Fraction(43, 28)]
+    assert check_rooted_blocks(tuple((x,) for x in range(6)), set(), k=4, j=2, D=0)[1][2] == [1, 1]
+    print(f"Rooted block planting: all {anchors} cross anchors; ({x},{y}) gives mean relative "
+          f"weights blue {means[0]}, red {means[1]}; D=0 singleton case and partition ranks through k=7 passed.")

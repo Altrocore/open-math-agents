@@ -112,10 +112,23 @@ theorem normalized_distinct_position_bound
   refine (div_le_div_of_nonneg_right hcast hdenom).trans_eq ?_
   field_simp [hn.ne', hl.ne', hm.ne']
 
+omit [DecidableEq V] in
+/-- For two distinguished positions sampled independently from the same set,
+each ordered pair of endpoints occurs once for every assignment of the remaining
+positions. This includes coincident endpoints when the relation allows them. -/
+theorem count_first_pair_relation {Rest : Type*} [Fintype Rest]
+    (vertices : Finset V) (rel : V → V → Prop) [DecidableRel rel] :
+    (((vertices ×ˢ vertices) ×ˢ (Finset.univ : Finset Rest)).filter
+      fun sample => rel sample.1.1 sample.1.2).card =
+    ((vertices ×ˢ vertices).filter fun pair => rel pair.1 pair.2).card * Fintype.card Rest := by
+  rw [Finset.filter_product_left (p := fun pair : V × V => rel pair.1 pair.2),
+    Finset.card_product, Finset.card_univ]
+
 #print axioms four_mul_sum_edges_le_near_pairs
 #print axioms near_card_le_offDiag_add_order
 #print axioms sum_four_edges_le_sum_near_add_diagonal
 #print axioms normalized_average_bound
 #print axioms normalized_distinct_position_bound
+#print axioms count_first_pair_relation
 
 end Erdos77.LocalMantel
