@@ -93,4 +93,9 @@ theorem exists_valid_split (link : V → V → Bool) (candidates : Finset V)
   obtain ⟨root, hroot⟩ := Finset.card_pos.mp hpositive
   exact ⟨root, (mem_validRoots_iff link candidates indices cells quota root).mp hroot⟩
 
+#print axioms splitCell_partition
+#print axioms validRoots_card
+#print axioms mem_validRoots_iff
+#print axioms exists_valid_split
+
 end Erdos77.RichExtension
