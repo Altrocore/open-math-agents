@@ -4,7 +4,8 @@ on:
   push:
     branches: [codex/erdos77-sampling-stability]
     paths:
-      - 'research/erdos77/cd3/**'
+      - 'research/erdos77/cd3/*.json'
+      - 'research/erdos77/cd3/*.py'
       - '.github/workflows/ramsey-bank.yml'
 permissions:
   contents: read
@@ -42,9 +43,21 @@ jobs:
       - name: Verify the source tables and replay both upstream checkers
         run: |
           python -I quant/research/tier2/ramsey-zbs/search/parse_zbs.py zbs/Solutions/P06/P0r12/T.lean "$RUNNER_TEMP/zbs.json"
-          for checker in A B; do
-            python -I research/erdos77/cd3/verify.py "$checker" quant "$RUNNER_TEMP/zbs.json" research/erdos77/cd3/certificate.json --write-delta "$RUNNER_TEMP/delta.json"
-            python -I research/erdos77/cd3/verify_nested.py "$checker" quant "$RUNNER_TEMP/zbs.json" --write-delta "$RUNNER_TEMP/nested-delta.json"
-          done
+          replay() {
+            local script="$1" delta="$2"
+            shift 2
+            for checker in A B; do
+              python -I "$script" "$checker" quant "$RUNNER_TEMP/zbs.json" "$@" --write-delta "$delta" || return 1
+            done
+          }
+          cd3=research/erdos77/cd3
+          replay "$cd3/verify.py" "$RUNNER_TEMP/delta.json" "$cd3/certificate.json" &
+          base_pid=$!
+          replay "$cd3/verify_nested.py" "$RUNNER_TEMP/nested-delta.json" &
+          nested_pid=$!
+          status=0
+          wait "$base_pid" || status=1
+          wait "$nested_pid" || status=1
+          exit "$status"
       - name: Check the three-cell extension to the 365-fold window
         run: python -I research/erdos77/cd3/verify_window365.py

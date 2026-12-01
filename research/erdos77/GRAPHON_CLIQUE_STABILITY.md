@@ -96,3 +96,37 @@ for all sufficiently large $i$. Indeed, choose $q<q'<f(P)$. The graphon satisfie
 The window also admits a bound in terms of the cut distance. Set $d_i=\delta_\square(G_i,W)+1/n_i$. The graphon counting lemma for the two colors and the union bound on sampling collisions give $|p_t^{\rm inj}(G_i)-p_t(W)|=O(t^2d_i)$, with an absolute constant. For fixed $0<q<q'<f(P)$ one may take $s_i=\lfloor c\sqrt{\log(1/d_i)}\rfloor$ for any $0<c<\sqrt{2/\log(1/q')}$. Indeed, $t^2d_i/(q')^{e_t}=o(1)$ uniformly up to that size, and the difference between $(q')^{e_t}$ and $q^{e_t}$ absorbs the error for $t\ge T$.
 
 In particular, if $P>1/2$, take $1/2<q<f(P)$ and $A>q^{-1/2}$. Whenever $t=t_i\to\infty$ within this range and $m=\lceil A^t\rceil\le n_i$, the expected number of monochromatic $t$-sets in a uniform $m$-subset is at least $\binom mt q^{e_t}=\exp(\Omega(t^2))$. Here $A$ can be strictly below $\sqrt2$. This applies to any cut-convergent sequence of true Ramsey witnesses. It gives a limitation on sampling followed by a first-moment count of all cliques. Exceptional induced subsets can still avoid every such clique, and the argument gives no prescribed growth rate for $s_i$ relative to the forbidden size of the witness.
+
+## Hereditary density with oscillating clique sizes
+
+For every fixed $C>2$ there is one red-blue coloring of the positive integers for which the largest monochromatic clique size $H_N$ in $[N]$ satisfies
+$$
+\liminf_{N\to\infty}\frac{H_N}{\log_2 N}=2,
+\qquad
+\limsup_{N\to\infty}\frac{H_N}{\log_2 N}=C.
+$$
+For either color, every $S\subseteq[N]$ of size $m\ge2$ has induced edge density
+$$
+\frac12+O_C\!\left(\sqrt{\frac{\log N}{m}}+
+                          \left(\frac{\log N}{m}\right)^2\right)
+$$
+uniformly for all sufficiently large $N$. In particular the error tends to zero whenever $m/\log N\to\infty$.
+
+Start with independent fair colors. Take a sequence $N_j$ growing so fast that $\sum_{i<j}\log N_i=o(\log N_j)$, for instance $N_j=2^{2^{j^2}}$. Force the last $\lfloor C\log_2 N_j\rfloor$ vertices of $[N_j]$ to form a red clique, starting far enough along the sequence that these blocks are disjoint. Let $B_N$ be the union of all forced blocks intersected with $[N]$. Then $|B_N|\le(C+o(1))\log_2 N$: when the last intersecting block ends at $N_j$, one has $N\ge N_j-O_C(\log N_j)$, and earlier blocks contribute $o(\log N_j)$. At $N=\lfloor\sqrt{N_{j+1}}\rfloor$, one has $|B_N|=o(\log N)$.
+
+For the fair colors, Hoeffding's inequality bounds the probability of a density error exceeding $3\sqrt{\log N/m}$ for a fixed $m$-set by $2N^{-9(m-1)}$. Multiply by at most $N^m$ sets and sum over $2\le m\le N$. The result is summable in $N$. The forced edges change each density by at most $\binom{|B_N|}{2}/\binom m2=O_C((\log N/m)^2)$.
+
+At the indices $N_j$, the forced clique gives the claimed lower bound for the upper limit. For the reverse bound, fix $\epsilon>0$ and put $t=\lceil(C+\epsilon)\log_2 N\rceil$. A monochromatic $t$-set has $u$ vertices outside $B_N$ and $v=t-u$ inside, where $u\ge (\epsilon/2)\log_2 N$ eventually. The expected count with such $u,v$ is at most
+$$
+2\binom{|B_N|}{v}N^u2^{-uv-\binom u2}.
+$$
+The count ignores the edges within $B_N$ and uses independence of all the other edges. Since $v+(u-1)/2\ge(t-1)/2$, the bound is $\exp(-\Omega_\epsilon((\log N)^2))$, even after summing over the choices of $u,v$. At the intermediate indices with $|B_N|=o(\log N)$, removing $B_N$ from any clique leaves a clique of the original fair coloring. The fair coloring has no monochromatic clique of size $\lceil(2+\epsilon)\log_2 N\rceil$ eventually, by the first moment bound $2\binom Nt2^{-\binom t2}$ and summability. This proves the upper bound for the lower limit.
+
+For the remaining lower bound, use $N=2^r$ and count red cliques of size $s=\lfloor(2-\epsilon)r\rfloor$ among the $n=N-|B_N|$ unmarked vertices, for fixed $0<\epsilon<1$. If $X$ is their count, comparing two independent uniform $s$-sets gives
+$$
+\frac{\operatorname{Var}(X)}{(\mathbb E X)^2}
+\le\sum_{i=2}^{s}\left(\frac{s^2}{n-s}\right)^i 2^{\binom i2}.
+$$
+Indeed, the probability of an overlap of size at least $i$ is bounded by choosing $i$ vertices from the first set and bounding the probability that the second contains them. Shared edge indicators contribute the factor $2^{\binom i2}$. The sum is at most $\sum_{i\ge2}(O(r^2)2^{-\epsilon r/2})^i$ for large $r$, which is summable. Chebyshev's inequality and the Borel–Cantelli lemma give the lower bound at dyadic indices. Monotonicity gives it at intermediate indices. Intersecting the probability-one events for positive rational $\epsilon$ proves both limit statements.
+
+Under the probability law of this construction, the Shannon entropy of the prefix edge-color vector in bits is $\binom N2$ minus the number of forced edges. Thus normalized entropy tends to one, as at most $O_C((\log N)^2)$ edges are forced. These nested colorings demonstrate that even nearly fair density on all sets much larger than $\log N$, together with asymptotically full normalized entropy of their law, can coexist with oscillating clique sizes. A comparison with the actual Ramsey numbers would require control of the maximum avoiding orders over all colorings.
