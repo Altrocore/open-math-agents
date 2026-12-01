@@ -20,6 +20,10 @@ A uniformly sampled valid coloring at Spencer’s lower-bound order almost alway
 
 Google Research’s controlled comparison of 180 agent configurations found that the benefit of delegation depended on whether tasks could be performed independently. This is why the three workers here had different mathematical outputs to check. The calculation provides a concrete test of the workflow. Its amplification to the actual Ramsey maxima remains open. [Agent scaling study](https://www.research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)
 
+## Symmetries at maximum order
+
+The sequence of maximum orders of asymmetric Ramsey colorings has exactly the same subsequential roots as the unrestricted sequence. Every largest coloring can be made asymmetric with two extra units of clique allowance and $O(\sqrt{k})$ added vertices. In the other direction, the arithmetic of the actual off-diagonal Ramsey orders excludes all but quadratically many large prime automorphism orders at each exact diagonal maximum. At threshold five, the largest coloring with an order-17 automorphism has 36 vertices; there are 16 isomorphism classes. [Asymmetric extension proof](ASYMMETRIC_RAMSEY_ORDERS.md) · [Prime-order restriction, classification and verifier](PRIME_ORDER_SYMMETRY.md)
+
 ## Comparing an extremizer with earlier thresholds
 
 A sufficiently fast rise in the actual Ramsey numbers forces a positive fraction of the intervening indices to have exponentially small probabilities of completing a uniformly labeled avoider to extremal order. A pivot-tree estimate bounds the automorphisms of every avoider and relates those probabilities to the number of nonisomorphic extremizers. At threshold four only $12/6793$ of labeled 15-vertex avoiders extend to order 17, and each such host has two completions among $2^{31}$ possibilities. [Cross-scale counting proof](EXTREMAL_COUNT_TRANSFER.md) · [Symmetry bound](EXTREMIZER_SYMMETRY.md) · [Complete catalogue calculation](EXTREMAL_CATALOGUE_COUNTS.md)
