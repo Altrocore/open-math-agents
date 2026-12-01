@@ -60,6 +60,8 @@ where a zero cap permits no vertex of that mark. On growth exponents alone this 
 
 There is an obstruction to deducing that most of a host with many large-cap rows admits a smaller-cap row. Start with a true extremizer on $t$ vertices for $(a,b)$ and blow each vertex up to a red clique of order $L$. Choosing one red mark per group gives $L^t$ large-cap rows. If a restriction admits caps $(c',d')$, each group retaining more than $c'$ vertices must contribute a blue mark. The indices of these groups have red cap at most $a$ in the original extremizer and blue cap at most $d'$ by the marks. Thus at least $(t-[R(a+1,d'+1)-1])(L-c')$ vertices must be deleted when $L\ge c'$, $d'\le b$. If $1\le d'\le b/2$, joining two smaller extremizers with blue cross edges shows $t\ge 2[R(a+1,d'+1)-1]$. The forced deletion fraction is then at least $(1-c'/L)/2$.
 
+At consecutive thresholds a host with the full upper growth exponent can have vanishing fractional retention. A positive proportion of the leading term guarantees a linear homogeneous subset. The unrestricted retention problem agrees with the Erdős–Rogers function up to an additive constant. [Consecutive restrictions and their sharpness](CONSECUTIVE_SPLIT_RETENTION.md)
+
 ## Exact triangle case
 
 For $a=b=2$ the largest shattered sets have order five. Every five-vertex coloring avoiding both triangles is a pentagon in each color. Indeed both color degrees at every vertex must be two, since three neighbors of one color would form a triangle in the other. Let $\operatorname{ex}(m,C_5,K_3)$ be the largest number of pentagons in a triangle-free graph of order $m$. For every $m\ge5$,

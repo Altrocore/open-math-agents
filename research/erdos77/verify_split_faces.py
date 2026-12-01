@@ -7,7 +7,7 @@ degree classes. No files, packages, or network access are needed.
 
 from collections import Counter
 from itertools import combinations, permutations, product
-from math import prod
+from math import comb, prod
 
 
 def bits(mask):
@@ -73,17 +73,45 @@ def representatives(limit):
         yield n, previous
 
 
-def inspect_rows(red, a, b, t, preferred_center=None):
+def legal_rows(red, a, b):
     n = len(red)
     full = (1 << n) - 1
-    blue = complement(red)
     forbidden_red = clique_masks(red, a + 1)
-    forbidden_blue = clique_masks(blue, b + 1)
-    rows = [
+    forbidden_blue = clique_masks(complement(red), b + 1)
+    return [
         row for row in range(1 << n)
         if not any(row & edge == edge for edge in forbidden_red)
         and not any((full ^ row) & edge == edge for edge in forbidden_blue)
     ]
+
+
+def check_links(red, blue, a, b, center, top):
+    links = {}
+    for face in top:
+        for u in bits(face):
+            links.setdefault(face ^ (1 << u), []).append(u)
+    red_spines = clique_masks(red, a - 1)
+    blue_spines = clique_masks(blue, b - 1)
+    for fixed, candidates in links.items():
+        default_red = bool(center >> candidates[0] & 1)
+        assert all(bool(center >> u & 1) == default_red for u in candidates)
+        matching, opposite, spines = ((red, blue, red_spines) if default_red
+                                     else (blue, red, blue_spines))
+        groups = {}
+        for u in candidates:
+            possible = [s for s in spines if s & (fixed & matching[u]) == s]
+            assert possible, (red, fixed, u)
+            groups.setdefault(possible[0], []).append(u)
+        for group in groups.values():
+            assert all(opposite[u] >> v & 1 for u, v in combinations(group, 2))
+
+
+def inspect_rows(red, a, b, t, preferred_center=None, rows=None):
+    n = len(red)
+    full = (1 << n) - 1
+    blue = complement(red)
+    if rows is None:
+        rows = legal_rows(red, a, b)
     red_witnesses = clique_masks(red, a)
     blue_witnesses = clique_masks(blue, b)
     top = {}
@@ -120,6 +148,7 @@ def inspect_rows(red, a, b, t, preferred_center=None):
     assert i + j == t, (red, center, i, j)
     assert set(top) == {x | y for x, y in product(left, right)}, (red, center, top)
     assert len(top) == len(left) * len(right)
+    check_links(red, blue, a, b, center, top)
     return len(rows), len(top), (i, j, len(left), len(right))
 
 
@@ -150,24 +179,69 @@ def pentagon_blowup(sizes, defaults, altered=None):
     return red, center
 
 
+def independence_by_mask(adj):
+    """The independence number of each induced subgraph (including the empty one)."""
+    full = (1 << len(adj)) - 1
+    independent = [True] + [False] * full
+    rank = [0] * (full + 1)
+    for mask in range(1, full + 1):
+        bit = mask & -mask
+        rest = mask ^ bit
+        independent[mask] = independent[rest] and not (adj[bit.bit_length() - 1] & rest)
+        if independent[mask]:
+            rank[mask] = mask.bit_count()
+        else:
+            rank[mask] = max(rank[mask ^ (1 << u)] for u in bits(mask))
+    return rank
+
+
 def check_small_hosts():
     expected_classes = (1, 2, 4, 11, 34, 156)
     expected_p = (2, 4, 8, 16, 32, 52)
+    expected_f = (1, 1, 2, 2, 2, 3)
+    expected_d = (1, 2, 3, 3, 4, 4)
     for n, family in representatives(6):
         assert len(family) == expected_classes[n - 1]
-        results = [inspect_rows(red, 2, 2, 5) for red in family]
-        p = max(result[0] for result in results)
-        q = max(result[1] for result in results)
-        pentagon_max = max(pentagons(red) for red in family if not clique_masks(red, 3))
+        full = (1 << n) - 1
+        p = q = pentagon_max = 0
+        f = d = inherited = n
+        for red in family:
+            rows = legal_rows(red, 2, 2)
+            count, faces, _ = inspect_rows(red, 2, 2, 5, rows=rows)
+            p, q = max(p, count), max(q, faces)
+            red_ind = independence_by_mask(red)
+            blue_ind = independence_by_mask(complement(red))
+            if not clique_masks(red, 3):
+                pentagon_max = max(pentagon_max, pentagons(red))
+                f = min(f, red_ind[full])
+            if rows:
+                # A partition is just a choice of potential marks on all
+                # vertices. Maximize independently on its two sides.
+                retained = [red_ind[mask] + blue_ind[full ^ mask] for mask in range(full + 1)]
+                d = min(d, max(retained))
+                inherited = min(inherited, min(retained[row] for row in rows))
+            if n >= 5:
+                hom = max(red_ind[full], blue_ind[full])
+                lower_faces = sum(comb(n, i) for i in range(5))
+                assert faces <= count <= faces + lower_faces
+                assert 5 * faces <= comb(n, 4) * comb(4, 1) * hom
+                assert 5 * count <= 5 * lower_faces + comb(n, 4) * 4 * hom
         assert p == expected_p[n - 1], (n, p)
         assert q == pentagon_max
+        assert (f, d) == (expected_f[n - 1], expected_d[n - 1])
+        # R(2,3)=3: a 3-vertex graph either has a blue-complete triple
+        # or a red edge, but the blue edge alone avoids both targets.
+        assert f <= d <= f + 2
+        assert inherited == f
+        if n == 5:
+            assert d == f + 2
         if n >= 5:
             sizes = [n // 5 + (i < n % 5) for i in range(5)]
             red, center = pentagon_blowup(sizes, [True] * 5)
             assert not clique_masks(red, 3)
             assert inspect_rows(red, 2, 2, 5, center)[1] == q == prod(sizes)
         print(f"n={n}: {len(family)} graph classes, P={p}, Q={q}, "
-              f"triangle-free pentagon maximum={pentagon_max}")
+              f"triangle-free pentagon maximum={pentagon_max}, f={f}, D={d}, inherited D={inherited}")
 
 
 def check_mixed_hosts():
