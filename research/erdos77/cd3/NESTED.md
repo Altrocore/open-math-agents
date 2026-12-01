@@ -16,15 +16,18 @@ $$
 | 100 | 1.24719 | 3.48054887 | 1.41423 |
 | 200 | 1.247205 | 3.48060107 | 1.41422 |
 | 300 | 1.247215 | 3.48063588 | 1.414217 |
-| 365 | 1.24721615 | 3.48063988 | 1.4142136 |
+| 365 | 1.24721611 | 3.48063974 | 1.4142136 |
+| 1000 | 1.24721613 | 3.48063981 | 1.4142136 |
 
 The 365-fold row replaces the first interval of the 300-fold schedule. [Additional interval proof and replay](WINDOW365.md)
+
+The 1000-fold row uses 30 further direct profiles. Its schedule has 114 cells and 536 rational height comparisons. The host exponent is $0.000000004592$ below the combined diagonal exponent. The bound applies after any sequence of low roots satisfying the hypothesis above. Whether such a sequence exists remains open. Run the combined replay with `--window1000` to check the native profiles and the integral over the entire range. [Complete schedule](window1000.json) · [Native and rational replay](improved_diagonal.py)
 
 In each row, any sufficiently large coloring on $n\ge e^{ah}$ vertices avoiding a monochromatic $K_h$ has a single ordering whose first $\lfloor b^t\rfloor$ vertices avoid a monochromatic $K_t$ for **every** integer $h/m\le t\le h$. The table gives $m,a,b$. Apply this assertion at $t=k_i$ to a coloring on $R(h)-1$ vertices. If its order reaches $e^{ah}$ at infinitely many eligible $h$, then $r_{k_i}\ge b-o(1)$ on that subsequence. All the specified values of $b$ strictly exceed $\sqrt2$. This proves the displayed uniform bound, including when the index attaining the maximum varies with $i$. The same proof applies to any subsequence for which $\limsup_i r_{k_i}<b$.
 
 If the low subsequence also satisfies $k_{i+1}\le300k_i$ eventually, those intervals cover all sufficiently large integers. The 300-fold row then gives the global bound $\limsup_k r_k\le e^{1.247215}<3.48063588$. With $k_{i+1}\le5k_i$ eventually the fivefold row gives $\limsup_k r_k<3.46876978$. Whether such a subsequence exists is open.
 
-The refined certificate gives $R(h)\le\lceil C e^{Zh}\rceil$ for a constant $C\ge1$, where $Z=1.247216202842$ and $e^Z<3.480640063$. The original nested certificate gave $Z=1.247217191407$ and $e^Z<3.480643504$. This comparison uses the denser color at the diagonal. All rows have $a<Z$ for this earlier certificate. The subsequent unconditional exponent $1.247216134592$ improves on the host exponent in the original 365-fold row. The displayed rows through factor 300 still improve on that unconditional exponent under their low-subsequence hypothesis. [Combined diagonal certificate](README.md) The existence of a subsequence with $r_{k_i}\to\sqrt2$, the convergence of $r_k$, and its exact limit remain open. [Earlier numerical bound and input provenance](README.md)
+The refined certificate gives $R(h)\le\lceil C e^{Zh}\rceil$ for a constant $C\ge1$, where $Z=1.247216202842$ and $e^Z<3.480640063$. The original nested certificate gave $Z=1.247217191407$ and $e^Z<3.480643504$. This comparison uses the denser color at the diagonal. All rows have $a<Z$ for this earlier certificate. The subsequent unconditional exponent $1.247216134592$ improves on the host exponent in the original 365-fold row. Two adjusted breakpoints recover the displayed 365-fold row at $a=1.24721611$. All nine displayed rows now improve on the combined diagonal exponent under their low-subsequence hypothesis. [Combined diagonal certificate](README.md) The existence of a subsequence with $r_{k_i}\to\sqrt2$, the convergence of $r_k$, and its exact limit remain open. [Earlier numerical bound and input provenance](README.md)
 
 ## Controlling the number of cliques
 

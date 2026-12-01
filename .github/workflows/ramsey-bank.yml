@@ -51,11 +51,13 @@ jobs:
           case "${{ matrix.certificate }}" in
             base)     script=verify.py; args=("$cd3/certificate.json") ;;
             nested)   script=verify_nested.py; args=() ;;
-            improved) script=improved_diagonal.py; args=() ;;
+            improved) script=improved_diagonal.py; args=(--window1000) ;;
           esac
           for checker in A B; do
             python -I "$cd3/$script" "$checker" quant "$RUNNER_TEMP/zbs.json" "${args[@]}" --write-delta "$RUNNER_TEMP/delta.json"
           done
       - name: Check the three-cell extension to the 365-fold window
         if: matrix.certificate == 'nested'
-        run: python -I research/erdos77/cd3/verify_window365.py
+        run: |
+          python -I research/erdos77/cd3/verify_window365.py
+          python -I research/erdos77/cd3/recover_window365.py

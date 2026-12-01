@@ -2,9 +2,9 @@
 
 Under the same finite CD3 bank theorem as the existing nested certificate, set
 $$
- a=1.24721615,qquad b=1.4142136>\sqrt{2}.
+ a=1.24721611,qquad b=1.4142136>\sqrt{2}.
 $$
-For all sufficiently large $h$, every red–blue coloring on $n\ge e^{ah}$ vertices avoiding a monochromatic $K_h$ has an ordering whose first $\lfloor b^t\rfloor$ vertices avoid a monochromatic $K_t$ for every integer $h/365\le t\le h$. The host exponent is below the refined diagonal exponent $1.247216202842$. [Underlying bank, refined bound, and nested extraction proof](NESTED.md)
+For all sufficiently large $h$, every red–blue coloring on $n\ge e^{ah}$ vertices avoiding a monochromatic $K_h$ has an ordering whose first $\lfloor b^t\rfloor$ vertices avoid a monochromatic $K_t$ for every integer $h/365\le t\le h$. The host exponent is below the combined diagonal exponent $1.247216134592$. [Underlying bank, refined bound, and nested extraction proof](NESTED.md)
 
 In particular, for any sequence $k_i\to\infty$ with $\limsup_i R(k_i,k_i)^{1/k_i}<b$,
 $$
@@ -18,8 +18,8 @@ In the 300-fold schedule, replace the first cell, which ends at $x=0.000055$, by
 
 | Right endpoint (x) | Density (q) | Profile |
 | --- | --- | --- |
-| 0.0000034 | 0.500009001 | 475 |
-| 0.000045 | 0.500049001 | 478 |
+| 0.000003350 | 0.500009001 | 475 |
+| 0.00004479 | 0.500049001 | 478 |
 | 0.000055 | 0.499999001 | 381 |
 
 Write $Y(x)=a+\int_0^x\ln q(u)\,du$ for the height and
@@ -30,4 +30,4 @@ The rational replay checks the profile heights at the ends and transformed knots
 
 The only additional integral check is on $[1/365,1/300]$. The replay lower-bounds $-\ln(2q)$ and upper-bounds $\ln(b^2/2)/2$, so the difference $I(\lambda)-\lambda^2\ln b$ has an explicit quadratic minorant on each cell. Checking endpoints and any interior minimum gives a positive gap greater than $6.72\times10^{-14}$ on the new interval. The general extraction proof then gives the displayed ordering.
 
-Run `python3 -I verify_window365.py` from this directory. It checks the replacement and the additional interval. The native bank validation and the original schedule checks run separately in [verify_nested.py](verify_nested.py). [Exact extension replay](verify_window365.py)
+Run `python3 -I recover_window365.py` from this directory for the current row. The earlier row used endpoints $0.0000034$ and $0.000045$ and host exponent $1.24721615$. Both replays use the same exact height and integral checks. The native bank validation and the original schedule checks run separately in [verify_nested.py](verify_nested.py). [Adjusted replay](recover_window365.py) · [Original replay](verify_window365.py)

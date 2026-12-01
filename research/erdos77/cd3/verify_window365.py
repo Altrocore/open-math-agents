@@ -26,14 +26,14 @@ PREFIX = (
 )
 
 
-def check_prefix(old):
+def check_prefix(old, host=HOST, prefix=PREFIX):
     old_end, old_density, _, _ = old["rows"][0]
     assert Q(old_end) == FIRST_OLD_END
-    assert HOST > Q(old["a"])
-    height = HOST
+    assert host > Q(old["a"])
+    height = host
     left = Q(0)
     checked = 0
-    for end, probability, kind, index in PREFIX:
+    for end, probability, kind, index in prefix:
         right, q = Q(end), Q(probability)
         assert left < right and 0 < q <= Q(old_density) < 1
         upper_cost = nested.log_interval(1 / q)[1]
