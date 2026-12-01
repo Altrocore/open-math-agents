@@ -2,8 +2,10 @@
 
 from collections import Counter
 from fractions import Fraction
+from functools import reduce
 from itertools import combinations, product
-from math import comb
+from math import comb, prod
+from operator import xor
 
 
 def pairing(vector, functional):
@@ -99,9 +101,35 @@ def check_anchors(dim):
     return dict(eligible)
 
 
+def check_channel_characters():
+    """Compare the noisy one-row probabilities with the character expansion."""
+    dim = 3
+    nonzero = range(1, 2**dim)
+    cases = 0
+    for previous in product(nonzero, repeat=3):
+        for current in nonzero:
+            allowed = [b for b in range(2**dim) if pairing(current, b)]
+            for v0, v1 in [(3, 1), (1, 3), (2, 2), (4, 0), (0, 4)]:
+                # Acceptance weights are in quarters. Divide out the mean per edge.
+                average = sum(
+                    prod((v0, v1)[pairing(a, b)] for a in previous)
+                    for b in allowed
+                ) * Fraction(2, v0 + v1)**len(previous) / len(allowed)
+                rho = Fraction(v0 - v1, v0 + v1)
+                expansion = Fraction(0)
+                for size in range(len(previous) + 1):
+                    for subset in combinations(previous, size):
+                        total = reduce(xor, subset, 0)
+                        expansion += rho**size * (int(total == 0) - int(total == current))
+                assert average == expansion
+                cases += 1
+    return cases
+
+
 if __name__ == "__main__":
     for dim, size, diagonal in [(3, 3, 1), (3, 2, 0), (3, 3, 0)]:
         count = check_residual(dim, size, diagonal)
         print(f"dimension {dim}, size {size}, diagonal {diagonal}: {count} certified tuples")
     for dim in (3, 4):
         print(f"dimension {dim}, completions with a unique blue edge: {check_anchors(dim)}")
+    print(f"noisy input rows with exact character sums: {check_channel_characters()}")
