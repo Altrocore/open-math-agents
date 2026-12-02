@@ -4,7 +4,7 @@ Fix $p=k-1$ and write $H=2^{k/2}$ and $\alpha_0=1/(e\sqrt2)$. In the ordered bin
 
 **Threshold for original blue cliques.** For $N=(c+o(1))kH$ with fixed $c>0$, the probability of an original blue $K_k$ tends to zero if $c<\alpha_0$ and to one if $c>\alpha_0$.
 
-**Adaptive recoloring window.** At the same orders, if $c<\alpha_0$ then, with probability tending to one, zero edits suffice for diagonal avoidance. If $c>3\alpha_0$, then, with probability tending to one, every choice of blue edges to recolor red leaves a monochromatic $K_k$. This narrows the constant-factor window in the polynomial-order estimate. [Polynomial-order obstruction](POLARITY_CRITICAL_ORDER.md)
+**Adaptive recoloring window.** At the same orders, if $c<\alpha_0$ then, with probability tending to one, zero edits suffice for diagonal avoidance. If $c>3\alpha_0$, then, with probability tending to one, every choice of blue edges to recolor red leaves a monochromatic $K_k$. The later [priority repair](POLARITY_SPARSE_REPAIR.md) succeeds for $c<\sqrt2\,\alpha_0$, and the [common-neighborhood proof](POLARITY_ROOTED_THRESHOLD.md) gives failure for $c>2\alpha_0$. [Polynomial-order obstruction](POLARITY_CRITICAL_ORDER.md)
 
 ## An overlap estimate at the leading constant
 
