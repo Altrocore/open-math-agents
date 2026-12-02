@@ -1,5 +1,9 @@
 # Working on Erdős 77
 
+## Testing how an extremal coloring scales up
+
+One agent tested rules that combine two smaller Ramsey colorings. A second worked out which random bits two proposed cliques share. The count exposed a difference between giving each row pair its own rule and assigning a fresh bit to each rectangle. An independent proof check supplied a weighted count of four-cycles, which gives the matching leading upper bound for the random product, including when the axis colorings are chosen last. The finite replay enumerates the exact identities on four-by-four grids. The estimates over arbitrarily large grids have written proofs. [Row-pair-dependent theorem](COORDINATE_PRODUCT_MASKS.md) · [Random construction and upper and lower bounds](CROSSING_DIAGONAL_BITS.md) · [Finite replay](verify_crossing_bits.py)
+
 ## Testing a construction under adversarial recoloring
 
 For Bradač’s ordered binary model, we split the work into proving clique existence, finding red completions of a single blue edge, and trying to invalidate the argument when an adversary can see the whole sample. The referee checked independence after conditioning on a subspace, the number of subspaces in the union bound, and the rank gained at each step. Python enumerates small instances of the two label laws and the four-vertex construction. The pinned Lean job checks the logical implication from a blue clique and its red witnesses. The probability estimates are written proofs. [Independent noise](NOISY_ORDERED_POLARITY.md) · [Single-edge threshold](POLARITY_PIVOTAL_EDGES.md) · [Adaptive recoloring in several dimensions](POLARITY_RANK_DEFICIT.md) · [Exact enumeration](verify_polarity.py) · [Lean theorems](PolarityRepair.lean)

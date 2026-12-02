@@ -4,6 +4,18 @@ Use the ordered binary polarity model in dimension $p=k-1$. Set $T_k=k2^{k/2}/(e
 
 More precisely, the estimates below hold conditional on the labels of any fixed blue pair $x<y$ with distinct first vectors and distinct covectors. For $B<2$, the conditional probability of pivotality tends to zero uniformly in the positions and labels. For $B>2$, it tends to one uniformly provided there are at least $N/k^4$ positions before $x$, between $x,y$, and after $y$.
 
+## A local repair for each original blue clique
+
+There is also a local repair conclusion below the pivotal threshold. For each fixed $1<B<2$, with high probability **every** original blue $K_k$ on a set $C$ admits a set of $O_B(k)$ outside vertices whose deletion makes every generic edge of $C$ individually safe to flip. A generic edge has distinct first vectors and distinct covectors at its two endpoints. The deleted vertices may depend on $C$.
+
+Choose a fixed positive integer $r$ so large that $B(B/2)^r<1$. A witness for a pivotal edge is a $k$-set with exactly that edge blue. A witness for an edge of $C$ meets $C$ only at its endpoints, since three vertices of $C$ span three blue edges. Conditional on all labels of $C$, the expected number of witnesses for any one of its generic edges is at most $(B/2)^k e^{o(k)}$, uniformly. Indeed the [pattern and two-endpoint orbit bounds](POLARITY_SPARSE_REPAIR.md#pattern-probabilities-and-conditioned-endpoints) apply to the prescribed single-blue-edge pattern, giving at most $2^{-\binom{k}{2}+O((\log k)^2)}$ per choice of $k-2$ outside positions. Conditional on $C$, witnesses with disjoint outside portions use independent outside labels.
+
+Count an original blue $C$, an ordered list of $r$ generic edges of $C$ allowing repetition, and one witness for each edge with pairwise disjoint outside portions. For each list, summing the products of the conditional pattern probabilities over disjoint choices is bounded by the product of the individual sums. The expected count of all these configurations is at most
+$$
+B^k e^{o(k)}\,k^{2r}\big((B/2)^k e^{o(k)}\big)^r=o(1).
+$$
+With high probability, for each $C$ a maximal family with disjoint outside portions has fewer than $r$ members. Its outside vertices, at most $(r-1)(k-2)$ in total, meet every witness for every generic edge of $C$. Deleting them proves the assertion. Coordinating the deletions and several flips across the whole graph remains open for $\sqrt2<B<2$.
+
 ## One projection for all three intervals
 
 Retain the vertices joined in red to both endpoints. A red $K_{k-2}$ on the retained vertices is equivalent to a pivotal completion. Put $H=\ker b_y$, and use the projection

@@ -76,6 +76,7 @@ jobs:
         run: |
           python3 -B research/erdos77/verify_ramsey_table_joins.py
           python3 -B research/erdos77/verify_order_sensitive_grid.py
+          python3 -B research/erdos77/verify_crossing_bits.py
       - name: Replay fractional clique factors, growth witnesses and catalogue certificates
         run: |
           python3 -I research/erdos77/verify_clique_factors.py
