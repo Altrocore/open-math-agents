@@ -117,7 +117,8 @@ jobs:
                          ("project_val", "coordinates", "projected_pairing", "forward_pairings"))
           names += ("PriorityRepair.intersection_eq_endpoints", "PriorityRepair.exists_max_defect_min_support")
           names += tuple("CrossingBitBound." + name for name in
-                         ("local_charge", "cycle_weight", "total_charge", "four_cycles_le", "bit_lower_bound"))
+                         ("local_charge", "cycle_weight", "total_charge", "four_cycles_le", "bit_lower_bound",
+                          "light_weight", "light_cycle_weight", "light_wedge_cycle_bound"))
           names += tuple("PolarityQuotient." + name for name in
                          ("quotientForm_mkQ", "blue_iff_quotient", "translateFiber", "balanced_fiber_card"))
           names += ("TopCubeCompatibility.outside_agreement_of_extremes",

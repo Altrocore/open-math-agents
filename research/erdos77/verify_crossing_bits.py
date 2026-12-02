@@ -37,6 +37,9 @@ def check_cell_sets():
             assert bits == comb(size, 2) - wedges - cycles
             if 2 * max(degrees) <= size:
                 assert 4 * bits >= size * (len(degrees) - 6)
+            if 4 * max(degrees) <= size:
+                deficit = 2 * size - len(degrees)
+                assert 32 * (wedges + cycles) <= 7 * size * deficit
             tested += 1
     return tested
 

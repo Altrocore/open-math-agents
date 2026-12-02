@@ -84,10 +84,38 @@ theorem bit_lower_bound {t v W C q : ℝ} (ht : 0 < t)
     nlinarith
   nlinarith
 
+/-- A degree at most a quarter of the number of occupied cells contributes
+at least one third of a unit of cycle weight. -/
+theorem light_weight {t d : ℝ} (ht : 0 < t) (_hd : 0 ≤ d) (hlight : d ≤ t / 4) :
+    1 / 3 ≤ weight t d := by
+  have hden : 0 < 2 * (t - d) := by linarith
+  rw [weight, le_div_iff₀ hden]
+  linarith
+
+/-- When all four degrees are light, the incident cycle weight is at least `4/3`. -/
+theorem light_cycle_weight {V : Type*} (Z : Finset V) (d : V → ℝ) {t : ℝ}
+    (ht : 0 < t) (hfour : Z.card = 4)
+    (hlight : ∀ z ∈ Z, 0 ≤ d z ∧ d z ≤ t / 4) :
+    4 / 3 ≤ ∑ z ∈ Z, weight t (d z) := by
+  calc
+    4 / 3 = ∑ _z ∈ Z, (1 / 3 : ℝ) := by
+      simp only [Finset.sum_const, hfour, nsmul_eq_mul, Nat.cast_ofNat]
+      ring
+    _ ≤ _ := Finset.sum_le_sum fun z hz => light_weight ht (hlight z hz).1 (hlight z hz).2
+
+/-- Combining the weighted cycle and wedge estimates gives the sharp deletion coefficient. -/
+theorem light_wedge_cycle_bound {t J W C : ℝ}
+    (hweighted : (4 / 3) * C ≤ t * J / 4 - W) (hwedge : W ≤ t * J / 8) :
+    32 * (W + C) ≤ 7 * (t * J) := by
+  linarith
+
 #print axioms local_charge
 #print axioms cycle_weight
 #print axioms total_charge
 #print axioms four_cycles_le
 #print axioms bit_lower_bound
+#print axioms light_weight
+#print axioms light_cycle_weight
+#print axioms light_wedge_cycle_bound
 
 end Erdos77.CrossingBitBound
