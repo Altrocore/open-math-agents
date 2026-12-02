@@ -1,5 +1,6 @@
 name: Check the Ramsey sampling stability theorem
 on:
+  workflow_dispatch:
   push:
     branches: [codex/erdos77-sampling-stability]
     paths:

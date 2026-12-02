@@ -1,5 +1,6 @@
 name: Check Ramsey finite certificates
 on:
+  workflow_dispatch:
   push:
     branches: [codex/erdos77-sampling-stability]
     paths:
