@@ -64,7 +64,7 @@ jobs:
             lean -j1 "$2/cd3/Endpoint.lean" | tee -a "$1/axioms.log"
             lean -j1 "$2/StoppedPascal.lean" | tee -a "$1/axioms.log"
             lean -j1 "$2/CheckpointGap.lean" | tee -a "$1/axioms.log"
-            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel GraphonOverlap EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity ConditionalCliqueWindow OrbitSignature RigidDepth StarShattering TopCubeCompatibility StarQuery PolarityRepair PolarityQuotient PriorityRepair PolarityNeighborhood CrossingBitBound; do
+            for mod in AnchorCount ReservoirExtraction PatternAlignment OrderedPivot MixedDegreeWeights PairedThinning CommonCliqueMarginals PrimeCoreBounds SwitchCloneBound PanelCorrelation RichExtension RichCut LocalMantel GraphonOverlap EdgeNoiseTail CliqueMoment RamseyBlockConflicts CellParity ConditionalCliqueWindow OrbitSignature RigidDepth StarShattering TopCubeCompatibility StarQuery PolarityRepair PolarityQuotient PriorityRepair PolarityNeighborhood CrossingBitBound BinaryRamseyPhase RamseyMultiplierEnvelope; do
               lean -j1 "$2/$mod.lean" | tee -a "$1/axioms.log"
             done
             lean -j1 --root="$2" -o "$1/ThresholdClone.olean" "$2/ThresholdClone.lean" | tee -a "$1/axioms.log"
@@ -117,6 +117,11 @@ jobs:
           names += tuple("PolarityNeighborhood." + name for name in
                          ("project_val", "coordinates", "projected_pairing", "forward_pairings"))
           names += ("PriorityRepair.intersection_eq_endpoints", "PriorityRepair.exists_max_defect_min_support")
+          names += tuple("MultiplierEnvelope." + name for name in
+                         ("weighted_bracket", "tendsto_iff_eventually_on_multiples",
+                          "ramseyRate_iff_multiples", "ramseyRoot_iff_multiples"))
+          names += tuple("BinaryRamseyPhase." + name for name in
+                         ("orbit_of_ratio_bound", "zero_followed_by_1110", "zero_value", "four_phases"))
           names += tuple("CrossingBitBound." + name for name in
                          ("local_charge", "cycle_weight", "total_charge", "four_cycles_le", "bit_lower_bound",
                           "light_weight", "light_cycle_weight", "light_wedge_cycle_bound"))

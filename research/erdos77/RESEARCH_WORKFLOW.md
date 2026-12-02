@@ -1,5 +1,9 @@
 # Working on Erdős 77
 
+## Testing doubling on the unrestricted Ramsey sequence
+
+The doubling calculation asks how strong an estimate on $R(2n)$ in terms of $R(n)$ would have to be to improve the classical lower exponential rate. An exact binary orbit calculation gives the coefficient $e\,2^{11/15}$. At equality, one subsequence attains the Spencer prefactor and has arbitrarily long intervals of negligible relative growth immediately before its endpoints. Any multiplier approaching the weakest growth along these endpoints must have odd part at least a constant times the starting index. Multipliers of order at most the index times its logarithm suffice. An independent referee checked this order-of-limits argument. Lean verifies the four-state orbit and a separate criterion for convergence on arithmetic progressions. The threshold and its consequences have written proofs. [Doubling threshold and borderline behavior](BINARY_DOUBLING_THRESHOLD.md) · [Lean orbit proof](BinaryRamseyPhase.lean) · [All integer multipliers](ALL_MULTIPLIER_ENVELOPES.md) · [Formal convergence criterion](RamseyMultiplierEnvelope.lean)
+
 ## Testing how an extremal coloring scales up
 
 One agent tested rules that combine two smaller Ramsey colorings. A second worked out which random bits two proposed cliques share. The count exposed a difference between giving each row pair its own rule and assigning a fresh bit to each rectangle. An independent proof check supplied a weighted count of four-cycles, which gives the matching leading upper bound for the random product, including when the axis colorings are chosen last. The finite replay enumerates the exact identities on four-by-four grids. The estimates over arbitrarily large grids have written proofs. [Row-pair-dependent theorem](COORDINATE_PRODUCT_MASKS.md) · [Random construction and upper and lower bounds](CROSSING_DIAGONAL_BITS.md) · [Finite replay](verify_crossing_bits.py)
